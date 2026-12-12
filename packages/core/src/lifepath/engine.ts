@@ -4,7 +4,7 @@ import { findItem, weaponAttack, weaponSpecialties } from './catalog';
 import { lifepathData, type LifepathData } from './data';
 import { createRng, hashSeed, shuffle, weightedPick, type Rng } from './rng';
 import {
-  ITEM_BUDGET_J,
+  CARRYING_CAPACITY,
   MAX_AGE,
   MIN_AGE,
   REPLACEABLE_WEAPONS,
@@ -172,12 +172,7 @@ const makePrompt = (ctx: Ctx, scene: Scene): Prompt => {
   const { data, state } = ctx;
   switch (scene.kind) {
     case 'birth':
-      return drawPrompt(
-        ctx,
-        data.birth,
-        '生まれ',
-        'あなたがどこに、どんな家に生まれるかは、選べない。',
-      );
+      return drawPrompt(ctx, data.birth, '生まれ', '');
     case 'newbornBirth':
       return drawPrompt(
         ctx,
@@ -238,13 +233,21 @@ const rollWoundPart = (rng: Rng) => {
   }
 };
 
-const spentJ = (items: string[]) =>
-  items.reduce((s, name) => s + (findItem(name)?.j ?? 0), 0);
-
-/** 予算（15J）と所持限界の中に収まるか */
+/**
+ * 重さ（通常ルール：袋の容量と所持限界）の中に収まるか。
+ * 15Jは人生の途中では問わず、最後にキャンプの生活として合わせる（buildCharacter）
+ */
 const fits = (items: string[], name: string) =>
-  spentJ(items) + (findItem(name)?.j ?? 0) <= ITEM_BUDGET_J &&
   packBelongings([...items, name]).dropped.length === 0;
+
+const carriedWeightText = (items: string[]) => {
+  const b = packBelongings(items);
+  const bags = b.bags.map((bag) => {
+    const used = bag.items.reduce((acc, n) => acc + (findItem(n)?.weight ?? 0), 0);
+    return `${bag.name} ${used}／${bag.capacity}`;
+  });
+  return [`手に持つ重さ ${b.carriedWeight}／${CARRYING_CAPACITY}`, ...bags].join('・');
+};
 
 const addPoints = (base: Record<string, number>, src?: Record<string, number>) =>
   Object.entries(src ?? {}).reduce(
@@ -426,12 +429,12 @@ const decisionChoices = (state: LifepathState, d: ItemDecision) => {
     ];
   }
   const held = [...new Set(state.items)].sort(
-    (a, b) => (findItem(b)?.j ?? 0) - (findItem(a)?.j ?? 0),
+    (a, b) => (findItem(b)?.weight ?? 0) - (findItem(a)?.weight ?? 0),
   );
   return [
     { label: `${d.item}は置いていく`, discard: null },
     ...held.slice(0, MAX_DISCARD_OPTIONS).map((name) => ({
-      label: `${name}（${findItem(name)?.j ?? 0}J）を捨てる`,
+      label: `${name}（重さ${findItem(name)?.weight ?? 0}）を捨てる`,
       discard: [name],
     })),
     ...(held.length > 1
@@ -445,14 +448,14 @@ const decisionPrompt = (state: LifepathState, d: ItemDecision): Prompt => {
   const heldDraw: DrawResult = {
     table: 'いまの持ち物',
     label: state.items.join('、') || 'なし',
-    text: `${spentJ(state.items)}J／${ITEM_BUDGET_J}J`,
+    text: carriedWeightText(state.items),
   };
   return {
     title: d.kind === 'replace' ? '武器の持ち替え' : '持ち物がいっぱい',
     text:
       d.kind === 'replace'
         ? `${d.item}を手に入れた。${d.replaced.join('、')}はどうする？`
-        : `${d.item}（${item.j}J）を見つけた。でも、もう持ちきれない（持ち物は${ITEM_BUDGET_J}Jまで）。何かを捨てる？`,
+        : `${d.item}（重さ${item.weight}）を見つけた。でも、もう重くて持ちきれない。何かを捨てる？`,
     age: null,
     draws: [heldDraw],
     options: decisionChoices(state, d).map((c) => ({ label: c.label })),

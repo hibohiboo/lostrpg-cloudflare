@@ -29,7 +29,7 @@
   },
   {
     "id": "talent",
-    "title": "素質",
+    "title": "個性",
     "entries": [
       { "id": "big", "label": "体が大きい", "text": "クラスでいちばん背が高かった。", "p": 12, "gain": { "specialties": { "受ける": 1 }, "classes": { "big": 3 } } },
       { "id": "little", "label": "体が小さい", "text": "いつも前から数えたほうが早かった。", "p": 12, "gain": { "specialties": { "隠れる": 1 }, "classes": { "little": 3 } } },

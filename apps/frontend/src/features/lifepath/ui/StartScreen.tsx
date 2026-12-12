@@ -129,7 +129,7 @@ export const StartScreen = ({
         </div>
         <p className="text-sm text-gray-300 min-h-10">{bandText[ageBand(age)]}</p>
         <p className="text-xs text-gray-400">
-          年齢だけは選べる。生まれ・素質・崩壊のあとの出来事は選べない。
+          年齢だけは選べる。生まれ・個性・崩壊のあとの出来事は選べない。
         </p>
       </section>
 

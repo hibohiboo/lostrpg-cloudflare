@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { classList } from '../game-data/character';
 import { items } from '../game-data/item';
-import { abilityReachable, bestWeapon, buildCharacter } from './build';
+import { abilityReachable, bestWeapon, buildCharacter, packBelongings, settleBudget } from './build';
 import {
   abilityGroupOf,
   findAbility,
@@ -292,6 +292,26 @@ describe('武器攻撃の武器', () => {
 });
 
 describe('持ち物', () => {
+  it('15Jを超えたら、袋といちばん使える武器を残して15J以内にする', () => {
+    const names = ['リュックサック', 'バール', 'ほうちょう', 'ロープ', '火付け道具', '毛布', '棍棒'];
+    const { kept, consumed } = settleBudget(names, 'バール', createRng(1));
+    const j = (list: string[]) => list.reduce((acc, n) => acc + findItem(n)!.j, 0);
+    expect(j(kept)).toBeLessThanOrEqual(ITEM_BUDGET_J);
+    expect(kept).toContain('リュックサック');
+    expect(kept).toContain('バール');
+    expect([...kept, ...consumed].sort()).toEqual([...names].sort());
+  });
+  it('15Jに足りなければ、重さの許すかぎりジャーキーで埋める', () => {
+    ages.forEach((age) =>
+      seeds.slice(0, 10).forEach((seed) => {
+        const b = buildCharacter(autoPlay(age, seed)).belongings;
+        if (b.totalJ < ITEM_BUDGET_J) {
+          const names = [...b.equipped, ...b.carried, ...b.bags.flatMap((x) => x.items), 'ジャーキー'];
+          expect(packBelongings(names).dropped, `${age}歳 ${seed}`).not.toEqual([]);
+        }
+      }),
+    );
+  });
   it('袋のデータから容量が読める', () => {
     expect(items.find((i) => i.name === 'リュックサック')?.effect).toContain('総重量10');
   });

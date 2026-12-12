@@ -147,10 +147,38 @@ export interface Belongings {
   totalJ: number;
   carriedWeight: number;
   dropped: string[];
+  /** 15Jを超えた分：キャンプの生活で使いきったり壊れたりした物 */
+  consumed: string[];
+  /** 15Jに足りない分を埋めた食料（ジャーキーの数） */
+  food: number;
 }
 
 /**
- * 持ち物をまとめる。予算の残りはジャーキーにする（ルールブック：使いきらなかった分はジャーキー）。
+ * 持ち物を15J以内に収める（作者指定：超えた分はキャンプの生活で使いきったり壊れたりした）。
+ * 袋といちばん使える武器は残し、ほかの物から（シードで決まる順に）なくす
+ */
+export const settleBudget = (names: readonly string[], keepWeapon: string | null, rng: Rng) => {
+  const spent = (list: readonly string[]) => list.reduce((acc, n) => acc + findItem(n)!.j, 0);
+  const isKept = (n: string) => n === keepWeapon || findItem(n)!.trait.includes('袋');
+  // なくす順：ほかの物（ばらばら）→ 袋 → 武器
+  const order = [
+    ...shuffle(rng, names.filter((n) => !isKept(n))),
+    ...names.filter((n) => isKept(n) && n !== keepWeapon),
+    ...names.filter((n) => n === keepWeapon),
+  ];
+  const consumed: string[] = [];
+  let kept = [...names];
+  order.forEach((n) => {
+    if (spent(kept) <= ITEM_BUDGET_J) return;
+    const i = kept.indexOf(n);
+    kept = [...kept.slice(0, i), ...kept.slice(i + 1)];
+    consumed.push(n);
+  });
+  return { kept, consumed };
+};
+
+/**
+ * 持ち物をまとめる。15Jに足りない分はジャーキーにする（ルールブック：使いきらなかった分はジャーキー。作者指定：食料も集まった）。
  * 入りきらない物は後に手に入れた物から外す（ライフパスでは手に入れるときに選ばせるので、ここでは起きない）。
  */
 export const packBelongings = (names: string[]): Belongings => {
@@ -185,12 +213,14 @@ export const packBelongings = (names: string[]): Belongings => {
   // 予算の残りでジャーキー
   const spent = list.reduce((s, n) => s + findItem(n)!.j, 0);
   let budget = ITEM_BUDGET_J - spent;
+  let food = 0;
   while (budget > 0) {
     const trial = pack([...list, 'ジャーキー']);
     if (trial.carriedWeight > CARRYING_CAPACITY) break;
     list.push('ジャーキー');
     packed = trial;
     budget -= 1;
+    food += 1;
   }
   return {
     carried: packed.carried,
@@ -199,6 +229,8 @@ export const packBelongings = (names: string[]): Belongings => {
     totalJ: list.reduce((s, n) => s + findItem(n)!.j, 0),
     carriedWeight: packed.carriedWeight,
     dropped,
+    consumed: [],
+    food,
   };
 };
 
@@ -235,6 +267,23 @@ const toItems = (names: string[], prefix: string): CharacterItem[] => {
   }));
 };
 
+/** 15Jに合わせてから、袋に詰める */
+const settleAndPack = (state: LifepathState, specialties: readonly string[]): Belongings => {
+  const weapon = bestWeapon(state.items, specialties);
+  const settled = settleBudget(
+    state.items,
+    weapon ? weapon.name : null,
+    createRng(hashSeed(`budget:${state.seed}#${state.age}`)),
+  );
+  return { ...packBelongings(settled.kept), consumed: settled.consumed };
+};
+
+/** 最後に15Jに合わせたことを来歴に書く */
+const campLines = (b: Belongings) => [
+  ...(b.consumed.length > 0 ? [`キャンプの生活で：${b.consumed.join('、')}は使いきったり壊れたりした。`] : []),
+  ...(b.food > 0 ? [`キャンプの生活で：食料も集まった（ジャーキー×${b.food}）。`] : []),
+];
+
 export interface LifepathResult {
   character: Omit<CreateCharacterRequest, 'password'>;
   /** 武器攻撃に使う装備中の武器（武器攻撃を取っていなければ null） */
@@ -257,7 +306,7 @@ export const buildCharacter = (
   const rng = createRng(hashSeed(`build:${state.seed}#${state.age}:${state.rng}`));
   const classes = decideClasses(state, rng);
   const specialties = decideSpecialties(state, rng);
-  const packed = packBelongings(state.items);
+  const packed = settleAndPack(state, specialties);
   const weapon = bestWeapon(
     [...packed.carried, ...packed.bags.flatMap((b) => b.items)],
     specialties,
@@ -275,7 +324,7 @@ export const buildCharacter = (
   const {origin} = state;
   const summary = isBornAfterCollapse(state.age)
     ? `崩壊のあと、${origin.birthplace ?? ''}で生まれる。${origin.guardian ?? ''}に育てられた${state.age}歳。`
-    : `${origin.region ?? ''}の${origin.family ?? ''}に生まれる。素質は「${origin.talent ?? ''}」。崩壊のとき${collapseAge}歳、5年を生き延びてキャンプに辿り着いた${state.age}歳。`;
+    : `${origin.region ?? ''}の${origin.family ?? ''}に生まれる。個性は「${origin.talent ?? ''}」。崩壊のとき${collapseAge}歳、5年を生き延びてキャンプに辿り着いた${state.age}歳。`;
   const freeWriting = [
     `【ライフパス】シード: ${state.seed} / ${state.age}歳`,
     ...state.log.map((l) => {
@@ -283,6 +332,7 @@ export const buildCharacter = (
       const notes = l.notes.length ? `（${l.notes.join(' ')}）` : '';
       return `${l.title}：${l.choice}${text}${notes}`;
     }),
+    ...campLines(packed),
     '',
     ...experiences.map((e) => `【経験：${e.name}】${e.text}`),
   ].join('\n');

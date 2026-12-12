@@ -164,8 +164,13 @@ export const ResultScreen = ({
             </ul>
           </div>
         ))}
-        {result.belongings.dropped.length > 0 && (
-          <p className="text-xs text-gray-400">持ちきれず手放した：{result.belongings.dropped.join('、')}</p>
+        {result.belongings.consumed.length > 0 && (
+          <p className="text-xs text-gray-400">
+            キャンプの生活で、{result.belongings.consumed.join('、')}は使いきったり壊れたりした。
+          </p>
+        )}
+        {result.belongings.food > 0 && (
+          <p className="text-xs text-gray-400">食料も集まった（ジャーキー×{result.belongings.food}）。</p>
         )}
       </Section>
 
