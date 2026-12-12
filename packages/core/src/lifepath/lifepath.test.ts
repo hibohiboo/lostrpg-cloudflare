@@ -345,7 +345,11 @@ describe('持ち物', () => {
         if (b.totalJ < ITEM_BUDGET_J) {
           const names = [...allBelongings(b), 'ジャーキー'];
           const weapon = b.equipped.find((n) => findItem(n)!.trait.includes('武器'));
-          expect(packBelongings(names, weapon).dropped, `${age}歳 ${seed}`).not.toEqual([]);
+          // 同じ武器を装備したままでは、もうジャーキーを持てない
+          const more = packBelongings(names, weapon);
+          const fitsWithSameWeapon =
+            more.dropped.length === 0 && (weapon ? more.equipped.includes(weapon) : true);
+          expect(fitsWithSameWeapon, `${age}歳 ${seed}`).toBe(false);
         }
       }),
     );
@@ -426,5 +430,42 @@ describe('部位ダメージ（ルールブック：周囲8マスの特技も使
     expect(damagedWithSurroundings('口').sort()).toEqual(
       ['口', '料理', '叫ぶ', '刺す', '伝える', '振る', '歌う', '噛む', '締める'].sort(),
     );
+  });
+});
+
+describe('目標の場面（同じ目標でも年齢で起きることが変わる）', () => {
+  const {goals} = lifepathData;
+  it.each(goals.map((g) => ({ id: g.id, g })))('$id の場面は目標の年齢の中にある', ({ g }) => {
+    expect(g.scenes?.length ?? 0).toBeGreaterThan(0);
+    (g.scenes ?? []).forEach((s) => {
+      expect(s.minAge ?? 0).toBeGreaterThanOrEqual(g.minAge ?? 0);
+      expect(s.maxAge ?? 99).toBeLessThanOrEqual(g.maxAge ?? 99);
+    });
+  });
+  it('場面の文が重ならない', () => {
+    const texts = goals.flatMap((g) => (g.scenes ?? []).flatMap((s) => [s.success, s.failure]));
+    expect(new Set(texts).size).toBe(texts.length);
+  });
+  // 時期の中で同じ目標が毎年続いても、年ごとに違う場面を割り当てられる
+  const canAssign = (years: number[], scenes: { minAge?: number; maxAge?: number }[]): boolean => {
+    if (years.length === 0) return true;
+    const [year, ...rest] = years;
+    return scenes.some(
+      (s, i) =>
+        (s.minAge ?? 0) <= year &&
+        year <= (s.maxAge ?? 99) &&
+        canAssign(rest, scenes.filter((_, j) => j !== i)),
+    );
+  };
+  const cases = goals.flatMap((g) =>
+    lifepathData.stages.flatMap((stage) => {
+      const from = Math.max(stage.minAge, g.minAge ?? 0);
+      const to = Math.min(stage.maxAge, g.maxAge ?? 99);
+      if (from > to) return [];
+      return [{ id: g.id, stage: stage.label, years: Array.from({ length: to - from + 1 }, (_, i) => from + i), g }];
+    }),
+  );
+  it.each(cases)('$id は「$stage」の毎年、違う場面になる', ({ years, g }) => {
+    expect(canAssign(years, g.scenes ?? [])).toBe(true);
   });
 });

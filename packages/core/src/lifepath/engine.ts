@@ -567,6 +567,29 @@ const nextPrompt = (ctx: Ctx) => {
   else goToScene(ctx, s.sceneIndex + 1);
 };
 
+/**
+ * その年齢での目標の場面を選び、判定の結果の文を差し替える。
+ * 同じ人生では、まだ出ていない場面から選ぶ（同じ目標が続いても同じ文が並ばない）
+ */
+const goalAt = (ctx: Ctx, goal: Goal, age: number): LifeOption => {
+  const { check } = goal;
+  const eligible = (goal.scenes ?? [])
+    .map((scene, i) => ({ scene, key: `${goal.id}@${i}` }))
+    .filter(({ scene }) => inAge(scene, age));
+  if (!check || eligible.length === 0) return goal;
+  const fresh = eligible.filter(({ key }) => !ctx.state.usedEvents.includes(key));
+  const { scene, key } = weightedPick(ctx.rng, fresh.length > 0 ? fresh : eligible, () => 1);
+  ctx.state.usedEvents.push(key);
+  return {
+    ...goal,
+    check: {
+      ...check,
+      success: { ...check.success, text: scene.success },
+      failure: { ...check.failure, text: scene.failure },
+    },
+  };
+};
+
 /** 選択肢を選んで1場面すすめる。元の状態は変えない */
 export const advance = (
   state: LifepathState,
@@ -588,7 +611,7 @@ export const advance = (
     }
     const scene = s.scenes[s.sceneIndex];
     s.log.push(
-      resolveOption(ctx, option, {
+      resolveOption(ctx, scene?.kind === 'goal' ? goalAt(ctx, option as Goal, scene.fromAge) : option, {
         age: prompt.age,
         title: prompt.title,
         choice: option.label,
@@ -604,7 +627,12 @@ export const advance = (
         (age) => {
           const goal = pickSimilarGoal(ctx, option as Goal, age);
           s.log.push(
-            resolveOption(ctx, goal, { age, title: `${age}歳`, choice: goal.label, auto: true }),
+            resolveOption(ctx, goalAt(ctx, goal, age), {
+              age,
+              title: `${age}歳`,
+              choice: goal.label,
+              auto: true,
+            }),
           );
         },
       );

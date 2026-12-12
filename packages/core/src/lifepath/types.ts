@@ -56,9 +56,17 @@ export interface ChildhoodStage {
 }
 
 /** その時期の目標（崩壊前の子ども時代） */
+/** 目標の場面：同じ目標でも、年齢によって起きることが変わる（判定の結果の文だけを差し替える） */
+export interface GoalScene extends AgeRange {
+  success: string;
+  failure: string;
+}
+
 export interface Goal extends AgeRange, LifeOption {
   id: string;
   weight?: number;
+  /** 年齢ごとの場面。同じ人生では、まだ出ていない場面から選ぶ */
+  scenes?: GoalScene[];
 }
 
 export interface SurvivalEvent extends LifeEvent {

@@ -271,7 +271,7 @@ const without = (items: readonly string[], names: readonly string[]) =>
  * 15Jに足りない分はジャーキーにする（ルールブック：使いきらなかった分はジャーキー。作者指定：食料も集まった）。重さの許すかぎり。
  * 入りきらない物は後に手に入れた物から外す（ライフパスでは手に入れるときに選ばせるので、ここでは起きない）。
  */
-export const packBelongings = (names: readonly string[], preferredWeapon?: string | null): Belongings => {
+const packWith = (names: readonly string[], preferredWeapon?: string | null): Belongings => {
   const list = [...names];
   const dropped: string[] = [];
   const pack = (items: string[]) => {
@@ -334,6 +334,17 @@ export const packBelongings = (names: readonly string[], preferredWeapon?: strin
     consumed: [],
     food,
   };
+};
+
+/**
+ * 装備する武器を指定して持つ。その武器では重さが収まらないときは、いちばん強い武器を装備して持つ
+ * （人生の途中は、いちばん強い武器を装備して持てるかを決めているため）
+ */
+export const packBelongings = (names: readonly string[], preferredWeapon?: string | null): Belongings => {
+  const preferred = packWith(names, preferredWeapon);
+  if (!preferredWeapon || preferred.dropped.length === 0) return preferred;
+  const fallback = packWith(names);
+  return fallback.dropped.length < preferred.dropped.length ? fallback : preferred;
 };
 
 /** 持っている物すべての名前 */
