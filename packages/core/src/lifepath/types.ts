@@ -69,6 +69,11 @@ export interface Goal extends AgeRange, LifeOption {
   scenes?: GoalScene[];
 }
 
+/** 崩壊のあと、世界が変わっていく出来事（年ごと：1年目は大人が倒れ草木が伸びはじめ、5年目にはキャンプへ） */
+export interface WorldEvent extends LifeEvent {
+  year: number;
+}
+
 export interface SurvivalEvent extends LifeEvent {
   category: SurvivalCategory;
 }
@@ -103,6 +108,7 @@ export type Scene =
   | { kind: 'goal'; stage: ChildhoodStage; fromAge: number; toAge: number }
   | { kind: 'fragment' }
   | { kind: 'crash' }
+  | { kind: 'world'; age: number; year: number }
   | { kind: 'survival'; age: number; year: number; category: SurvivalCategory }
   | { kind: 'arrival'; age: number }
   | { kind: 'newbornYear'; age: number };

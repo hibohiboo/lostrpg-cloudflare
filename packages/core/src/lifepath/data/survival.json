@@ -1624,5 +1624,171 @@
         }
       }
     ]
+  },
+  {
+    "id": "food-young2",
+    "category": "food",
+    "title": "木の実",
+    "minAge": 0,
+    "maxAge": 7,
+    "text": "道ばたの木に、見たこともない赤い実がたくさんなっていた。",
+    "options": [
+      {
+        "label": "年上の子に食べられるか聞いた",
+        "text": "「それは食べられる。そっちはだめ」。見分け方を教わった。",
+        "gain": {
+          "specialties": {
+            "鑑定": 1
+          }
+        }
+      },
+      {
+        "label": "ひとつだけかじってみた",
+        "text": "すっぱくて、少しおなかが痛くなった。",
+        "gain": {
+          "specialties": {
+            "消化器": 1
+          },
+          "experiences": [
+            "25"
+          ]
+        }
+      },
+      {
+        "label": "両手いっぱいに集めた",
+        "text": "みんなの分まで集めて、ほめられた。",
+        "gain": {
+          "specialties": {
+            "見つける": 1
+          },
+          "classes": {
+            "mama": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "shelter-young2",
+    "category": "shelter",
+    "title": "段ボールの家",
+    "minAge": 0,
+    "maxAge": 7,
+    "text": "子どもたちは、スーパーの段ボールで小さな家をつくった。",
+    "options": [
+      {
+        "label": "いちばん奥で丸くなった",
+        "text": "狭いところは、なぜか安心できた。",
+        "gain": {
+          "specialties": {
+            "休む": 1
+          },
+          "classes": {
+            "little": 1
+          }
+        }
+      },
+      {
+        "label": "入り口を見張った",
+        "text": "眠い目をこすって、朝まで外を見ていた。",
+        "gain": {
+          "specialties": {
+            "待つ": 1
+          }
+        }
+      },
+      {
+        "label": "壁を補強した",
+        "text": "ガムテープを何重にも巻いた。雨にも負けなかった。",
+        "gain": {
+          "specialties": {
+            "作る": 1
+          },
+          "classes": {
+            "worker": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "companion-young2",
+    "category": "companion",
+    "title": "ぬいぐるみ",
+    "minAge": 0,
+    "maxAge": 7,
+    "text": "ずっと抱えていたぬいぐるみだけが、あなたの話し相手だった。",
+    "options": [
+      {
+        "label": "名前をつけて話しかけた",
+        "text": "ぬいぐるみは、今もあなたの荷物の中にいる。",
+        "gain": {
+          "specialties": {
+            "口": 1
+          },
+          "experiences": [
+            "14"
+          ]
+        }
+      },
+      {
+        "label": "泣いている子にあげた",
+        "text": "その子は泣きやみ、あなたの手を握った。",
+        "gain": {
+          "specialties": {
+            "手当": 1
+          },
+          "classes": {
+            "mama": 1
+          },
+          "experiences": [
+            "56"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "danger-young2",
+    "category": "danger",
+    "title": "夜の物音",
+    "minAge": 0,
+    "maxAge": 7,
+    "text": "夜、壁の向こうで何かが歩き回る音がした。",
+    "options": [
+      {
+        "label": "息を殺して隠れた",
+        "text": "音はやがて遠ざかっていった。",
+        "gain": {
+          "specialties": {
+            "隠れる": 1
+          },
+          "classes": {
+            "little": 1
+          }
+        }
+      },
+      {
+        "label": "年上の子を起こした",
+        "text": "みんなで物音を立てて、何かを追い払った。",
+        "gain": {
+          "specialties": {
+            "叫ぶ": 1
+          }
+        }
+      },
+      {
+        "label": "棒を握りしめた",
+        "text": "震える手で、朝まで棒を離さなかった。",
+        "gain": {
+          "specialties": {
+            "殴る": 1
+          },
+          "classes": {
+            "fighter": 1
+          }
+        }
+      }
+    ]
   }
 ]

@@ -52,6 +52,48 @@ export const checkBonus = (
     Math.floor(specialties.reduce((s, x) => s + (points[x] ?? 0), 0) / 2),
   );
 
+/**
+ * 崩壊のあとの5年。1年に3〜5つの出来事で、世界の変わりようとサバイバルを描く（作者指定）。
+ * 変化のいちばん激しい1年目は5つ（世界3・サバイバル2）、2〜4年目は3つ（世界2・サバイバル1）、
+ * 5年目は世界・サバイバル・キャンプへの到着
+ */
+const YEAR_PLAN: ('world' | 'survival' | 'arrival')[][] = [
+  ['world', 'survival', 'world', 'survival', 'world'],
+  ['world', 'survival', 'world'],
+  ['world', 'survival', 'world'],
+  ['world', 'survival', 'world'],
+  ['world', 'survival', 'arrival'],
+];
+
+/** サバイバルの種類を、4種類が偏らないように並べる（同じ種類が続かない） */
+const survivalOrder = (rng: Rng, count: number): SurvivalCategory[] => {
+  const order: SurvivalCategory[] = [];
+  while (order.length < count) {
+    const next = shuffle(rng, SURVIVAL_CATEGORIES);
+    if (next[0] === order[order.length - 1]) next.push(next.shift()!);
+    order.push(...next);
+  }
+  return order.slice(0, count);
+};
+
+const afterCollapseScenes = (collapseAge: number, rng: Rng): Scene[] => {
+  const categories = survivalOrder(
+    rng,
+    YEAR_PLAN.flat().filter((k) => k === 'survival').length,
+  );
+  let next = 0;
+  return YEAR_PLAN.flatMap((kinds, i): Scene[] => {
+    const year = i + 1;
+    const age = collapseAge + i;
+    return kinds.map((kind): Scene => {
+      if (kind === 'arrival') return { kind, age };
+      if (kind === 'world') return { kind, age, year };
+      next += 1;
+      return { kind, age, year, category: categories[next - 1] };
+    });
+  });
+};
+
 /** 開始時に、その年齢の人生の場面をすべて並べる */
 const buildScenes = (age: number, rng: Rng, data: LifepathData): Scene[] => {
   if (isBornAfterCollapse(age)) {
@@ -79,16 +121,7 @@ const buildScenes = (age: number, rng: Rng, data: LifepathData): Scene[] => {
     scenes.push({ kind: 'fragment' });
   }
   scenes.push({ kind: 'crash' });
-  shuffle(rng, SURVIVAL_CATEGORIES).forEach((category, i) =>
-    scenes.push({
-      kind: 'survival',
-      year: i + 1,
-      age: collapseAge + i,
-      category,
-    }),
-  );
-  scenes.push({ kind: 'arrival', age: collapseAge + YEARS_SINCE_COLLAPSE - 1 });
-  return scenes;
+  return [...scenes, ...afterCollapseScenes(collapseAge, rng)];
 };
 
 export const mergeGains = (gains: (Gain | undefined)[]): Gain => {
@@ -207,6 +240,11 @@ const makePrompt = (ctx: Ctx, scene: Scene): Prompt => {
       const collapseAge = state.age - YEARS_SINCE_COLLAPSE;
       const p = eventPrompt(pickEvent(ctx, data.crash, collapseAge), collapseAge);
       return { ...p, title: `${collapseAge}歳 ${p.title}` };
+    }
+    case 'world': {
+      const pool = data.world.filter((e) => e.year === scene.year);
+      const p = eventPrompt(pickEvent(ctx, pool, scene.age), scene.age);
+      return { ...p, title: `崩壊${scene.year}年目（${scene.age}歳） ${p.title}` };
     }
     case 'survival': {
       const pool = data.survival.filter((e) => e.category === scene.category);

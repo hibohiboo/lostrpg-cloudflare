@@ -54,6 +54,7 @@ const allGains = (): { where: string; gain: Gain }[] => {
   [
     ...lifepathData.fragments,
     ...lifepathData.crash,
+    ...lifepathData.world,
     ...lifepathData.survival,
     ...lifepathData.arrival,
     ...lifepathData.newbornYears,
@@ -68,6 +69,7 @@ const allChecks = () => {
     ...[
       ...lifepathData.fragments,
       ...lifepathData.crash,
+      ...lifepathData.world,
       ...lifepathData.survival,
       ...lifepathData.arrival,
       ...lifepathData.newbornYears,
@@ -107,6 +109,7 @@ describe('データの参照（公式データにない名前を使わない）'
     const ids = [
       ...lifepathData.fragments,
       ...lifepathData.crash,
+      ...lifepathData.world,
       ...lifepathData.survival,
       ...lifepathData.arrival,
       ...lifepathData.newbornYears,
@@ -121,6 +124,20 @@ describe('どの年齢でもイベントが尽きない', () => {
   it.each(['food', 'shelter', 'companion', 'danger'])('サバイバル %s は0〜22歳のどこでも起きる', (cat) => {
     for (let a = 0; a <= 22; a += 1)
       expect(lifepathData.survival.some((e) => e.category === cat && inAge(e, a)), `${a}歳`).toBe(true);
+  });
+  // 崩壊のとき0〜19歳。n年目は崩壊のときの年齢＋(n-1)歳。その年に起きる世界の出来事の数だけ、違う出来事がある
+  it.each([
+    { year: 1, need: 3 },
+    { year: 2, need: 2 },
+    { year: 3, need: 2 },
+    { year: 4, need: 2 },
+    { year: 5, need: 1 },
+  ])('崩壊$year年目の世界の出来事は、どの年齢でも$need つ以上ある', ({ year, need }) => {
+    for (let c = 0; c <= 19; c += 1) {
+      const a = c + year - 1;
+      const n = lifepathData.world.filter((e) => e.year === year && inAge(e, a)).length;
+      expect(n, `${a}歳`).toBeGreaterThanOrEqual(need);
+    }
   });
   it('崩壊は0〜19歳のどこでも起きる', () => {
     for (let a = 0; a <= 19; a += 1) expect(lifepathData.crash.some((e) => inAge(e, a)), `${a}歳`).toBe(true);
@@ -467,5 +484,29 @@ describe('目標の場面（同じ目標でも年齢で起きることが変わ�
   );
   it.each(cases)('$id は「$stage」の毎年、違う場面になる', ({ years, g }) => {
     expect(canAssign(years, g.scenes ?? [])).toBe(true);
+  });
+});
+
+describe('崩壊のあとの5年', () => {
+  it('1年目は5つ、2〜5年目は3つの出来事がある', () => {
+    const { scenes } = startLifepath({ age: 15, seed: 'years' });
+    const perYear = [1, 2, 3, 4, 5].map(
+      (y) =>
+        scenes.filter(
+          (s) =>
+            ((s.kind === 'world' || s.kind === 'survival') && s.year === y) ||
+            (y === 5 && s.kind === 'arrival'),
+        ).length,
+    );
+    expect(perYear).toEqual([5, 3, 3, 3, 3]);
+  });
+  it('同じ人生で、同じ出来事は二度起きない', () => {
+    ages.slice(5).forEach((age) =>
+      seeds.forEach((seed) => {
+        const { usedEvents } = autoPlay(age, seed);
+        const events = usedEvents.filter((id) => !id.includes('@'));
+        expect(new Set(events).size, `${age}歳 ${seed}`).toBe(events.length);
+      }),
+    );
   });
 });

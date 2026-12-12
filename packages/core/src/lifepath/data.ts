@@ -8,6 +8,7 @@ import newbornJson from './data/newborn.json';
 import newbornYearsJson from './data/newbornYears.json';
 import stagesJson from './data/stages.json';
 import survivalJson from './data/survival.json';
+import worldJson from './data/world.json';
 import type {
   ChildhoodStage,
   DrawTable,
@@ -15,6 +16,7 @@ import type {
   Goal,
   LifeEvent,
   SurvivalEvent,
+  WorldEvent,
 } from './types';
 
 /**
@@ -28,6 +30,7 @@ export const lifepathData = {
   goals: goalsJson as unknown as Goal[],
   fragments: fragmentJson as unknown as LifeEvent[],
   crash: crashJson as unknown as LifeEvent[],
+  world: worldJson as unknown as WorldEvent[],
   survival: survivalJson as unknown as SurvivalEvent[],
   arrival: arrivalJson as unknown as LifeEvent[],
   newbornYears: newbornYearsJson as unknown as LifeEvent[],
