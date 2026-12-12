@@ -61,6 +61,7 @@ const allGains = (): { where: string; gain: Gain }[] => {
     ...lifepathData.survival,
     ...lifepathData.arrival,
     ...lifepathData.newbornYears,
+    ...lifepathData.newbornWorld,
     ...lifepathData.animalYears,
     ...lifepathData.animalArrival,
   ].forEach((e) => e.options.forEach((o, i) => fromOption(`${e.id}/${i}`, o)));
@@ -78,6 +79,7 @@ const allChecks = () => {
       ...lifepathData.survival,
       ...lifepathData.arrival,
       ...lifepathData.newbornYears,
+      ...lifepathData.newbornWorld,
       ...lifepathData.animalYears,
       ...lifepathData.animalArrival,
     ].flatMap((e) => e.options.map((o, i) => [`${e.id}/${i}`, o] as [string, LifeOption])),
@@ -120,6 +122,7 @@ describe('データの参照（公式データにない名前を使わない）'
       ...lifepathData.survival,
       ...lifepathData.arrival,
       ...lifepathData.newbornYears,
+      ...lifepathData.newbornWorld,
       ...lifepathData.animalYears,
       ...lifepathData.animalArrival,
     ].map((e) => e.id);
@@ -569,7 +572,11 @@ describe('目標の場面（同じ目標でも年齢で起きることが変わ�
 describe('個性と、個性に合わせた出来事', () => {
   const talentTable = lifepathData.birth.find((t) => t.id === 'talent')!;
   const talentIds = talentTable.entries.map((e) => e.id);
-  const talentEvents = [...lifepathData.survival, ...lifepathData.world].filter((e) => e.talents);
+  const talentEvents = [
+    ...lifepathData.survival,
+    ...lifepathData.world,
+    ...lifepathData.newbornYears,
+  ].filter((e) => e.talents);
   it('個性の出来事が指す個性は、生まれの個性の表にある', () => {
     talentEvents.forEach((e) => e.talents!.forEach((t) => expect(talentIds, e.id).toContain(t)));
   });
@@ -589,6 +596,28 @@ describe('個性と、個性に合わせた出来事', () => {
     [false, true].forEach((supplement) => {
       lives(supplement).forEach((st) => {
         if (!supplement) expect(supplementTalents).not.toContain(st.talent);
+        st.usedEvents
+          .map((id) => talentEvents.find((e) => e.id === id))
+          .forEach((e) => e && expect(e.talents, e.id).toContain(st.talent));
+      });
+    });
+  });
+  it('崩壊のあとに生まれた子にも個性があり（生まれの個性の表と同じID）、その個性の出来事がある', () => {
+    const newbornTalents = lifepathData.newborn.find((t) => t.id === 'talent')!.entries;
+    newbornTalents.forEach((t) => {
+      expect(talentIds, t.id).toContain(t.id);
+      expect(lifepathData.newbornYears.some((e) => e.talents?.includes(t.id)), t.id).toBe(true);
+    });
+  });
+  it('崩壊のあとに生まれた子は、1年ごとに3つの出来事（世界・選ぶ・このころの続き）。選ぶのは1年に1つ', () => {
+    [0, 1, 2, 3, 4].forEach((age) => {
+      Array.from({ length: 20 }, (_, k) => autoPlay(age, `nb-${k}`)).forEach((st) => {
+        if (st.animal) return;
+        expect(talentIds).toContain(st.talent);
+        const years = age + 1;
+        expect(st.scenes).toHaveLength(1 + years * 3);
+        const chosen = st.log.filter((l) => !l.auto && l.age !== null);
+        expect(chosen).toHaveLength(years);
         st.usedEvents
           .map((id) => talentEvents.find((e) => e.id === id))
           .forEach((e) => e && expect(e.talents, e.id).toContain(st.talent));

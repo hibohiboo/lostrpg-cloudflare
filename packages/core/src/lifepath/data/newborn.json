@@ -158,5 +158,324 @@
         }
       }
     ]
+  },
+  {
+    "id": "talent",
+    "title": "個性",
+    "entries": [
+      {
+        "id": "big",
+        "label": "体が大きい",
+        "text": "よく飲み、よく眠る、大きな赤ん坊だった。",
+        "p": 4,
+        "gain": {
+          "specialties": {
+            "受ける": 1
+          }
+        }
+      },
+      {
+        "id": "little",
+        "label": "体が小さい",
+        "text": "小さく生まれた。みんな、無事に育つか心配した。",
+        "p": 4,
+        "gain": {
+          "specialties": {
+            "隠れる": 1
+          }
+        }
+      },
+      {
+        "id": "loud",
+        "label": "声が大きい",
+        "text": "泣き声が、キャンプの端まで響いた。",
+        "p": 4,
+        "gain": {
+          "specialties": {
+            "叫ぶ": 1
+          }
+        }
+      },
+      {
+        "id": "coward",
+        "label": "怖がり",
+        "text": "物音がするたび、誰かの服にしがみついた。",
+        "p": 4,
+        "gain": {
+          "specialties": {
+            "予感": 1
+          }
+        }
+      },
+      {
+        "id": "calm",
+        "label": "落ち着いている",
+        "text": "めったに泣かない子だった。じっと焚き火を見ていた。",
+        "p": 4,
+        "gain": {
+          "specialties": {
+            "待つ": 1
+          }
+        }
+      },
+      {
+        "id": "glutton",
+        "label": "食いしん坊",
+        "text": "何でも口に入れた。食べものの匂いには、誰より早く気づいた。",
+        "p": 4,
+        "gain": {
+          "specialties": {
+            "料理": 1
+          }
+        }
+      },
+      {
+        "id": "nightowl",
+        "label": "夜ふかし",
+        "text": "夜になると目がさえた。暗闇の音を、じっと聞いていた。",
+        "p": 4,
+        "gain": {
+          "specialties": {
+            "聴く": 1
+          }
+        }
+      },
+      {
+        "id": "tough",
+        "label": "丈夫",
+        "text": "熱ひとつ出さずに育った。",
+        "p": 4,
+        "gain": {
+          "specialties": {
+            "休まない": 1
+          }
+        }
+      },
+      {
+        "id": "climber",
+        "label": "木登りが得意",
+        "text": "歩くより先に、何かによじ登っていた。",
+        "p": 4,
+        "gain": {
+          "specialties": {
+            "跳ぶ": 1
+          }
+        }
+      },
+      {
+        "id": "prankster",
+        "label": "いたずら好き",
+        "text": "目を離すと、何かを散らかしていた。",
+        "p": 4,
+        "gain": {
+          "specialties": {
+            "罠": 1
+          }
+        }
+      },
+      {
+        "id": "animal",
+        "label": "動物好き",
+        "text": "犬や鳥を見ると、手を伸ばして笑った。",
+        "p": 4,
+        "gain": {
+          "specialties": {
+            "追跡": 1
+          }
+        }
+      },
+      {
+        "id": "hope",
+        "label": "まわりを明るくする",
+        "text": "よく笑う子だった。笑い声を聞くと、みんなの顔がほころんだ。",
+        "p": 4,
+        "gain": {
+          "specialties": {
+            "歌う": 1
+          }
+        }
+      },
+      {
+        "id": "scout",
+        "label": "目ざとい",
+        "text": "落ちている光るものを、すぐに見つけた。",
+        "p": 4,
+        "gain": {
+          "specialties": {
+            "見つける": 1
+          }
+        }
+      },
+      {
+        "id": "professor",
+        "label": "物知り",
+        "text": "「なんで？」が口ぐせだった。",
+        "p": 4,
+        "gain": {
+          "specialties": {
+            "雑学": 1
+          }
+        }
+      },
+      {
+        "id": "fighter",
+        "label": "運動神経がいい",
+        "text": "じっとしていられなかった。走り出したら止まらない。",
+        "p": 4,
+        "gain": {
+          "specialties": {
+            "走る": 1
+          }
+        }
+      },
+      {
+        "id": "worker",
+        "label": "手先が器用",
+        "text": "小石や木ぎれを、いつまでも並べたり積んだりしていた。",
+        "p": 4,
+        "gain": {
+          "specialties": {
+            "作る": 1
+          }
+        }
+      },
+      {
+        "id": "hunter",
+        "label": "狙いが正確",
+        "text": "投げた木の実が、狙ったところにちゃんと当たった。",
+        "p": 4,
+        "gain": {
+          "specialties": {
+            "投げる": 1
+          }
+        }
+      },
+      {
+        "id": "talker",
+        "label": "口が達者",
+        "text": "しゃべりはじめたら、止まらなかった。",
+        "p": 4,
+        "gain": {
+          "specialties": {
+            "伝える": 1
+          }
+        }
+      },
+      {
+        "id": "stubborn",
+        "label": "負けず嫌い",
+        "text": "転んでも転んでも、泣かずに立ち上がった。",
+        "p": 4,
+        "gain": {
+          "specialties": {
+            "耐える": 1
+          }
+        }
+      },
+      {
+        "id": "mama",
+        "label": "世話好き",
+        "text": "泣いている赤ん坊を見ると、そばに行って頭をなでた。",
+        "p": 4,
+        "gain": {
+          "specialties": {
+            "手当": 1
+          }
+        }
+      },
+      {
+        "id": "dreamer",
+        "label": "空想好き",
+        "text": "誰もいないほうを見て、ひとりで話していた。",
+        "p": 4,
+        "gain": {
+          "specialties": {
+            "閃く": 1
+          }
+        }
+      },
+      {
+        "id": "artist",
+        "label": "絵がうまい",
+        "text": "地面に棒で、不思議な模様を描いていた。",
+        "p": 4,
+        "gain": {
+          "specialties": {
+            "作る": 1
+          }
+        }
+      },
+      {
+        "id": "swimmer",
+        "label": "泳ぎが得意",
+        "text": "水たまりを見ると、飛び込まずにいられなかった。",
+        "p": 4,
+        "gain": {
+          "specialties": {
+            "泳ぐ": 1
+          }
+        }
+      },
+      {
+        "id": "beloved",
+        "label": "動物に好かれる",
+        "text": "野良犬も、なぜかこの子の前では尻尾を振った。",
+        "p": 4,
+        "supplement": true,
+        "gain": {
+          "specialties": {
+            "聴く": 1
+          }
+        }
+      },
+      {
+        "id": "seer",
+        "label": "不思議なものが見える",
+        "text": "誰もいない空を指さして、笑ったり泣いたりした。",
+        "p": 4,
+        "supplement": true,
+        "gain": {
+          "specialties": {
+            "予感": 1
+          }
+        }
+      },
+      {
+        "id": "star",
+        "label": "人前に立つのが好き",
+        "text": "みんなが見ていると、張り切って踊った。",
+        "p": 4,
+        "supplement": true,
+        "gain": {
+          "specialties": {
+            "歌う": 1
+          }
+        }
+      },
+      {
+        "id": "shopplay",
+        "label": "お店ごっこが好き",
+        "text": "拾った石を並べて、誰かと取り替えっこばかりしていた。",
+        "p": 4,
+        "supplement": true,
+        "gain": {
+          "specialties": {
+            "鑑定": 1
+          }
+        }
+      },
+      {
+        "id": "rider",
+        "label": "乗り物好き",
+        "text": "台車に乗せてもらうと、いつまでも降りなかった。",
+        "p": 4,
+        "supplement": true,
+        "gain": {
+          "specialties": {
+            "操作": 1
+          }
+        }
+      }
+    ]
   }
 ]

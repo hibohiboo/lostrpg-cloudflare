@@ -116,16 +116,28 @@ const animalScenes = (age: number): Scene[] => {
   return [{ kind: 'animalBirth' }, ...years, { kind: 'animalArrival', age: Math.max(age - 1, 0) }];
 };
 
+/**
+ * 崩壊のあとに生まれた子：生まれ（場所・育ての親・個性）のあと、1年ごとに3つの出来事（作者指定）。
+ * キャンプと世界の出来事（自動）・選ぶ出来事・このころの続き（自動）。0歳からいまの年齢までの1年ずつ
+ */
+const NEWBORN_YEAR_PLAN = ['world', 'choice', 'auto'] as const;
+const newbornScenes = (age: number): Scene[] => {
+  const years = Array.from({ length: age + 1 }, (_, i) => i);
+  return [
+    { kind: 'newbornBirth' },
+    ...years.flatMap((a) =>
+      NEWBORN_YEAR_PLAN.map((k): Scene => {
+        if (k === 'world') return { kind: 'newbornWorld', age: a, auto: true };
+        return k === 'auto' ? { kind: 'newbornYear', age: a, auto: true } : { kind: 'newbornYear', age: a };
+      }),
+    ),
+  ];
+};
+
 /** 開始時に、その年齢の人生の場面をすべて並べる */
 const buildScenes = (age: number, rng: Rng, data: LifepathData, animal: boolean): Scene[] => {
   if (animal) return animalScenes(age);
-  if (isBornAfterCollapse(age)) {
-    const years: Scene[] = Array.from({ length: age }, (_, i) => ({
-      kind: 'newbornYear',
-      age: i,
-    }));
-    return [{ kind: 'newbornBirth' }, ...years];
-  }
+  if (isBornAfterCollapse(age)) return newbornScenes(age);
   const collapseAge = age - YEARS_SINCE_COLLAPSE;
   const scenes: Scene[] = [{ kind: 'birth' }];
   if (collapseAge >= 5) {
@@ -303,6 +315,10 @@ const makePrompt = (ctx: Ctx, scene: Scene): Prompt => {
     }
     case 'newbornYear': {
       const p = eventPrompt(pickEvent(ctx, data.newbornYears, scene.age), scene.age);
+      return { ...p, title: `${scene.age}歳 ${p.title}` };
+    }
+    case 'newbornWorld': {
+      const p = eventPrompt(pickEvent(ctx, data.newbornWorld, scene.age), scene.age);
       return { ...p, title: `${scene.age}歳 ${p.title}` };
     }
     case 'animalBirth': {
