@@ -1,3 +1,6 @@
+import animalJson from './data/animal.json';
+import animalArrivalJson from './data/animalArrival.json';
+import animalYearsJson from './data/animalYears.json';
 import arrivalJson from './data/arrival.json';
 import birthJson from './data/birth.json';
 import crashJson from './data/crash.json';
@@ -35,6 +38,10 @@ export const lifepathData = {
   arrival: arrivalJson as unknown as LifeEvent[],
   newbornYears: newbornYearsJson as unknown as LifeEvent[],
   experiences: experienceJson as unknown as ExperienceEntry[],
+  /** 動物生まれ（サプリ利用時）：育てた獣・獣と暮らした年・人間のキャンプへ */
+  animal: animalJson as unknown as DrawTable[],
+  animalYears: animalYearsJson as unknown as LifeEvent[],
+  animalArrival: animalArrivalJson as unknown as LifeEvent[],
 };
 
 export type LifepathData = typeof lifepathData;

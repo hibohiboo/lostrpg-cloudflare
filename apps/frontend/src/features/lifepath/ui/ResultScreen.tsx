@@ -42,7 +42,7 @@ export const ResultScreen = ({
   // 使用不能の特技（＜キズ＞とその周囲）は、代用判定のもとにできない
   const usable = usableSpecialties(character.specialties, character.damagedSpecialties);
   const classNames = character.classes.map((c) => c.name).join('／');
-  const url = `${window.location.origin}/lifepath${toSearch({ age: state.age, seed: state.seed, choices: state.choices })}`;
+  const url = `${window.location.origin}/lifepath${toSearch({ age: state.age, seed: state.seed, choices: state.choices, supplement: state.supplement })}`;
 
   const headline = `${name || '名もなき子'}（${state.age}歳）${classNames}`;
   const shareText = ['LOST RPG ライフパス', headline, result.summary, url, `#${HASHTAG}`].join('\n');

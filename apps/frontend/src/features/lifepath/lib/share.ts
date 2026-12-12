@@ -3,6 +3,8 @@ export interface LifepathParams {
   age: number;
   seed: string;
   choices: number[];
+  /** サプリ（終末列島百景・関ヶ原暴竜平原）を利用する */
+  supplement?: boolean;
 }
 
 /** URL に debug=1 があると、特技・判定など結果までの伏せ札を途中でも見せる */
@@ -22,8 +24,11 @@ export const maskSpecialties = (note: string): string => {
 // eslint-disable-next-line sonarjs/pseudo-random
 export const randomSeed = () => Math.random().toString(36).slice(2, 8);
 
-export const toSearch = ({ age, seed, choices }: LifepathParams, debug = false) => {
+export const SUPPLEMENT_PARAM = 'sup';
+
+export const toSearch = ({ age, seed, choices, supplement }: LifepathParams, debug = false) => {
   const p = new URLSearchParams({ age: String(age), seed });
+  if (supplement) p.set(SUPPLEMENT_PARAM, '1');
   if (choices.length > 0) p.set('c', choices.join(''));
   if (debug) p.set(DEBUG_PARAM, '1');
   return `?${p.toString()}`;
@@ -35,7 +40,7 @@ export const fromSearch = (search: URLSearchParams): LifepathParams | null => {
   if (!seed || !Number.isInteger(age)) return null;
   // 選択肢は最大4つなので1桁ずつ並べる
   const choices = (search.get('c') ?? '').split('').map(Number).filter((n) => Number.isInteger(n));
-  return { age, seed, choices };
+  return { age, seed, choices, supplement: search.get(SUPPLEMENT_PARAM) === '1' };
 };
 
 /** キャラクター作成画面へ受け渡すときの sessionStorage のキー */

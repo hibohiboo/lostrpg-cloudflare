@@ -10,6 +10,7 @@ import {
   baseClassIds,
   findClass,
   findItem,
+  isSpecialty,
   weaponSpecialties,
   weaponAttack,
 } from './catalog';
@@ -28,6 +29,8 @@ import {
   classAgeAllowed,
   classesCompatible,
   isBornAfterCollapse,
+  SUPPLEMENT_CLASS_IDS,
+  NEWAGE_MIN_POINTS,
 } from './rules';
 import type { ExperienceEntry, LifepathState } from './types';
 import type {
@@ -41,19 +44,30 @@ import type { CharacterItem } from '@lostrpg/schemas/validation/items';
 const rank = (rng: Rng, keys: string[], points: Record<string, number>) =>
   shuffle(rng, keys).sort((a, b) => (points[b] ?? 0) - (points[a] ?? 0));
 
+/** 2つめのクラス：1つめと同時に取れて、適性が足りるもの（1つめの半分以上は、強制のクラスには求めない） */
+const secondClass = (ranked: string[], first: string, points: Record<string, number>, forced: boolean) => {
+  const second = ranked.find((id) => id !== first && classesCompatible(first, id));
+  const p1 = points[first] ?? 0;
+  const p2 = second ? (points[second] ?? 0) : 0;
+  return second && p2 >= SECOND_CLASS_MIN_POINTS && (forced || p2 * 2 >= p1) ? second : null;
+};
+
 export const decideClasses = (state: LifepathState, rng: Rng): string[] => {
+  // 動物生まれはヤセイジ。崩壊後の生まれはニューエイジでもある（作者指定：5歳未満はニューエイジ固定）
+  if (state.animal && isBornAfterCollapse(state.age)) return ['newage', 'wild'];
   if (isBornAfterCollapse(state.age)) return ['newage'];
-  // キズモノは、実際に消えない傷を負ったときだけ候補になる
-  const eligible = baseClassIds.filter(
-    (id) => classAgeAllowed(id, state.age) && (id !== 'wounded' || state.woundPart),
+  // キズモノは、実際に消えない傷を負ったときだけ候補になる。追加クラスはサプリを利用するときだけ
+  const eligible = [...baseClassIds, ...(state.supplement ? SUPPLEMENT_CLASS_IDS : [])].filter(
+    (id) =>
+      classAgeAllowed(id, state.age) &&
+      (id !== 'wounded' || state.woundPart) &&
+      (id !== 'newage' || (state.classPoints.newage ?? 0) >= NEWAGE_MIN_POINTS) &&
+      (id !== 'wild' || state.animal),
   );
   const ranked = rank(rng, eligible, state.classPoints);
-  const first = ranked[0];
-  const second = ranked.find((id) => id !== first && classesCompatible(first, id));
-  const p1 = state.classPoints[first] ?? 0;
-  const p2 = second ? (state.classPoints[second] ?? 0) : 0;
-  if (second && p2 >= SECOND_CLASS_MIN_POINTS && p2 * 2 >= p1) return [first, second];
-  return [first];
+  const first = state.animal ? 'wild' : ranked[0];
+  const second = secondClass(ranked, first, state.classPoints, state.animal);
+  return second ? [first, second] : [first];
 };
 
 /** 点数の高い6つ。使用不能の特技（＜キズ＞とその周囲）は取らない */
@@ -134,7 +148,8 @@ export const abilityTarget = (
   if (WEAPON_REQUIRED_ABILITIES.includes(a.name) && !weapon) return Infinity;
   if (WEAPON_ABILITIES.includes(a.name)) return weapon ? weapon.target : Infinity;
   const spec = abilitySpecialtyName(a.specialty);
-  return spec ? specialtyTarget(spec, specialties) : null;
+  // 《相棒》など特技でない指定は、自分では判定しない
+  return spec && isSpecialty(spec) ? specialtyTarget(spec, specialties) : null;
 };
 
 /** 取れるアビリティか：悪くても目標値7で判定できる（武器が前提なら武器を持っている） */
@@ -165,18 +180,18 @@ export const decideAbilities = (
     fit(a) * (1 + (state.abilityPoints[a.name] ?? 0) * 2);
   type AbilityData = NonNullable<ReturnType<typeof abilityGroupOf>>['list'][number];
   const chosen: AbilityData[] = classes
-    .flatMap((id) => abilityGroupOf(id)?.list ?? [])
+    .flatMap((id) => abilityGroupOf(id, state.supplement)?.list ?? [])
     .filter((a) => forced.includes(a.name));
   const take = (groupIds: string[]) => {
     const ok = groupIds
-      .flatMap((id) => abilityGroupOf(id)?.list ?? [])
+      .flatMap((id) => abilityGroupOf(id, state.supplement)?.list ?? [])
       .filter((a) => !chosen.some((c) => c.name === a.name) && !excluded.includes(a.name))
       .filter((a) => abilityReachable(a, specialties, weapon));
     if (ok.length > 0) chosen.push(weightedPick(rng, ok, weight));
   };
   // 取れるものがあれば、クラスごとに1つはそのクラスのアビリティを取る
   classes
-    .filter((id) => !chosen.some((c) => abilityGroupOf(id)?.list.some((a) => a.name === c.name)))
+    .filter((id) => !chosen.some((c) => abilityGroupOf(id, state.supplement)?.list.some((a) => a.name === c.name)))
     .forEach((id) => take([id]));
   // 残りは汎用と取得クラスから（汎用には指定特技のないアビリティが多いので尽きない）
   while (chosen.length < count) take(['general', ...classes]);
@@ -431,6 +446,19 @@ export interface LifepathResult {
   summary: string;
 }
 
+const summaryOf = (state: LifepathState, collapseAge: number) => {
+  const { origin } = state;
+  if (state.animal) {
+    const lost = isBornAfterCollapse(state.age)
+      ? '崩壊のあとに生まれ'
+      : `崩壊のとき${collapseAge}歳で家族とはぐれ`;
+    return `${lost}、${origin.beast ?? '獣'}に育てられた${state.age}歳。人の言葉は、キャンプで覚えた。`;
+  }
+  if (isBornAfterCollapse(state.age))
+    return `崩壊のあと、${origin.birthplace ?? ''}で生まれる。${origin.guardian ?? ''}に育てられた${state.age}歳。`;
+  return `${origin.region ?? ''}の${origin.family ?? ''}に生まれる。個性は「${origin.talent ?? ''}」。崩壊のとき${collapseAge}歳、5年を生き延びてキャンプに辿り着いた${state.age}歳。`;
+};
+
 export const buildCharacter = (
   state: LifepathState,
   data: LifepathData = lifepathData,
@@ -452,10 +480,7 @@ export const buildCharacter = (
   const belongings = packed;
   const collapseAge = state.age - YEARS_SINCE_COLLAPSE;
   const experience = chooseExperience(state, data);
-  const {origin} = state;
-  const summary = isBornAfterCollapse(state.age)
-    ? `崩壊のあと、${origin.birthplace ?? ''}で生まれる。${origin.guardian ?? ''}に育てられた${state.age}歳。`
-    : `${origin.region ?? ''}の${origin.family ?? ''}に生まれる。個性は「${origin.talent ?? ''}」。崩壊のとき${collapseAge}歳、5年を生き延びてキャンプに辿り着いた${state.age}歳。`;
+  const summary = summaryOf(state, collapseAge);
   const freeWriting = [
     `【ライフパス】シード: ${state.seed} / ${state.age}歳`,
     ...state.log.map((l) => {
@@ -507,7 +532,7 @@ export const buildCharacter = (
     totalExperience: 0,
     backbones: [],
     trophies: [],
-    supplements: { useStrangeField: false, useDragonPlain: false },
+    supplements: { useStrangeField: state.supplement, useDragonPlain: state.supplement },
     hideFromList: false,
   };
   return {

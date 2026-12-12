@@ -1081,7 +1081,8 @@
         "text": "発表会で拍手をもらった。あの音は今も耳に残っている。",
         "gain": {
           "classes": {
-            "hope": 2
+            "hope": 2,
+            "idol": 1
           },
           "experiences": [
             "34"
@@ -1165,7 +1166,8 @@
         "text": "隣の県まで走った。地図は頭の中に入っている。",
         "gain": {
           "classes": {
-            "scout": 2
+            "scout": 2,
+            "gale": 1
           }
         }
       },
@@ -1537,7 +1539,8 @@
       "success": {
         "gain": {
           "classes": {
-            "hunter": 1
+            "hunter": 1,
+            "tamer": 1
           }
         },
         "text": "拾った子猫に、毎日ミルクをやった。"
@@ -2040,7 +2043,8 @@
       "success": {
         "gain": {
           "classes": {
-            "hope": 1
+            "hope": 1,
+            "idol": 1
           }
         },
         "text": "ダンス教室で、初めて人前で踊った。"
@@ -2121,7 +2125,8 @@
       "success": {
         "gain": {
           "classes": {
-            "worker": 1
+            "worker": 1,
+            "sherman": 1
           }
         },
         "text": "夏祭りで、子どもみこしを担いだ。"
@@ -2179,6 +2184,391 @@
         "maxAge": 19,
         "success": "祭りの実行委員を任され、町じゅうを走り回った。",
         "failure": "雨で祭りが中止になり、準備がむだになった。"
+      }
+    ]
+  },
+  {
+    "id": "shopkeeper",
+    "label": "お店ごっこやフリマで売る",
+    "minAge": 5,
+    "maxAge": 19,
+    "supplement": true,
+    "gain": {
+      "specialties": {
+        "鑑定": 1,
+        "伝える": 1
+      },
+      "classes": {
+        "merchant": 1
+      }
+    },
+    "check": {
+      "specialties": [
+        "伝える",
+        "鑑定"
+      ],
+      "target": 7,
+      "success": {
+        "text": "お店ごっこで、どんぐりを「百円です」と売りさばいた。",
+        "gain": {
+          "classes": {
+            "merchant": 3
+          }
+        }
+      },
+      "failure": {
+        "text": "お釣りの計算をまちがえて、ぜんぶ損をした。",
+        "gain": {
+          "specialties": {
+            "待つ": 1
+          }
+        }
+      }
+    },
+    "scenes": [
+      {
+        "minAge": 5,
+        "maxAge": 11,
+        "success": "お店ごっこで、どんぐりを「百円です」と売りさばいた。",
+        "failure": "お釣りの計算をまちがえて、ぜんぶ損をした。"
+      },
+      {
+        "minAge": 5,
+        "maxAge": 11,
+        "success": "フリーマーケットで、古いおもちゃが全部売れた。",
+        "failure": "誰にも足を止めてもらえず、一日座っていた。"
+      },
+      {
+        "minAge": 5,
+        "maxAge": 11,
+        "success": "商店街のおじさんに、値札の書き方を教わった。",
+        "failure": "値段をつけすぎて、ひとつも売れなかった。"
+      },
+      {
+        "minAge": 12,
+        "maxAge": 19,
+        "success": "フリマアプリで、古着を仕入れて売るのが得意になった。",
+        "failure": "偽物をつかまされ、手元に在庫だけが残った。"
+      },
+      {
+        "minAge": 12,
+        "maxAge": 19,
+        "success": "文化祭の模擬店で、売り上げ一番になった。",
+        "failure": "仕入れすぎた材料が、山のように余った。"
+      },
+      {
+        "minAge": 12,
+        "maxAge": 19,
+        "success": "近所の店で店番をまかされ、常連さんの顔を覚えた。",
+        "failure": "レジの金額が合わず、閉店後まで数え直した。"
+      }
+    ]
+  },
+  {
+    "id": "shrine",
+    "label": "神社やお寺に通う",
+    "minAge": 4,
+    "maxAge": 19,
+    "supplement": true,
+    "gain": {
+      "specialties": {
+        "予感": 1,
+        "歩く": 1
+      },
+      "classes": {
+        "sherman": 1
+      }
+    },
+    "check": {
+      "specialties": [
+        "予感",
+        "歌う"
+      ],
+      "target": 7,
+      "success": {
+        "text": "祖母に連れられ、毎朝神社でお参りした。",
+        "gain": {
+          "classes": {
+            "sherman": 3
+          }
+        }
+      },
+      "failure": {
+        "text": "石段で転んで、膝をすりむいた。",
+        "gain": {
+          "specialties": {
+            "待つ": 1
+          }
+        }
+      }
+    },
+    "scenes": [
+      {
+        "minAge": 4,
+        "maxAge": 11,
+        "success": "祖母に連れられ、毎朝神社でお参りした。",
+        "failure": "石段で転んで、膝をすりむいた。"
+      },
+      {
+        "minAge": 4,
+        "maxAge": 11,
+        "success": "お祭りの夜、巫女さんの舞をずっと見ていた。",
+        "failure": "人ごみではぐれ、迷子のお知らせで呼ばれた。"
+      },
+      {
+        "minAge": 4,
+        "maxAge": 11,
+        "success": "おみくじの言葉が、なぜかよく当たった。",
+        "failure": "大凶を引いて、一週間落ちこんだ。"
+      },
+      {
+        "minAge": 12,
+        "maxAge": 19,
+        "success": "星占いや言い伝えの本を読みあさった。",
+        "failure": "占いを信じすぎて、友だちとけんかした。"
+      },
+      {
+        "minAge": 12,
+        "maxAge": 19,
+        "success": "お寺の住職に、昔の祈りの言葉を教わった。",
+        "failure": "座禅の途中で、足がしびれて倒れた。"
+      },
+      {
+        "minAge": 12,
+        "maxAge": 19,
+        "success": "夏祭りの神楽で、笛を任された。",
+        "failure": "本番で音を外し、境内が静まり返った。"
+      }
+    ]
+  },
+  {
+    "id": "stage",
+    "label": "人前で歌って踊る",
+    "minAge": 6,
+    "maxAge": 19,
+    "supplement": true,
+    "gain": {
+      "specialties": {
+        "歌う": 1,
+        "現れる": 1
+      },
+      "classes": {
+        "idol": 1
+      }
+    },
+    "check": {
+      "specialties": [
+        "歌う",
+        "現れる"
+      ],
+      "target": 7,
+      "success": {
+        "text": "学芸会で主役を演じ、拍手を浴びた。",
+        "gain": {
+          "classes": {
+            "idol": 3
+          }
+        }
+      },
+      "failure": {
+        "text": "セリフが飛んで、舞台の上で固まった。",
+        "gain": {
+          "specialties": {
+            "耐える": 1
+          }
+        }
+      }
+    },
+    "scenes": [
+      {
+        "minAge": 6,
+        "maxAge": 11,
+        "success": "学芸会で主役を演じ、拍手を浴びた。",
+        "failure": "セリフが飛んで、舞台の上で固まった。"
+      },
+      {
+        "minAge": 6,
+        "maxAge": 11,
+        "success": "テレビの前で、アイドルの振り付けを完コピした。",
+        "failure": "踊りすぎて、テーブルの角に頭をぶつけた。"
+      },
+      {
+        "minAge": 6,
+        "maxAge": 11,
+        "success": "地域ののど自慢で、鐘がいっぱい鳴った。",
+        "failure": "緊張で声が裏返った。"
+      },
+      {
+        "minAge": 12,
+        "maxAge": 19,
+        "success": "友だちとユニットを組み、ライブハウスに立った。",
+        "failure": "客席には、家族しかいなかった。"
+      },
+      {
+        "minAge": 12,
+        "maxAge": 19,
+        "success": "動画に上げたダンスが、少しだけ話題になった。",
+        "failure": "知らない人の心ないコメントに、眠れなくなった。"
+      },
+      {
+        "minAge": 12,
+        "maxAge": 19,
+        "success": "オーディションで、最終審査まで残った。",
+        "failure": "書類で落ちた。それでも、歌うのはやめなかった。"
+      }
+    ]
+  },
+  {
+    "id": "speed",
+    "label": "自転車やカートで飛ばす",
+    "minAge": 6,
+    "maxAge": 19,
+    "supplement": true,
+    "gain": {
+      "specialties": {
+        "操作": 1,
+        "反応": 1
+      },
+      "classes": {
+        "gale": 1
+      }
+    },
+    "check": {
+      "specialties": [
+        "操作",
+        "反応"
+      ],
+      "target": 7,
+      "success": {
+        "text": "坂道を、ブレーキをかけずに駆け下りた。",
+        "gain": {
+          "classes": {
+            "gale": 3
+          }
+        }
+      },
+      "failure": {
+        "text": "カーブを曲がりきれず、植えこみに突っこんだ。",
+        "gain": {
+          "specialties": {
+            "落ちる": 1
+          }
+        }
+      }
+    },
+    "scenes": [
+      {
+        "minAge": 6,
+        "maxAge": 11,
+        "success": "坂道を、ブレーキをかけずに駆け下りた。",
+        "failure": "カーブを曲がりきれず、植えこみに突っこんだ。"
+      },
+      {
+        "minAge": 6,
+        "maxAge": 11,
+        "success": "遊園地のゴーカートで、大人を抜いた。",
+        "failure": "壁にぶつかって、係の人に止められた。"
+      },
+      {
+        "minAge": 6,
+        "maxAge": 11,
+        "success": "新聞配達のお兄さんより速く、町を一周した。",
+        "failure": "チェーンが外れ、押して帰った。"
+      },
+      {
+        "minAge": 12,
+        "maxAge": 19,
+        "success": "BMXで、段差を跳び越える技を覚えた。",
+        "failure": "着地に失敗し、自転車がひしゃげた。"
+      },
+      {
+        "minAge": 12,
+        "maxAge": 19,
+        "success": "バイク屋に入りびたり、整備を手伝った。",
+        "failure": "油まみれの服で帰って、親に叱られた。"
+      },
+      {
+        "minAge": 12,
+        "maxAge": 19,
+        "success": "峠道を走る大人たちに、こっそりついていった。",
+        "failure": "置いていかれて、夜の山道で迷った。"
+      }
+    ]
+  },
+  {
+    "id": "dog",
+    "label": "犬を飼って育てる",
+    "minAge": 4,
+    "maxAge": 19,
+    "supplement": true,
+    "gain": {
+      "specialties": {
+        "伝える": 1,
+        "手当": 1
+      },
+      "classes": {
+        "tamer": 1
+      }
+    },
+    "check": {
+      "specialties": [
+        "伝える",
+        "捕らえる"
+      ],
+      "target": 7,
+      "success": {
+        "text": "子犬に「おすわり」を教えた。",
+        "gain": {
+          "classes": {
+            "tamer": 2
+          }
+        }
+      },
+      "failure": {
+        "text": "散歩の途中で引っぱられ、泥だらけになった。",
+        "gain": {
+          "specialties": {
+            "耐える": 1
+          }
+        }
+      }
+    },
+    "scenes": [
+      {
+        "minAge": 4,
+        "maxAge": 11,
+        "success": "子犬に「おすわり」を教えた。",
+        "failure": "散歩の途中で引っぱられ、泥だらけになった。"
+      },
+      {
+        "minAge": 4,
+        "maxAge": 11,
+        "success": "犬と一緒に、河原を駆け回った。",
+        "failure": "犬が脱走して、町じゅうを探し回った。"
+      },
+      {
+        "minAge": 4,
+        "maxAge": 11,
+        "success": "夜中に吠える犬の隣で、一緒に眠った。",
+        "failure": "犬にお菓子を取られて泣いた。"
+      },
+      {
+        "minAge": 12,
+        "maxAge": 19,
+        "success": "近所の犬たちの散歩を、まとめて引き受けた。",
+        "failure": "リードが絡まって、犬団子になった。"
+      },
+      {
+        "minAge": 12,
+        "maxAge": 19,
+        "success": "ドッグスクールで、訓練の手伝いをした。",
+        "failure": "言うことを聞かない大型犬に、ずっと振り回された。"
+      },
+      {
+        "minAge": 12,
+        "maxAge": 19,
+        "success": "保護犬の世話をするボランティアに通った。",
+        "failure": "慣れない犬に手を噛まれた。"
       }
     ]
   }

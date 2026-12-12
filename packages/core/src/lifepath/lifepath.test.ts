@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { classList } from '../game-data/character';
 import { items } from '../game-data/item';
 import { bodyParts, damagedWithSurroundings } from '../game-data/speciality';
 import {
@@ -15,6 +14,7 @@ import {
 import {
   abilityGroupOf,
   findAbility,
+  findClass,
   abilitySpecialtyName,
   findItem,
   isSpecialty,
@@ -31,6 +31,8 @@ import {
   ABILITY_MAX_TARGET,
   WEAPON_REQUIRED_ABILITIES,
   abilityCountFor,
+  SUPPLEMENT_CLASS_IDS,
+  ANIMAL_BIRTH_MAX_AGE,
 } from './rules';
 import type { Gain, LifeOption, LifepathState } from './types';
 
@@ -46,7 +48,7 @@ const allGains = (): { where: string; gain: Gain }[] => {
       if (o.check.failure.gain) out.push({ where: `${where}/失敗`, gain: o.check.failure.gain });
     }
   };
-  [...lifepathData.birth, ...lifepathData.newborn].forEach((t) =>
+  [...lifepathData.birth, ...lifepathData.newborn, ...lifepathData.animal].forEach((t) =>
     t.entries.forEach((e) => {
       if (e.gain) out.push({ where: `${t.id}/${e.id}`, gain: e.gain });
     }),
@@ -59,6 +61,8 @@ const allGains = (): { where: string; gain: Gain }[] => {
     ...lifepathData.survival,
     ...lifepathData.arrival,
     ...lifepathData.newbornYears,
+    ...lifepathData.animalYears,
+    ...lifepathData.animalArrival,
   ].forEach((e) => e.options.forEach((o, i) => fromOption(`${e.id}/${i}`, o)));
   return out;
 };
@@ -74,6 +78,8 @@ const allChecks = () => {
       ...lifepathData.survival,
       ...lifepathData.arrival,
       ...lifepathData.newbornYears,
+      ...lifepathData.animalYears,
+      ...lifepathData.animalArrival,
     ].flatMap((e) => e.options.map((o, i) => [`${e.id}/${i}`, o] as [string, LifeOption])),
   ];
   opts.forEach(([where, o]) => {
@@ -87,7 +93,7 @@ describe('データの参照（公式データにない名前を使わない）'
   it.each(gains)('$where の特技・クラス・アビリティ・アイテム・経験表が存在する', ({ gain }) => {
     Object.keys(gain.specialties ?? {}).forEach((s) => expect(isSpecialty(s), s).toBe(true));
     Object.keys(gain.classes ?? {}).forEach((c) =>
-      expect(classList.some((x) => x.id === c), c).toBe(true),
+      expect(!!findClass(c), c).toBe(true),
     );
     Object.keys(gain.abilities ?? {}).forEach((a) => expect(findAbility(a), a).toBeDefined());
     (gain.items ?? []).forEach((i) => expect(findItem(i), i).toBeDefined());
@@ -114,6 +120,8 @@ describe('データの参照（公式データにない名前を使わない）'
       ...lifepathData.survival,
       ...lifepathData.arrival,
       ...lifepathData.newbornYears,
+      ...lifepathData.animalYears,
+      ...lifepathData.animalArrival,
     ].map((e) => e.id);
     expect(new Set(ids).size).toBe(ids.length);
   });
@@ -164,18 +172,38 @@ describe('どの年齢でもイベントが尽きない', () => {
   });
 });
 
+/** 追加クラスはサプリを利用するときだけ。動物生まれはヤセイジ（サプリ利用時・10歳以下だけ） */
+const expectSupplementRules = (
+  state: LifepathState,
+  r: ReturnType<typeof buildCharacter>,
+  supplement: boolean,
+) => {
+  if (!supplement) r.classes.forEach((id) => expect(SUPPLEMENT_CLASS_IDS).not.toContain(id));
+  expect(r.character.supplements).toEqual({ useStrangeField: supplement, useDragonPlain: supplement });
+  if (state.animal) {
+    expect(supplement && state.age <= ANIMAL_BIRTH_MAX_AGE).toBe(true);
+    expect(r.classes).toContain('wild');
+  } else expect(r.classes).not.toContain('wild');
+};
+
 describe('できあがるキャラクターがルールを守る', () => {
-  const cases = ages.flatMap((age) => seeds.map((seed) => ({ age, seed })));
-  it.each(cases)('$age 歳 / $seed', ({ age, seed }) => {
-    const r = buildCharacter(autoPlay(age, seed));
+  const cases = [false, true].flatMap((supplement) =>
+    ages.flatMap((age) =>
+      seeds.slice(0, supplement ? 15 : seeds.length).map((seed) => ({ age, seed, supplement })),
+    ),
+  );
+  it.each(cases)('$age 歳 / $seed / サプリ $supplement', ({ age, seed, supplement }) => {
+    const state = autoPlay(age, seed, undefined, supplement);
+    const r = buildCharacter(state);
     const { character } = r;
     const ids = r.classes;
+    expectSupplementRules(state, r, supplement);
     // クラスは1か2
     expect(ids.length).toBeGreaterThanOrEqual(1);
     expect(ids.length).toBeLessThanOrEqual(2);
     expect(new Set(ids).size).toBe(ids.length);
     // 5歳未満はニューエイジ固定
-    if (age < 5) expect(ids).toEqual(['newage']);
+    if (age < 5) expect(ids).toEqual(state.animal ? ['newage', 'wild'] : ['newage']);
     // 年齢制限：オトナは20歳以上、ニューエイジは10歳以下
     if (ids.includes('adult')) expect(age).toBeGreaterThanOrEqual(20);
     if (ids.includes('newage')) expect(age).toBeLessThanOrEqual(10);
@@ -189,7 +217,9 @@ describe('できあがるキャラクターがルールを守る', () => {
     // アビリティはクラス1なら4、クラス2なら3。重複なし。汎用か取得クラスのもの
     expect(r.abilities).toHaveLength(abilityCountFor(ids.length));
     expect(new Set(r.abilities).size).toBe(r.abilities.length);
-    const allowed = ['general', ...ids].flatMap((g) => abilityGroupOf(g)!.list.map((a) => a.name));
+    const allowed = ['general', ...ids].flatMap((g) =>
+      abilityGroupOf(g, supplement)!.list.map((a) => a.name),
+    );
     r.abilities.forEach((a) => expect(allowed).toContain(a));
     // 各クラスから1つ以上（そのクラスに、取れるアビリティがあれば）
     const weapon = bestWeapon(
@@ -197,7 +227,7 @@ describe('できあがるキャラクターがルールを守る', () => {
       usableSpecialties(r.specialties, character.damagedSpecialties),
     );
     ids.forEach((id) => {
-      const group = abilityGroupOf(id)!.list;
+      const group = abilityGroupOf(id, supplement)!.list;
       if (group.some((x) => abilityReachable(x, usableSpecialties(r.specialties, character.damagedSpecialties), weapon)))
         expect(r.abilities.some((a) => group.some((x) => x.name === a)), id).toBe(true);
     });
@@ -216,7 +246,7 @@ describe('できあがるキャラクターがルールを守る', () => {
     // アビリティの指定特技は、使える特技から数えて、悪くても目標値7で判定できる
     character.abilities.forEach((a) => {
       const spec = abilitySpecialtyName(a.specialty);
-      if (spec)
+      if (spec && isSpecialty(spec))
         expect(specialtyTarget(spec, usable), `${a.name}${a.specialty}`).toBeLessThanOrEqual(
           ABILITY_MAX_TARGET,
         );
@@ -500,6 +530,66 @@ describe('目標の場面（同じ目標でも年齢で起きることが変わ�
   );
   it.each(cases)('$id は「$stage」の毎年、違う場面になる', ({ years, g }) => {
     expect(canAssign(years, g.scenes ?? [])).toBe(true);
+  });
+});
+
+describe('サプリ・動物生まれ・ニューエイジ', () => {
+  const lives = (supplement: boolean, from: number, to: number, n = 60) =>
+    Array.from({ length: to - from + 1 }, (_, i) => from + i).flatMap((age) =>
+      Array.from({ length: n }, (_, k) => autoPlay(age, `sup-${k}`, undefined, supplement)),
+    );
+  it('サプリを利用しないと、サプリの出来事・目標・動物生まれは起きない', () => {
+    const supplementIds = [
+      ...lifepathData.survival,
+      ...lifepathData.world,
+      ...lifepathData.goals,
+    ]
+      .filter((e) => e.supplement)
+      .map((e) => e.id);
+    lives(false, 0, MAX_AGE, 10).forEach((st) => {
+      expect(st.animal).toBe(false);
+      st.usedEvents.forEach((id) => expect(supplementIds).not.toContain(id.split('@')[0]));
+    });
+  });
+  it('サプリを利用すると、追加クラスがどれも選ばれうる', () => {
+    const got = new Set(lives(true, 0, MAX_AGE, 25).flatMap((st) => buildCharacter(st).classes));
+    SUPPLEMENT_CLASS_IDS.forEach((id) => expect(got, id).toContain(id));
+  });
+  it('動物生まれは10歳以下で、ときどき起きる。獣と暮らした年を1年ずつ選び、最後に人間のキャンプへ', () => {
+    const young = lives(true, 0, ANIMAL_BIRTH_MAX_AGE);
+    const animal = young.filter((st) => st.animal);
+    expect(animal.length).toBeGreaterThan(0);
+    expect(animal.length / young.length).toBeLessThan(0.15);
+    expect(lives(true, ANIMAL_BIRTH_MAX_AGE + 1, MAX_AGE, 20).some((st) => st.animal)).toBe(false);
+    animal.forEach((st) => {
+      const kinds = st.scenes.map((sc) => sc.kind);
+      expect(kinds[0]).toBe('animalBirth');
+      expect(kinds[kinds.length - 1]).toBe('animalArrival');
+      expect(kinds.filter((k) => k === 'animalYear')).toHaveLength(Math.min(st.age, 5));
+    });
+  });
+  it('獣と暮らした年の出来事は、どの年齢でも5つ以上ある', () => {
+    for (let a = 0; a < ANIMAL_BIRTH_MAX_AGE; a += 1)
+      expect(
+        lifepathData.animalYears.filter((e) => (e.minAge ?? 0) <= a && a <= (e.maxAge ?? 99)).length,
+        `${a}歳`,
+      ).toBeGreaterThanOrEqual(5);
+  });
+  it('5〜10歳でもニューエイジになりうる（11歳以上はならない）', () => {
+    [5, 7, 9, 10].forEach((age) =>
+      expect(
+        Array.from({ length: 80 }, (_, k) => buildCharacter(autoPlay(age, `na-${k}`)).classes).some(
+          (c) => c.includes('newage'),
+        ),
+        `${age}歳`,
+      ).toBe(true),
+    );
+  });
+  it('サプリの利用も URL の選択の列で再現できる', () => {
+    const st = autoPlay(8, 'replay-sup', undefined, true);
+    const again = replayLifepath(8, 'replay-sup', st.choices, undefined, true);
+    expect(again.log).toEqual(st.log);
+    expect(again.animal).toBe(st.animal);
   });
 });
 

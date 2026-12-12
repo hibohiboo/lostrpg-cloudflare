@@ -1697,7 +1697,10 @@
           },
           "experiences": [
             "25"
-          ]
+          ],
+          "classes": {
+            "newage": 1
+          }
         }
       },
       {
@@ -1832,6 +1835,297 @@
           },
           "classes": {
             "fighter": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "sup-market",
+    "category": "food",
+    "title": "物々交換の市",
+    "minAge": 8,
+    "maxAge": 23,
+    "supplement": true,
+    "text": "崩れた高架の下に、子どもたちの市が立っていた。缶詰、電池、乾いた薬草。お金はもう紙切れで、値打ちを決めるのは、目と口だけだ。",
+    "options": [
+      {
+        "label": "値切って食料を手に入れる",
+        "check": {
+          "specialties": [
+            "伝える",
+            "考える"
+          ],
+          "target": 7,
+          "success": {
+            "text": "言葉巧みに、缶詰を三つ手に入れた。",
+            "gain": {
+              "specialties": {
+                "伝える": 1
+              },
+              "classes": {
+                "merchant": 3
+              },
+              "abilities": {
+                "値切り": 1
+              },
+              "items": [
+                "ジャーキー"
+              ]
+            }
+          },
+          "failure": {
+            "text": "足もとを見られ、大事なものを手放した。",
+            "gain": {
+              "specialties": {
+                "耐える": 1
+              },
+              "classes": {
+                "merchant": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "label": "品物の目利きをする",
+        "text": "錆びた工具の山から、まだ使えるものを見分けた。",
+        "gain": {
+          "specialties": {
+            "鑑定": 1
+          },
+          "classes": {
+            "merchant": 2
+          }
+        }
+      },
+      {
+        "label": "売り子を手伝う",
+        "text": "呼びこみの声が、市でいちばん響いた。",
+        "gain": {
+          "specialties": {
+            "叫ぶ": 1
+          },
+          "classes": {
+            "merchant": 2,
+            "idol": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "sup-dog",
+    "category": "companion",
+    "title": "懐いた獣",
+    "minAge": 4,
+    "maxAge": 23,
+    "supplement": true,
+    "text": "あとをついてくる獣がいた。野生に還った犬の生き残りか、首輪の跡がある。人のいなくなった町で、獣もひとりだったのだろう。",
+    "options": [
+      {
+        "label": "名前をつけて連れて歩く",
+        "text": "呼べば、どこからでも駆けてくるようになった。",
+        "gain": {
+          "specialties": {
+            "伝える": 1
+          },
+          "classes": {
+            "tamer": 2
+          },
+          "abilities": {
+            "相棒": 1
+          },
+          "experiences": [
+            "12"
+          ]
+        }
+      },
+      {
+        "label": "食べ物を分ける",
+        "text": "あなたの分は減ったが、夜は温かかった。",
+        "gain": {
+          "specialties": {
+            "手当": 1
+          },
+          "classes": {
+            "tamer": 1,
+            "mama": 1
+          }
+        }
+      },
+      {
+        "label": "追い払う",
+        "text": "獣は、遠くからこちらを見ていた。",
+        "gain": {
+          "specialties": {
+            "叫ぶ": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "sup-shrine",
+    "category": "shelter",
+    "title": "森に呑まれた神社",
+    "minAge": 6,
+    "maxAge": 23,
+    "supplement": true,
+    "text": "鳥居の上まで蔦が這い、狛犬は苔に覆われていた。それでも拝殿の中だけは、なぜか乾いていて、風の音もしない。",
+    "options": [
+      {
+        "label": "手を合わせて祈る",
+        "text": "誰に祈ったのかは、わからない。けれど、胸の奥が静かになった。",
+        "gain": {
+          "specialties": {
+            "予感": 1,
+            "歌う": 1
+          },
+          "classes": {
+            "sherman": 3
+          }
+        }
+      },
+      {
+        "label": "夜明けまで星を見る",
+        "text": "街の灯りが消えた空には、星が降るほどあった。星の並びを覚えた。",
+        "gain": {
+          "specialties": {
+            "見つける": 1
+          },
+          "classes": {
+            "sherman": 2
+          },
+          "abilities": {
+            "星見": 1
+          }
+        }
+      },
+      {
+        "label": "お供え物を探す",
+        "text": "古い缶詰と、ろうそくが見つかった。",
+        "gain": {
+          "specialties": {
+            "探索": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "sup-song",
+    "category": "companion",
+    "title": "焚き火の歌",
+    "minAge": 6,
+    "maxAge": 23,
+    "supplement": true,
+    "text": "焚き火の向こうで、ひとりの子が歌いだした。崩壊の前に流行っていた歌だ。誰も歌詞を全部は覚えていないのに、みんな口ずさんでいた。",
+    "options": [
+      {
+        "label": "いっしょに歌う",
+        "text": "あなたの声が、輪の真ん中に届いた。泣いていた子が、顔を上げた。",
+        "gain": {
+          "specialties": {
+            "歌う": 1
+          },
+          "classes": {
+            "idol": 3
+          },
+          "abilities": {
+            "応援歌": 1
+          }
+        }
+      },
+      {
+        "label": "踊って盛り上げる",
+        "text": "手拍子が起きた。久しぶりに、みんなが笑った。",
+        "gain": {
+          "specialties": {
+            "現れる": 1
+          },
+          "classes": {
+            "idol": 2,
+            "hope": 1
+          }
+        }
+      },
+      {
+        "label": "黙って聞く",
+        "text": "知らない歌のはずなのに、懐かしかった。",
+        "gain": {
+          "specialties": {
+            "聴く": 1
+          },
+          "classes": {
+            "hope": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "sup-wheels",
+    "category": "danger",
+    "title": "錆びた自転車",
+    "minAge": 8,
+    "maxAge": 23,
+    "supplement": true,
+    "text": "獣の群れに追われていた。乗り捨てられた自転車が、草に埋もれて倒れている。タイヤは、まだ空気が残っていた。",
+    "options": [
+      {
+        "label": "飛び乗って逃げる",
+        "check": {
+          "specialties": [
+            "操作",
+            "反応"
+          ],
+          "target": 7,
+          "success": {
+            "text": "ひび割れた道路を、風のように駆け抜けた。",
+            "gain": {
+              "specialties": {
+                "操作": 1
+              },
+              "classes": {
+                "gale": 3
+              },
+              "abilities": {
+                "スピードスター": 1
+              }
+            }
+          },
+          "failure": {
+            "text": "転倒し、膝をしたたかに打った。それでも、逃げきった。",
+            "gain": {
+              "specialties": {
+                "落ちる": 1
+              },
+              "classes": {
+                "gale": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "label": "走って逃げる",
+        "text": "息が切れるまで走った。足だけは、誰にも負けない。",
+        "gain": {
+          "specialties": {
+            "走る": 1
+          },
+          "classes": {
+            "gale": 2
+          }
+        }
+      },
+      {
+        "label": "茂みに隠れる",
+        "text": "獣は、鼻を鳴らして通り過ぎた。",
+        "gain": {
+          "specialties": {
+            "隠れる": 1
           }
         }
       }

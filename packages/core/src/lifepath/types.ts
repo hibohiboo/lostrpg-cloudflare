@@ -37,6 +37,8 @@ export interface LifeOption {
 export interface AgeRange {
   minAge?: number;
   maxAge?: number;
+  /** サプリを利用するときだけ起きる（追加クラスの適性がたまる出来事など） */
+  supplement?: boolean;
 }
 
 export interface LifeEvent extends AgeRange {
@@ -114,7 +116,10 @@ export type Scene =
   | { kind: 'world'; age: number; year: number; auto?: boolean }
   | { kind: 'survival'; age: number; year: number; category: SurvivalCategory; auto?: boolean }
   | { kind: 'arrival'; age: number }
-  | { kind: 'newbornYear'; age: number };
+  | { kind: 'newbornYear'; age: number }
+  | { kind: 'animalBirth' }
+  | { kind: 'animalYear'; age: number }
+  | { kind: 'animalArrival'; age: number };
 
 export interface DrawResult {
   table: string;
@@ -179,4 +184,8 @@ export interface LifepathState {
   usedEvents: string[];
   /** 生まれの抽選で決まったラベル（要約用） */
   origin: Record<string, string>;
+  /** サプリ（終末列島百景・関ヶ原暴竜平原）を利用する：追加クラスも選ばれる */
+  supplement: boolean;
+  /** 動物生まれ（獣に育てられた）：ヤセイジになる（サプリ利用時・10歳以下で低確率） */
+  animal: boolean;
 }

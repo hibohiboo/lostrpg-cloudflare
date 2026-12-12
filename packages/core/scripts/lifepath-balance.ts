@@ -2,8 +2,13 @@
  * ライフパスのバランス検査。シードを変えて N 周自動で回し、分布を集計する。
  *   bun scripts/lifepath-balance.ts            # 1000周、年齢は0〜24を均等に
  *   bun scripts/lifepath-balance.ts 1000 15    # 1000周、15歳だけ
+ *   SUPPLEMENT=1 bun scripts/lifepath-balance.ts  # サプリを利用（追加クラス・動物生まれ）
  */
-import { classList } from '../src/game-data/character';
+import {
+  classList,
+  dragonPlainClassList,
+  strangeFieldsClassList,
+} from '../src/game-data/character';
 import {
   abilitySpecialtyName,
   allBelongings,
@@ -12,10 +17,11 @@ import {
   MAX_AGE,
   specialtyTarget,
 } from '../src/lifepath';
-import { findItem } from '../src/lifepath/catalog';
+import { findItem, isSpecialty } from '../src/lifepath/catalog';
 
 const runs = Number(process.argv[2] ?? 1000);
 const fixedAge = process.argv[3] !== undefined ? Number(process.argv[3]) : null;
+const supplement = process.env.SUPPLEMENT === '1';
 
 const count = new Map<string, Map<string, number>>();
 const inc = (table: string, key: string, n = 1) => {
@@ -24,11 +30,12 @@ const inc = (table: string, key: string, n = 1) => {
   t.set(key, (t.get(key) ?? 0) + n);
 };
 const nums: Record<string, number[]> = { totalJ: [], scenes: [] };
-const className = (id: string) => classList.find((c) => c.id === id)?.name ?? id;
+const className = (id: string) =>
+  [...classList, ...strangeFieldsClassList, ...dragonPlainClassList].find((c) => c.id === id)?.name ?? id;
 
 for (let i = 0; i < runs; i += 1) {
   const age = fixedAge ?? i % (MAX_AGE + 1);
-  const state = autoPlay(age, `balance-${i}`);
+  const state = autoPlay(age, `balance-${i}`, undefined, supplement);
   const r = buildCharacter(state);
   inc('クラス', [...r.classes].sort().map(className).join('+'));
   inc('クラスの数', String(r.classes.length));
@@ -38,7 +45,7 @@ for (let i = 0; i < runs; i += 1) {
   r.character.abilities.forEach((a) => {
     const spec = abilitySpecialtyName(a.specialty);
     // 指定特技のあるアビリティだけを数える（「-」「なし」「自由」は除く）
-    if (spec) inc('アビリティの指定特技の目標値', `目標値${specialtyTarget(spec, r.specialties)}`);
+    if (spec && isSpecialty(spec)) inc('アビリティの指定特技の目標値', `目標値${specialtyTarget(spec, r.specialties)}`);
     // 武器攻撃は装備中の武器の指定特技で数える
     if (a.name === '武器攻撃' && r.attackWeapon)
       inc('アビリティの指定特技の目標値', `目標値${r.attackWeapon.target}`);

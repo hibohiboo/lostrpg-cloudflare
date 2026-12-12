@@ -20,7 +20,7 @@
       { "id": "big", "label": "大家族", "text": "いつも誰かの声がする、にぎやかな家だった。", "p": 15, "gain": { "specialties": { "叫ぶ": 1 }, "classes": { "mama": 1 }, "experiences": ["13"] } },
       { "id": "single", "label": "ひとり親の家", "text": "親はいつも忙しそうだった。そのぶん、ふたりの時間は大切だった。", "p": 15, "gain": { "specialties": { "料理": 1 }, "classes": { "mama": 1 } } },
       { "id": "grand", "label": "祖父母と暮らす家", "text": "昔の話をたくさん聞いて育った。", "p": 10, "gain": { "specialties": { "雑学": 1 }, "classes": { "professor": 1 } } },
-      { "id": "shop", "label": "店をやっている家", "text": "店先が遊び場だった。品物の目利きは自然と身についた。", "p": 10, "gain": { "specialties": { "鑑定": 1 }, "classes": { "worker": 1 } } },
+      { "id": "shop", "label": "店をやっている家", "text": "店先が遊び場だった。品物の目利きは自然と身についた。", "p": 10, "gain": { "specialties": { "鑑定": 1 }, "classes": { "merchant": 1, "worker": 1 } } },
       { "id": "move", "label": "転勤の多い家", "text": "引っ越しばかりで、すぐに新しい土地に馴染む術を覚えた。", "p": 8, "gain": { "specialties": { "地理": 1 }, "classes": { "scout": 1 } } },
       { "id": "facility", "label": "施設", "text": "たくさんの兄弟のいる施設で育った。", "p": 7, "gain": { "specialties": { "伝える": 1 }, "classes": { "hope": 1 } } },
       { "id": "lab", "label": "研究者の家", "text": "家にはわけのわからない本と機械が積まれていた。", "p": 3, "gain": { "specialties": { "科学": 1 }, "classes": { "professor": 2 } } },

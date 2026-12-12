@@ -76,13 +76,16 @@ const AgePicker = ({
 
 export const StartScreen = ({
   onStart,
+  supplement: initialSupplement = false,
   debug = false,
 }: {
-  onStart: (age: number, seed: string) => void;
+  onStart: (age: number, seed: string, supplement: boolean) => void;
+  supplement?: boolean;
   debug?: boolean;
 }) => {
   const [age, setAge] = useState(12);
   const [seed, setSeed] = useState(randomSeed);
+  const [supplement, setSupplement] = useState(initialSupplement);
   const [pickerOpen, setPickerOpen] = useState(false);
   return (
     <div className="space-y-6">
@@ -135,6 +138,21 @@ export const StartScreen = ({
         )}
       </section>
 
+      <label className="flex items-start gap-3 rounded-2xl bg-white/5 border border-white/10 p-4 cursor-pointer">
+        <input
+          type="checkbox"
+          checked={supplement}
+          onChange={(e) => setSupplement(e.target.checked)}
+          className="mt-1 h-5 w-5 accent-emerald-400"
+        />
+        <span className="text-sm">
+          <span className="font-bold">サプリを利用</span>
+          <span className="block text-xs text-gray-400 mt-1">
+            終末列島百景・関ヶ原暴竜平原の追加クラス（アキンド・カイヌシ・オガミヤ・アイドル・ヤセイジ・ハヤテ）も選ばれるかもしれない
+          </span>
+        </span>
+      </label>
+
       <details className="text-sm text-gray-400">
         <summary className="cursor-pointer">シード（同じシードなら同じ人生）</summary>
         <div className="flex gap-2 mt-2">
@@ -152,7 +170,7 @@ export const StartScreen = ({
       <button
         type="button"
         disabled={!seed}
-        onClick={() => onStart(age, seed)}
+        onClick={() => onStart(age, seed, supplement)}
         className="w-full rounded-2xl bg-emerald-500 py-4 text-lg font-bold text-black active:scale-95 transition disabled:opacity-50"
       >
         人生をはじめる

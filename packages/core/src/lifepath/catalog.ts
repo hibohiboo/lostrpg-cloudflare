@@ -1,13 +1,30 @@
-import { abilityList, classList } from '../game-data/character';
+import {
+  abilityList,
+  classList,
+  dragonPlainAbilityList,
+  dragonPlainClassList,
+  strangeFieldsAbilityList,
+  strangeFieldsClassList,
+} from '../game-data/character';
 import { items } from '../game-data/item';
 import { specialties } from '../game-data/speciality';
 
-/** 基本ルールのデータだけを使う（サプリは使わない） */
+/** 基本ルールのデータを使う。サプリを利用するときは、追加クラスと、基本クラスに足されるアビリティも使う */
 export const findItem = (name: string) => items.find((x) => x.name === name);
-export const findClass = (id: string) => classList.find((x) => x.id === id);
-export const abilityGroupOf = (id: string) => abilityList.find((g) => g.id === id);
+const supplementClassList = [...strangeFieldsClassList, ...dragonPlainClassList];
+const supplementAbilityList = [...strangeFieldsAbilityList, ...dragonPlainAbilityList];
+export const findClass = (id: string) =>
+  [...classList, ...supplementClassList].find((x) => x.id === id);
+/** クラスのアビリティ。サプリを利用するなら、サプリで足されたアビリティもまとめる */
+export const abilityGroupOf = (id: string, supplement = false) => {
+  const groups = [abilityList, ...(supplement ? [supplementAbilityList] : [])]
+    .map((list) => list.find((g) => g.id === id))
+    .filter((g) => g !== undefined);
+  if (groups.length === 0) return undefined;
+  return { ...groups[0], list: groups.flatMap((g) => g.list) };
+};
 export const findAbility = (name: string) =>
-  abilityList.flatMap((g) => g.list).find((a) => a.name === name);
+  [...abilityList, ...supplementAbilityList].flatMap((g) => g.list).find((a) => a.name === name);
 export const isSpecialty = (name: string) => specialties.includes(name);
 export const baseClassIds = classList.map((c) => c.id);
 
