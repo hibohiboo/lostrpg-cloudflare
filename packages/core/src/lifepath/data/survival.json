@@ -3493,5 +3493,1539 @@
         }
       }
     ]
+  },
+  {
+    "id": "food-farm",
+    "category": "food",
+    "title": "野生に還った牧場",
+    "minAge": 8,
+    "maxAge": 23,
+    "minYear": 2,
+    "maxYear": 5,
+    "text": "牧場の柵は倒れ、牛たちは森の縁で草を食んでいた。もう人を見ても寄ってこない。鶏小屋の跡では、野生に還った鶏が卵を温めている。",
+    "options": [
+      {
+        "label": "卵を集める",
+        "text": "藪の中の巣から、そっと卵をいただいた。",
+        "gain": {
+          "specialties": {
+            "見つける": 1
+          },
+          "classes": {
+            "hunter": 1
+          },
+          "items": [
+            "ジャーキー"
+          ]
+        }
+      },
+      {
+        "label": "子牛を手なずけようとする",
+        "check": {
+          "specialties": [
+            "伝える",
+            "待つ"
+          ],
+          "target": 8,
+          "success": {
+            "text": "何日も通ううちに、一頭の子牛が鼻をすり寄せてきた。",
+            "gain": {
+              "specialties": {
+                "伝える": 1
+              },
+              "classes": {
+                "hunter": 1,
+                "mama": 1
+              }
+            }
+          },
+          "failure": {
+            "text": "母牛に突き飛ばされ、肋骨が痛んだ。",
+            "gain": {
+              "specialties": {
+                "受ける": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "label": "搾乳の道具を探す",
+        "text": "錆びたバケツと、使えそうなロープが見つかった。",
+        "gain": {
+          "specialties": {
+            "探索": 1
+          },
+          "items": [
+            "ロープ"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "food-port",
+    "category": "food",
+    "title": "漁港",
+    "minAge": 8,
+    "maxAge": 23,
+    "text": "港には、もやいを解かれた漁船が何隻も浮かんでいた。潮の匂い、カモメの声。魚市場のトタン屋根が、風にばたばた鳴っている。",
+    "options": [
+      {
+        "label": "釣りをする",
+        "text": "防波堤で一日糸を垂らし、晩の分を釣り上げた。",
+        "gain": {
+          "specialties": {
+            "待つ": 1
+          },
+          "classes": {
+            "hunter": 1
+          },
+          "items": [
+            "釣竿"
+          ]
+        }
+      },
+      {
+        "label": "漁船を探る",
+        "check": {
+          "specialties": [
+            "バランス",
+            "探索"
+          ],
+          "target": 7,
+          "success": {
+            "text": "船室の棚に、缶詰が一つ転がっていた。",
+            "gain": {
+              "specialties": {
+                "探索": 1
+              },
+              "items": [
+                "缶詰"
+              ]
+            }
+          },
+          "failure": {
+            "text": "揺れる甲板で足を滑らせ、海に落ちた。",
+            "gain": {
+              "specialties": {
+                "泳ぐ": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "label": "干物を作る",
+        "text": "開いた魚を、潮風に一日干した。",
+        "gain": {
+          "specialties": {
+            "料理": 1
+          },
+          "classes": {
+            "mama": 1
+          },
+          "items": [
+            "ジャーキー",
+            "ジャーキー"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "food-bees",
+    "category": "food",
+    "title": "巨大な蜂の巣",
+    "minAge": 8,
+    "maxAge": 23,
+    "minYear": 2,
+    "maxYear": 5,
+    "text": "公園の大木の洞に、人の背丈ほどもある蜂の巣ができていた。羽音が低く響く。あたりには、甘い蜜の匂いが漂っている。",
+    "options": [
+      {
+        "label": "煙でいぶして蜜をとる",
+        "check": {
+          "specialties": [
+            "作る",
+            "耐える"
+          ],
+          "target": 8,
+          "success": {
+            "text": "煙にむせながら、巣のかけらを持ち帰った。甘さに、みんなが黙った。",
+            "gain": {
+              "specialties": {
+                "作る": 1
+              },
+              "classes": {
+                "hunter": 1
+              },
+              "items": [
+                "嗜好品"
+              ]
+            }
+          },
+          "failure": {
+            "text": "刺され、顔がぱんぱんに腫れた。",
+            "gain": {
+              "specialties": {
+                "耐える": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "label": "遠くから眺める",
+        "text": "蜂の通り道に、花の咲く野原があるとわかった。",
+        "gain": {
+          "specialties": {
+            "見つける": 1,
+            "追跡": 1
+          }
+        }
+      },
+      {
+        "label": "近づかない",
+        "gain": {
+          "specialties": {
+            "予感": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "food-orchard",
+    "category": "food",
+    "title": "実る果樹園",
+    "minAge": 5,
+    "maxAge": 23,
+    "text": "誰も手入れしなくなった果樹園で、枝がしなるほど実がなっていた。熟れて落ちた実を目当てに、鳥や獣も集まってくる。",
+    "options": [
+      {
+        "label": "木に登ってもぐ",
+        "text": "いちばん高い枝の、いちばん赤い実をもいだ。",
+        "gain": {
+          "specialties": {
+            "跳ぶ": 1,
+            "掴む": 1
+          },
+          "classes": {
+            "little": 1
+          },
+          "items": [
+            "嗜好品"
+          ]
+        }
+      },
+      {
+        "label": "干して保存する",
+        "text": "日なたに並べた実は、甘い干し果物になった。",
+        "gain": {
+          "specialties": {
+            "料理": 1
+          },
+          "classes": {
+            "mama": 1
+          },
+          "items": [
+            "ジャーキー"
+          ]
+        }
+      },
+      {
+        "label": "獣の足跡を調べる",
+        "text": "夜になると、何かが実を食べに来ている。",
+        "gain": {
+          "specialties": {
+            "追跡": 1
+          },
+          "classes": {
+            "hunter": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "food-mushroom",
+    "category": "food",
+    "title": "森のきのこ",
+    "minAge": 6,
+    "maxAge": 23,
+    "minYear": 2,
+    "maxYear": 5,
+    "text": "雨のあと、倒木の上にきのこがびっしり生えていた。白いもの、赤いもの、夜になるとほのかに光るもの。どれが食べられるのか、誰も知らない。",
+    "options": [
+      {
+        "label": "見分けて採る",
+        "check": {
+          "specialties": [
+            "鑑定",
+            "感覚器"
+          ],
+          "target": 8,
+          "success": {
+            "text": "匂いとひだの色で見分け、食べられるものだけを集めた。",
+            "gain": {
+              "specialties": {
+                "鑑定": 1
+              },
+              "classes": {
+                "professor": 1
+              },
+              "items": [
+                "ジャーキー"
+              ]
+            }
+          },
+          "failure": {
+            "text": "当たった。三日間、腹を抱えて寝こんだ。",
+            "gain": {
+              "specialties": {
+                "消化器": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "label": "光るきのこを持ち帰る",
+        "text": "夜の明かりがわりになった。",
+        "gain": {
+          "specialties": {
+            "見つける": 1
+          },
+          "items": [
+            "たいまつ"
+          ]
+        }
+      },
+      {
+        "label": "手を出さない",
+        "gain": {
+          "specialties": {
+            "予感": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "food-shelter-gym",
+    "category": "food",
+    "title": "避難所の跡",
+    "minAge": 6,
+    "maxAge": 23,
+    "minYear": 1,
+    "maxYear": 3,
+    "text": "体育館に、避難所の跡が残っていた。並べられた段ボールの仕切り、配られなかった毛布の山、壁に貼られた「家族をさがしています」の紙。",
+    "options": [
+      {
+        "label": "備蓄倉庫を探す",
+        "text": "乾パンと水の箱が、まだいくつか残っていた。",
+        "gain": {
+          "specialties": {
+            "探索": 1
+          },
+          "items": [
+            "ジャーキー",
+            "ジャーキー"
+          ]
+        }
+      },
+      {
+        "label": "毛布を持っていく",
+        "text": "少しかびくさいが、夜の寒さはしのげる。",
+        "gain": {
+          "specialties": {
+            "休む": 1
+          },
+          "items": [
+            "毛布"
+          ]
+        }
+      },
+      {
+        "label": "貼り紙を一枚ずつ読む",
+        "text": "知っている名前を見つけた。その人は、もういない。",
+        "gain": {
+          "specialties": {
+            "見つける": 1
+          },
+          "experiences": [
+            "26"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "shelter-amusement",
+    "category": "shelter",
+    "title": "止まった遊園地",
+    "minAge": 6,
+    "maxAge": 23,
+    "minYear": 2,
+    "maxYear": 5,
+    "text": "観覧車は、てっぺんのゴンドラを傾けたまま止まっていた。メリーゴーラウンドの馬には蔦がからみ、ジェットコースターのレールの上を、猿の群れが渡っていく。",
+    "options": [
+      {
+        "label": "観覧車のゴンドラで眠る",
+        "text": "地上から離れたゴンドラは、獣の来ない寝床になった。",
+        "gain": {
+          "specialties": {
+            "バランス": 1,
+            "休む": 1
+          },
+          "classes": {
+            "scout": 1
+          }
+        }
+      },
+      {
+        "label": "売店を探す",
+        "text": "わたあめ機の中に、ざらめの袋が残っていた。",
+        "gain": {
+          "specialties": {
+            "探索": 1
+          },
+          "items": [
+            "嗜好品"
+          ]
+        }
+      },
+      {
+        "label": "メリーゴーラウンドで遊ぶ",
+        "text": "回らない木馬にまたがって、みんなで笑った。",
+        "gain": {
+          "specialties": {
+            "歌う": 1
+          },
+          "classes": {
+            "hope": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "shelter-aquarium",
+    "category": "shelter",
+    "title": "水族館",
+    "minAge": 8,
+    "maxAge": 23,
+    "text": "水族館の大水槽は、半分まで緑に濁っていた。それでも、ガラスの向こうで大きな魚の影がゆっくりと回っている。誰も餌をやらないのに、生き延びたのだ。",
+    "options": [
+      {
+        "label": "ペンギンの水槽を見に行く",
+        "text": "屋外の池に、ペンギンが増えていた。",
+        "gain": {
+          "specialties": {
+            "見つける": 1
+          },
+          "classes": {
+            "hope": 1
+          }
+        }
+      },
+      {
+        "label": "バックヤードで眠る",
+        "text": "職員の休憩室に、寝袋とライトが残っていた。",
+        "gain": {
+          "specialties": {
+            "休む": 1
+          },
+          "items": [
+            "ライト"
+          ]
+        }
+      },
+      {
+        "label": "大水槽のポンプを直す",
+        "check": {
+          "specialties": [
+            "機械",
+            "考える"
+          ],
+          "target": 8,
+          "success": {
+            "text": "ポンプがうなりを上げ、水が少しずつ澄んでいった。",
+            "gain": {
+              "specialties": {
+                "機械": 1
+              },
+              "classes": {
+                "worker": 1,
+                "professor": 1
+              }
+            }
+          },
+          "failure": {
+            "text": "配電盤から火花が散った。",
+            "gain": {
+              "specialties": {
+                "耐える": 1
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "shelter-onsen",
+    "category": "shelter",
+    "title": "温泉の湧く宿",
+    "minAge": 8,
+    "maxAge": 23,
+    "text": "山あいの温泉旅館は、屋根まで苔に覆われていた。それでも露天風呂には、今も湯が湧き続けている。湯気の向こうで、猿が目を細めていた。",
+    "options": [
+      {
+        "label": "湯に浸かる",
+        "text": "五年ぶりの熱い湯だった。体の芯まで、ほどけていった。",
+        "gain": {
+          "specialties": {
+            "休む": 1,
+            "心臓": 1
+          }
+        }
+      },
+      {
+        "label": "猿と湯を分け合う",
+        "text": "猿たちは、あなたを追い出さなかった。",
+        "gain": {
+          "specialties": {
+            "待つ": 1
+          },
+          "classes": {
+            "hunter": 1
+          }
+        }
+      },
+      {
+        "label": "布団部屋を探す",
+        "text": "押し入れの奥に、乾いた寝具が残っていた。",
+        "gain": {
+          "specialties": {
+            "探索": 1
+          },
+          "items": [
+            "毛布"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "shelter-firestation",
+    "category": "shelter",
+    "title": "消防署",
+    "minAge": 8,
+    "maxAge": 23,
+    "text": "消防署の車庫で、赤い車が錆びていた。ホースは床に伸びたまま、出動を知らせる黒板には、あの日の日付と「多数」の二文字。",
+    "options": [
+      {
+        "label": "装備を探す",
+        "check": {
+          "specialties": [
+            "探索",
+            "掴む"
+          ],
+          "target": 7,
+          "success": {
+            "text": "耐火の手袋と、ロープと、頑丈な安全ブーツが見つかった。",
+            "gain": {
+              "specialties": {
+                "探索": 1
+              },
+              "items": [
+                "安全ブーツ"
+              ]
+            }
+          },
+          "failure": {
+            "text": "重い装備の棚が倒れ、下敷きになりかけた。",
+            "gain": {
+              "specialties": {
+                "受ける": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "label": "望楼に登る",
+        "text": "町じゅうが見渡せた。燃えている場所はなかった。",
+        "gain": {
+          "specialties": {
+            "見つける": 1,
+            "地理": 1
+          },
+          "classes": {
+            "scout": 1
+          }
+        }
+      },
+      {
+        "label": "ホースで水の道を作る",
+        "text": "貯水槽から、キャンプまで水を引いた。",
+        "gain": {
+          "specialties": {
+            "作る": 1
+          },
+          "classes": {
+            "worker": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "shelter-tower",
+    "category": "shelter",
+    "title": "高層マンション",
+    "minAge": 10,
+    "maxAge": 23,
+    "minYear": 2,
+    "maxYear": 5,
+    "text": "三十階建てのマンションは、外壁を緑の滝のように蔦が流れ落ちていた。エレベーターはもう動かない。階段をのぼるほど、下界の音が遠くなる。",
+    "options": [
+      {
+        "label": "最上階に住む",
+        "text": "窓から見える町は、ほとんど森だった。",
+        "gain": {
+          "specialties": {
+            "歩く": 1,
+            "休まない": 1
+          },
+          "classes": {
+            "scout": 1
+          }
+        }
+      },
+      {
+        "label": "一部屋ずつ探す",
+        "check": {
+          "specialties": [
+            "探索",
+            "鑑定"
+          ],
+          "target": 7,
+          "success": {
+            "text": "ある部屋で、大きなリュックとライトを見つけた。",
+            "gain": {
+              "specialties": {
+                "探索": 1
+              },
+              "items": [
+                "大きなリュック"
+              ]
+            }
+          },
+          "failure": {
+            "text": "どの部屋も、とっくに誰かが探したあとだった。",
+            "gain": {
+              "specialties": {
+                "待つ": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "label": "屋上に菜園を作る",
+        "text": "土を運び上げるのは大変だったが、獣の来ない畑になった。",
+        "gain": {
+          "specialties": {
+            "作る": 1
+          },
+          "classes": {
+            "mama": 1,
+            "worker": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "shelter-church",
+    "category": "shelter",
+    "title": "教会",
+    "minAge": 6,
+    "maxAge": 23,
+    "minYear": 1,
+    "maxYear": 3,
+    "text": "ステンドグラスの割れた教会に、色とりどりの光が落ちていた。長椅子には、手を組んだまま眠るように倒れた人たちの跡。祭壇のろうそくは、とうに燃えつきている。",
+    "options": [
+      {
+        "label": "祈る",
+        "text": "言葉は知らない。それでも、手を組んで目を閉じた。",
+        "gain": {
+          "specialties": {
+            "予感": 1
+          },
+          "classes": {
+            "hope": 1
+          },
+          "experiences": [
+            "24"
+          ]
+        }
+      },
+      {
+        "label": "オルガンを弾く",
+        "text": "鍵盤を押すと、かすれた音が天井に響いた。",
+        "gain": {
+          "specialties": {
+            "歌う": 1
+          },
+          "classes": {
+            "hope": 1
+          }
+        }
+      },
+      {
+        "label": "鐘楼で眠る",
+        "text": "高い鐘楼は、雨も獣も届かなかった。",
+        "gain": {
+          "specialties": {
+            "休む": 1,
+            "隠れる": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "shelter-mountainhut",
+    "category": "shelter",
+    "title": "山小屋",
+    "minAge": 8,
+    "maxAge": 23,
+    "text": "山道の途中に、丸太の山小屋があった。暖炉の脇には薪が積まれ、壁には登山地図。最後に泊まった誰かの日記が、机の上に開いたままだ。",
+    "options": [
+      {
+        "label": "暖炉に火を入れる",
+        "text": "ぱちぱちと薪がはぜた。久しぶりに、手足が温まった。",
+        "gain": {
+          "specialties": {
+            "作る": 1
+          },
+          "items": [
+            "火付け道具"
+          ]
+        }
+      },
+      {
+        "label": "登山地図を写す",
+        "text": "このあたりの沢と尾根を、すべて覚えた。",
+        "gain": {
+          "specialties": {
+            "地理": 1
+          },
+          "classes": {
+            "scout": 1
+          }
+        }
+      },
+      {
+        "label": "日記を読む",
+        "text": "「下の町の灯りが、今夜は一つも見えない」。最後の頁だった。",
+        "gain": {
+          "specialties": {
+            "雑学": 1
+          },
+          "experiences": [
+            "24"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "shelter-young4",
+    "category": "shelter",
+    "title": "押し入れの中",
+    "minAge": 0,
+    "maxAge": 7,
+    "text": "雨の夜、知らない家の押し入れにみんなで入った。戸を閉めると真っ暗で、誰かのお腹の鳴る音だけが聞こえた。",
+    "options": [
+      {
+        "label": "くすくす笑った",
+        "text": "笑い声は、だんだんみんなにうつった。",
+        "gain": {
+          "specialties": {
+            "伝える": 1
+          },
+          "classes": {
+            "hope": 1
+          }
+        }
+      },
+      {
+        "label": "いちばん小さい子の手を握った",
+        "gain": {
+          "specialties": {
+            "掴む": 1
+          },
+          "classes": {
+            "mama": 1
+          }
+        }
+      },
+      {
+        "label": "戸のすき間から外を見ていた",
+        "text": "雨は朝までやまなかった。",
+        "gain": {
+          "specialties": {
+            "見つける": 1,
+            "待つ": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "companion-twins",
+    "category": "companion",
+    "title": "そっくりの子",
+    "minAge": 6,
+    "maxAge": 23,
+    "minYear": 2,
+    "maxYear": 5,
+    "text": "となりのキャンプに、あなたにそっくりな顔の子がいた。生き別れた兄弟だと言う子もいれば、他人の空似だと笑う子もいる。",
+    "options": [
+      {
+        "label": "話しかける",
+        "text": "好きな食べ物も、嫌いな虫も、同じだった。",
+        "gain": {
+          "specialties": {
+            "伝える": 1
+          },
+          "classes": {
+            "hope": 1
+          },
+          "experiences": [
+            "13"
+          ]
+        }
+      },
+      {
+        "label": "遠くから見守る",
+        "text": "その子は、いつも誰かのために走り回っていた。",
+        "gain": {
+          "specialties": {
+            "見つける": 1
+          }
+        }
+      },
+      {
+        "label": "一緒に暮らす",
+        "text": "ふたりでいると、なぜか心強かった。",
+        "gain": {
+          "specialties": {
+            "休む": 1
+          },
+          "classes": {
+            "mama": 1
+          },
+          "experiences": [
+            "12"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "companion-school",
+    "category": "companion",
+    "title": "子どもだけの学校",
+    "minAge": 8,
+    "maxAge": 23,
+    "minYear": 2,
+    "maxYear": 5,
+    "text": "崩れた公民館で、年上の子が小さい子たちに字を教えていた。黒板は戸板、チョークは焼けた炭。それでも、そこは確かに学校だった。",
+    "options": [
+      {
+        "label": "先生役を引き受ける",
+        "text": "覚えている九九を、何度も繰り返して教えた。",
+        "gain": {
+          "specialties": {
+            "伝える": 1,
+            "雑学": 1
+          },
+          "classes": {
+            "professor": 1,
+            "mama": 1
+          }
+        }
+      },
+      {
+        "label": "生徒として学ぶ",
+        "text": "字が読めるようになると、町の看板が全部話しかけてきた。",
+        "gain": {
+          "specialties": {
+            "考える": 1
+          },
+          "classes": {
+            "professor": 1
+          }
+        }
+      },
+      {
+        "label": "教科書を集めて回る",
+        "text": "廃校から、算数と理科の教科書を運んだ。",
+        "gain": {
+          "specialties": {
+            "探索": 1
+          },
+          "classes": {
+            "scout": 1
+          },
+          "items": [
+            "手書きのメモ"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "companion-birthday",
+    "category": "companion",
+    "title": "誕生日",
+    "minAge": 4,
+    "maxAge": 23,
+    "text": "ある夜、仲間のひとりが「今日はあたしの誕生日」とつぶやいた。カレンダーなんてもうない。それでも、みんな顔を見合わせた。",
+    "options": [
+      {
+        "label": "とっておきのお菓子を出す",
+        "text": "ろうそくの代わりに、たいまつを一本立てた。",
+        "gain": {
+          "specialties": {
+            "伝える": 1
+          },
+          "classes": {
+            "hope": 1
+          },
+          "experiences": [
+            "56"
+          ]
+        }
+      },
+      {
+        "label": "歌を歌う",
+        "text": "うろ覚えの誕生日の歌を、みんなで合わせた。",
+        "gain": {
+          "specialties": {
+            "歌う": 1
+          },
+          "classes": {
+            "hope": 1
+          }
+        }
+      },
+      {
+        "label": "自分の誕生日を考える",
+        "text": "あなたの誕生日を覚えている人は、もういない。",
+        "gain": {
+          "specialties": {
+            "予感": 1
+          },
+          "experiences": [
+            "45"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "companion-sick",
+    "category": "companion",
+    "title": "起き上がれない子",
+    "minAge": 6,
+    "maxAge": 23,
+    "text": "仲間の小さな子が、何日も熱を出していた。大人たちを倒した病とは違う。ただの風邪かもしれない。でも、ここには医者がいない。",
+    "options": [
+      {
+        "label": "薬を探しに走る",
+        "check": {
+          "specialties": [
+            "走る",
+            "鑑定"
+          ],
+          "target": 7,
+          "success": {
+            "text": "廃病院の棚から、見覚えのある箱を見つけた。熱は二日で下がった。",
+            "gain": {
+              "specialties": {
+                "走る": 1
+              },
+              "classes": {
+                "mama": 1
+              },
+              "items": [
+                "鎮痛剤"
+              ]
+            }
+          },
+          "failure": {
+            "text": "何も見つからなかった。それでも、その子は自分の力で治った。",
+            "gain": {
+              "specialties": {
+                "待つ": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "label": "そばで看病する",
+        "text": "冷たい布を、一晩じゅう替え続けた。",
+        "gain": {
+          "specialties": {
+            "手当": 1
+          },
+          "classes": {
+            "mama": 2
+          }
+        }
+      },
+      {
+        "label": "薬草を煎じる",
+        "text": "苦い葉を煮出して飲ませた。",
+        "gain": {
+          "specialties": {
+            "手当": 1,
+            "料理": 1
+          },
+          "items": [
+            "コカの葉"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "companion-exile",
+    "category": "companion",
+    "title": "追放",
+    "minAge": 10,
+    "maxAge": 23,
+    "minYear": 2,
+    "maxYear": 5,
+    "text": "キャンプの食料を盗んだ子が見つかった。決まりでは、追放だ。泣きながら謝るその子を、みんなが見ている。",
+    "options": [
+      {
+        "label": "かばう",
+        "check": {
+          "specialties": [
+            "伝える",
+            "叫ぶ"
+          ],
+          "target": 8,
+          "success": {
+            "text": "もう一度だけ機会を、と頼みこんだ。その子は、のちに誰よりも働いた。",
+            "gain": {
+              "specialties": {
+                "伝える": 1
+              },
+              "classes": {
+                "hope": 2
+              }
+            }
+          },
+          "failure": {
+            "text": "決まりは変わらなかった。その子は森へ消えた。",
+            "gain": {
+              "specialties": {
+                "耐える": 1
+              },
+              "experiences": [
+                "55"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "label": "決まりに従う",
+        "text": "決まりがなければ、みんなが生き延びられない。",
+        "gain": {
+          "specialties": {
+            "耐える": 1
+          },
+          "classes": {
+            "adult": 1
+          }
+        }
+      },
+      {
+        "label": "こっそり食べ物を持たせる",
+        "text": "背中に向かって、「生きてね」とだけ言った。",
+        "gain": {
+          "specialties": {
+            "隠れる": 1
+          },
+          "classes": {
+            "mama": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "companion-envoy",
+    "category": "companion",
+    "title": "よそのキャンプの使者",
+    "minAge": 10,
+    "maxAge": 23,
+    "minYear": 3,
+    "maxYear": 5,
+    "text": "川向こうのキャンプから、旗を持った子がやって来た。「うちと手を組まないか」。病で倒れた子が多く、人手が足りないという。",
+    "options": [
+      {
+        "label": "手を貸しに行く",
+        "text": "川を渡って、何日も畑仕事を手伝った。",
+        "gain": {
+          "specialties": {
+            "作る": 1
+          },
+          "classes": {
+            "worker": 1,
+            "hope": 1
+          }
+        }
+      },
+      {
+        "label": "交換の約束をする",
+        "text": "塩と布を、薬草と交換する約束をした。",
+        "gain": {
+          "specialties": {
+            "伝える": 1,
+            "考える": 1
+          }
+        }
+      },
+      {
+        "label": "怪しんで断る",
+        "text": "使者の背中を、見えなくなるまで見張った。",
+        "gain": {
+          "specialties": {
+            "予感": 1
+          },
+          "classes": {
+            "scout": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "companion-young4",
+    "category": "companion",
+    "title": "お兄ちゃん、お姉ちゃん",
+    "minAge": 0,
+    "maxAge": 7,
+    "text": "あなたをいつもおんぶしてくれる子がいた。本当のきょうだいじゃない。でも、あなたはずっと「お兄ちゃん」「お姉ちゃん」と呼んでいた。",
+    "options": [
+      {
+        "label": "背中で眠った",
+        "text": "揺れる背中で、いつの間にか眠っていた。",
+        "gain": {
+          "specialties": {
+            "休む": 1
+          },
+          "experiences": [
+            "23"
+          ]
+        }
+      },
+      {
+        "label": "真似をして歩いた",
+        "text": "同じ歩き方、同じ口ぐせ。みんなに笑われた。",
+        "gain": {
+          "specialties": {
+            "歩く": 1
+          },
+          "classes": {
+            "hope": 1
+          }
+        }
+      },
+      {
+        "label": "お手伝いをした",
+        "text": "小さな手で、水くみの桶を運んだ。",
+        "gain": {
+          "specialties": {
+            "掴む": 1
+          },
+          "classes": {
+            "mama": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "danger-snake",
+    "category": "danger",
+    "title": "草むらの大蛇",
+    "minAge": 6,
+    "maxAge": 23,
+    "minYear": 2,
+    "maxYear": 5,
+    "text": "丈の高い草むらで、足もとの「倒木」が動いた。腕よりも太い蛇だ。人のいない数年で、蛇もここまで育った。",
+    "options": [
+      {
+        "label": "じっと動かない",
+        "text": "蛇はあなたの足をまたいで、ゆっくり去っていった。",
+        "gain": {
+          "specialties": {
+            "動かない": 1,
+            "耐える": 1
+          }
+        }
+      },
+      {
+        "label": "棒で頭を押さえる",
+        "check": {
+          "specialties": [
+            "捕らえる",
+            "振る"
+          ],
+          "target": 8,
+          "success": {
+            "text": "頭を押さえこみ、仲間と一緒に捕らえた。肉になった。",
+            "gain": {
+              "specialties": {
+                "捕らえる": 1
+              },
+              "classes": {
+                "hunter": 2
+              },
+              "items": [
+                "生肉"
+              ]
+            }
+          },
+          "failure": {
+            "text": "噛まれ、腕が紫に腫れた。",
+            "gain": {
+              "specialties": {
+                "耐える": 1
+              },
+              "wound": true
+            }
+          }
+        }
+      },
+      {
+        "label": "跳んで逃げる",
+        "gain": {
+          "specialties": {
+            "跳ぶ": 1,
+            "逃げる": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "danger-quake",
+    "category": "danger",
+    "title": "地鳴り",
+    "minAge": 6,
+    "maxAge": 23,
+    "text": "地面が低くうなり、次の瞬間、町が揺れた。手入れされない建物が、ばらばらと崩れていく。電柱が倒れ、蔦ごと道をふさいだ。",
+    "options": [
+      {
+        "label": "開けた場所に逃げる",
+        "text": "崩れる音を背中に聞きながら、広場まで走った。",
+        "gain": {
+          "specialties": {
+            "反応": 1,
+            "走る": 1
+          }
+        }
+      },
+      {
+        "label": "瓦礫から仲間を助け出す",
+        "check": {
+          "specialties": [
+            "掴む",
+            "受ける"
+          ],
+          "target": 7,
+          "success": {
+            "text": "折れた梁を持ち上げ、下敷きの子を引っぱり出した。",
+            "gain": {
+              "specialties": {
+                "掴む": 1
+              },
+              "classes": {
+                "big": 1,
+                "hope": 1
+              },
+              "experiences": [
+                "56"
+              ]
+            }
+          },
+          "failure": {
+            "text": "梁がずれ、腕を挟まれた。",
+            "gain": {
+              "specialties": {
+                "耐える": 1
+              },
+              "wound": true
+            }
+          }
+        }
+      },
+      {
+        "label": "机の下にもぐる",
+        "text": "昔、学校で習ったとおりにした。",
+        "gain": {
+          "specialties": {
+            "しゃがむ": 1
+          },
+          "classes": {
+            "little": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "danger-chemical",
+    "category": "danger",
+    "title": "化学工場の霧",
+    "minAge": 10,
+    "maxAge": 23,
+    "text": "工業地帯の一角に、黄色い霧が溜まっていた。漏れ出したタンクの中身だろう。霧の中の草木は枯れ、鳥も虫も寄りつかない。",
+    "options": [
+      {
+        "label": "風上を回って避ける",
+        "text": "風向きを読み、霧に近づかずに通り抜けた。",
+        "gain": {
+          "specialties": {
+            "予感": 1,
+            "地理": 1
+          },
+          "classes": {
+            "scout": 1
+          }
+        }
+      },
+      {
+        "label": "布で口を覆って突っ切る",
+        "check": {
+          "specialties": [
+            "耐える",
+            "走る"
+          ],
+          "target": 8,
+          "success": {
+            "text": "息を止めたまま、霧を駆け抜けた。",
+            "gain": {
+              "specialties": {
+                "耐える": 1
+              }
+            }
+          },
+          "failure": {
+            "text": "霧を吸い、喉に消えない痛みが残った。",
+            "gain": {
+              "specialties": {
+                "呼吸器": 1
+              },
+              "wound": true
+            }
+          }
+        }
+      },
+      {
+        "label": "看板の注意書きを読む",
+        "text": "「混ぜるな危険」。昔の大人の言葉が、命を救った。",
+        "gain": {
+          "specialties": {
+            "科学": 1
+          },
+          "classes": {
+            "professor": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "danger-blizzard",
+    "category": "danger",
+    "title": "大雪",
+    "minAge": 6,
+    "maxAge": 23,
+    "text": "雪が三日三晩降り続いた。電線のない空から、音もなく。屋根がきしみ、外に出れば腰まで埋まる。",
+    "options": [
+      {
+        "label": "かまくらを作る",
+        "text": "雪の家の中は、意外なほど暖かかった。",
+        "gain": {
+          "specialties": {
+            "作る": 1
+          },
+          "classes": {
+            "worker": 1
+          }
+        }
+      },
+      {
+        "label": "食料を探しに出る",
+        "check": {
+          "specialties": [
+            "耐える",
+            "歩く"
+          ],
+          "target": 8,
+          "success": {
+            "text": "凍えながらも、雪に埋もれた倉庫から食料を掘り出した。",
+            "gain": {
+              "specialties": {
+                "耐える": 1
+              },
+              "items": [
+                "ジャーキー",
+                "ジャーキー"
+              ]
+            }
+          },
+          "failure": {
+            "text": "指先の感覚が、春まで戻らなかった。",
+            "gain": {
+              "specialties": {
+                "耐える": 1
+              },
+              "wound": true
+            }
+          }
+        }
+      },
+      {
+        "label": "身を寄せ合って待つ",
+        "text": "火を絶やさず、物語を語り合って過ごした。",
+        "gain": {
+          "specialties": {
+            "伝える": 1
+          },
+          "classes": {
+            "hope": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "danger-swamp",
+    "category": "danger",
+    "title": "沈む道",
+    "minAge": 8,
+    "maxAge": 23,
+    "minYear": 3,
+    "maxYear": 5,
+    "text": "道だったはずの場所が、いつの間にか沼になっていた。水面には浮草、その下は底の見えない泥。踏み出した足が、ずぶりと沈んだ。",
+    "options": [
+      {
+        "label": "落ち着いて体を倒す",
+        "text": "慌てず仰向けになり、少しずつ岸へ戻った。",
+        "gain": {
+          "specialties": {
+            "考える": 1,
+            "泳ぐ": 1
+          }
+        }
+      },
+      {
+        "label": "枝につかまって抜け出す",
+        "check": {
+          "specialties": [
+            "掴む",
+            "反応"
+          ],
+          "target": 7,
+          "success": {
+            "text": "垂れた枝に飛びつき、泥から体を引き抜いた。",
+            "gain": {
+              "specialties": {
+                "掴む": 1
+              }
+            }
+          },
+          "failure": {
+            "text": "靴を一足、沼に取られた。",
+            "gain": {
+              "specialties": {
+                "耐える": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "label": "仲間にロープを投げてもらう",
+        "text": "引き上げられたあと、みんなで沼の場所を地図に書いた。",
+        "gain": {
+          "specialties": {
+            "伝える": 1
+          },
+          "classes": {
+            "scout": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "danger-young4",
+    "category": "danger",
+    "title": "かみなり",
+    "minAge": 0,
+    "maxAge": 7,
+    "text": "空がぴかっと光って、どーんと大きな音がした。あなたは思わず耳をふさいだ。",
+    "options": [
+      {
+        "label": "年上の子にしがみついた",
+        "text": "「おへそを隠せ」と言われて、本気で隠した。",
+        "gain": {
+          "specialties": {
+            "隠れる": 1
+          },
+          "experiences": [
+            "23"
+          ]
+        }
+      },
+      {
+        "label": "光るたびに数を数えた",
+        "text": "光と音の間が、だんだん長くなった。雷が遠ざかっていくのがわかった。",
+        "gain": {
+          "specialties": {
+            "考える": 1
+          },
+          "classes": {
+            "professor": 1
+          }
+        }
+      },
+      {
+        "label": "窓から外を見ていた",
+        "text": "雷の光で、森が一瞬だけ昼みたいになった。",
+        "gain": {
+          "specialties": {
+            "見つける": 1
+          }
+        }
+      }
+    ]
   }
 ]
