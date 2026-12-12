@@ -93,9 +93,9 @@ export const StartScreen = ({
             デバッグモード：特技と判定を途中でも表示します
           </p>
         )}
-        <h1 className="text-3xl font-bold font-serif">崩壊から5年</h1>
+        <h1 className="text-3xl font-bold font-serif">文明崩壊から5年</h1>
         <p className="text-sm text-gray-300 leading-relaxed">
-          5年前、隕石と未知の病で大人はみんな死んだ。
+          5年前、未知の病で大人はみんな死んだ。
           <br />
           あなたはどう生まれ、どう生き延びたのか。
         </p>

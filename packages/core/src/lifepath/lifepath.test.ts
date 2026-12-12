@@ -342,7 +342,7 @@ describe('持ち物', () => {
   const playStepByStep = (age: number, seed: string) => {
     let state = startLifepath({ age, seed });
     const chooser = createRng(hashSeed(`step:${seed}`));
-    const asked = { overflow: 0, replace: 0, settle: 0 };
+    const asked = { overflow: 0, settle: 0 };
     let maxOptions = 0;
     let lostWithoutAsking: string[] = [];
     while (state.pending) {
@@ -383,9 +383,8 @@ describe('持ち物', () => {
       expect(buildCharacter(state).belongings.dropped, `${age}歳 ${seed}`).toEqual([]),
     );
   });
-  it('持ち物の問い（持ちきれない・武器の持ち替え）が実際に出る', () => {
+  it('持ち物の問い（持ちきれない・キャンプの生活）が実際に出る', () => {
     expect(runs.some((r) => r.asked.overflow > 0)).toBe(true);
-    expect(runs.some((r) => r.asked.replace > 0)).toBe(true);
     expect(runs.some((r) => r.asked.settle > 0)).toBe(true);
   });
   it('選択肢は10個未満（URL に1桁ずつ書ける）', () => {
@@ -393,7 +392,7 @@ describe('持ち物', () => {
   });
   it('持ち物の問いを含めても、選択の列から同じ人生が再現できる', () => {
     runs
-      .filter((r) => r.asked.overflow + r.asked.replace > 0)
+      .filter((r) => r.asked.overflow + r.asked.settle > 0)
       .slice(0, 20)
       .forEach(({ age, seed, state }) =>
         expect(replayLifepath(age, seed, state.choices).items).toEqual(state.items),

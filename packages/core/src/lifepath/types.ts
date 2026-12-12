@@ -128,12 +128,11 @@ export interface LogEntry {
 
 /**
  * 持ち物について、プレイヤーに選んでもらうこと（勝手に捨てない）。
- * overflow: 手に入れた物が持ちきれない。replace: 攻撃力の高い武器を手に入れて、棍棒を手放すか。
+ * overflow: 手に入れた物が重くて持ちきれない。
  * settle: 最後に15Jを超えていたら、キャンプの生活でなくなった物を選ぶ
  */
 export type ItemDecision =
   | { kind: 'overflow'; item: string }
-  | { kind: 'replace'; item: string; replaced: string[] }
   | { kind: 'settle' };
 
 export interface LifepathState {

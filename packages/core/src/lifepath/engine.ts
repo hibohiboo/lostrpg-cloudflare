@@ -261,21 +261,12 @@ const addPoints = (base: Record<string, number>, src?: Record<string, number>) =
     base,
   );
 
-/** 持ち物に加える。棍棒より強い武器なら、棍棒を手放すかは後で選んでもらう */
+/** 持ち物に加える（重さに余裕があれば、前の武器もそのまま持っていく） */
 const takeItem = (ctx: Pick<Ctx, 'state'>, name: string, notes: string[]) => {
   const { state } = ctx;
   const item = findItem(name)!;
   state.items.push(name);
   notes.push(`${name}を手に入れた。`);
-  const attack = weaponAttack(name);
-  const replaced = state.items.filter(
-    (held) =>
-      REPLACEABLE_WEAPONS.includes(held) &&
-      held !== name &&
-      attack !== null &&
-      attack > (weaponAttack(held) ?? 0),
-  );
-  if (replaced.length > 0) state.itemDecisions.push({ kind: 'replace', item: name, replaced });
   // 武器を手に入れたら、使ううちにその指定特技に慣れる
   if (item.trait.includes('武器'))
     state.specialtyPoints = addPoints(
@@ -457,13 +448,6 @@ const decisionChoices = (
       { label: AUTO_SETTLE_LABEL, discard: 'auto' as const },
     ];
   }
-  if (d.kind === 'replace') {
-    const names = d.replaced.join('、');
-    return [
-      { label: `${names}も持っておく`, discard: [] as string[] },
-      { label: `${names}は手放す`, discard: d.replaced },
-    ];
-  }
   const held = [...new Set(state.items)].sort(
     (a, b) => (findItem(b)?.weight ?? 0) - (findItem(a)?.weight ?? 0),
   );
@@ -501,11 +485,8 @@ const decisionPrompt = (state: LifepathState, d: ItemDecision): Prompt => {
     text: carriedWeightText(state.items),
   };
   return {
-    title: d.kind === 'replace' ? '武器の持ち替え' : '持ち物がいっぱい',
-    text:
-      d.kind === 'replace'
-        ? `${d.item}を手に入れた。${d.replaced.join('、')}はどうする？`
-        : `${d.item}（重さ${item.weight}）を見つけた。でも、もう重くて持ちきれない。何かを捨てる？`,
+    title: '持ち物がいっぱい',
+    text: `${d.item}（重さ${item.weight}）を見つけた。でも、もう重くて持ちきれない。何かを捨てる？`,
     age: null,
     draws: [heldDraw],
     options: decisionChoices(state, d).map((c) => ({ label: c.label })),
@@ -545,7 +526,7 @@ const resolveDecision = (ctx: Ctx, choice: number): LogEntry => {
   if (d.kind === 'settle' || picked.discard === 'auto')
     return resolveSettle(ctx, { label: picked.label, discard: picked.discard ?? [] });
   const notes: string[] = [];
-  const title = d.kind === 'replace' ? '武器の持ち替え' : '持ち物の整理';
+  const title = '持ち物の整理';
   if (picked.discard === null) {
     notes.push(`${d.item}は置いていった。`);
     s.itemDecisions.shift();
@@ -555,9 +536,9 @@ const resolveDecision = (ctx: Ctx, choice: number): LogEntry => {
       notes.push(`${[...new Set(picked.discard)].join('、')}を手放した。`);
     }
     // 持ちきれないなら、もう一度問う（overflow は先頭に残したまま）
-    if (d.kind === 'replace' || fits(s.items, d.item)) {
+    if (fits(s.items, d.item)) {
       s.itemDecisions.shift();
-      if (d.kind === 'overflow') takeItem(ctx, d.item, notes);
+      takeItem(ctx, d.item, notes);
     }
   }
   return { age: null, title, choice: picked.label, text: '', notes };
@@ -566,16 +547,13 @@ const resolveDecision = (ctx: Ctx, choice: number): LogEntry => {
 /** 持ち物の問いが残っていればそれを、なければ次の場面を出す */
 const nextPrompt = (ctx: Ctx) => {
   const { state: s } = ctx;
-  // もう問わなくてよくなったもの（捨てて空きができた・手放す物がもうない）は片づける
+  // もう問わなくてよくなったもの（捨てて空きができた）は片づける
   const settle = (): void => {
     const d = s.itemDecisions[0];
     if (!d) return;
     if (d.kind === 'overflow' && fits(s.items, d.item)) {
       s.itemDecisions.shift();
       takeItem(ctx, d.item, s.log[s.log.length - 1].notes);
-      settle();
-    } else if (d.kind === 'replace' && !d.replaced.some((x) => s.items.includes(x))) {
-      s.itemDecisions.shift();
       settle();
     }
   };

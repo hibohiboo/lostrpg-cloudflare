@@ -27,7 +27,7 @@ export const WEAPON_REQUIRED_ABILITIES = [
   '修理',
   '乱舞',
 ];
-/** より攻撃力の高い武器を手に入れたら手放す武器（作者指定：棍棒は手に入りやすいが、最後はバールやナタに持ち替える） */
+/** もっと攻撃力の高い武器を持っていたら、見つけても拾わない武器（作者指定：棍棒は手に入りやすいが、最後はバールやナタを使う） */
 export const REPLACEABLE_WEAPONS = ['棍棒'];
 /** 所持限界（ルールブック 8.所持限界の決定） */
 export const CARRYING_CAPACITY = 5;
