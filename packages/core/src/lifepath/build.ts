@@ -455,7 +455,7 @@ const summaryOf = (state: LifepathState, collapseAge: number) => {
     return `${lost}、${origin.beast ?? '獣'}に育てられた${state.age}歳。人の言葉は、キャンプで覚えた。`;
   }
   if (isBornAfterCollapse(state.age))
-    return `崩壊のあと、${origin.birthplace ?? ''}で生まれる。${origin.guardian ?? ''}に育てられた${state.age}歳。`;
+    return `崩壊のあと、${origin.birthplace ?? ''}で生まれる。個性は「${origin.talent ?? ''}」。${origin.guardian ?? ''}に育てられた${state.age}歳。`;
   return `${origin.region ?? ''}の${origin.family ?? ''}に生まれる。個性は「${origin.talent ?? ''}」。崩壊のとき${collapseAge}歳、5年を生き延びてキャンプに辿り着いた${state.age}歳。`;
 };
 

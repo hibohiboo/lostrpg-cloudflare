@@ -1,0 +1,509 @@
+[
+  {
+    "id": "nw-fire-song",
+    "title": "焚き火の歌",
+    "minAge": 0,
+    "maxAge": 2,
+    "text": "夜になると、年長の子どもたちが焚き火を囲んで歌った。あなたは誰かの膝の上で、その歌を聞いていた。",
+    "options": [
+      {
+        "label": "歌に合わせて手をたたいた",
+        "gain": {
+          "specialties": {
+            "歌う": 1
+          }
+        }
+      },
+      {
+        "label": "いつのまにか眠っていた",
+        "text": "炎の音が、子守唄になった。",
+        "gain": {
+          "specialties": {
+            "休む": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nw-rain-leak",
+    "title": "雨もりの夜",
+    "minAge": 0,
+    "maxAge": 4,
+    "text": "大雨で、寝床の天井から水がしたたった。みんなで鍋やバケツを並べて、朝まで水を受けた。",
+    "options": [
+      {
+        "label": "鍋の音を数えた",
+        "text": "ぽとん、ぽとん。",
+        "gain": {
+          "specialties": {
+            "聴く": 1
+          }
+        }
+      },
+      {
+        "label": "濡れないよう抱えられていた",
+        "text": "誰かの背中があたたかかった。",
+        "gain": {
+          "specialties": {
+            "休む": 1
+          },
+          "experiences": [
+            "23"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "nw-howl",
+    "title": "遠吠え",
+    "minAge": 0,
+    "maxAge": 4,
+    "text": "夜の森の奥から、長い遠吠えが聞こえた。見張りの子が火を大きくした。",
+    "options": [
+      {
+        "label": "耳をふさいだ",
+        "gain": {
+          "specialties": {
+            "隠れる": 1
+          }
+        }
+      },
+      {
+        "label": "じっと耳をすませた",
+        "text": "遠吠えは、少しずつ遠ざかった。",
+        "gain": {
+          "specialties": {
+            "聴く": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nw-winter",
+    "title": "飢えの冬",
+    "minAge": 0,
+    "maxAge": 4,
+    "text": "雪の深い冬だった。食料は少なく、年長の子どもたちは自分の分をあなたに回した。",
+    "options": [
+      {
+        "label": "お腹がすいて泣いた",
+        "gain": {
+          "specialties": {
+            "耐える": 1
+          },
+          "experiences": [
+            "25"
+          ]
+        }
+      },
+      {
+        "label": "分けてもらった干し肉を、ゆっくり噛んだ",
+        "text": "あの味は、ずっと忘れない。",
+        "gain": {
+          "specialties": {
+            "噛む": 1
+          },
+          "experiences": [
+            "56"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "nw-newcomer",
+    "title": "新しい子",
+    "minAge": 1,
+    "maxAge": 4,
+    "text": "よその町から、ぼろぼろの子どもたちがキャンプにたどり着いた。その中に、あなたと同じくらいの小さな子がいた。",
+    "options": [
+      {
+        "label": "一緒に遊んだ",
+        "text": "言葉は通じなくても、笑い声は同じだった。",
+        "gain": {
+          "specialties": {
+            "伝える": 1
+          },
+          "experiences": [
+            "13"
+          ]
+        }
+      },
+      {
+        "label": "じっと見ていた",
+        "gain": {
+          "specialties": {
+            "見つける": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nw-adventurers-lost",
+    "title": "戻らない一行",
+    "minAge": 1,
+    "maxAge": 4,
+    "text": "探索に出た冒険者たちが、何日たっても戻らなかった。キャンプの大きな子たちは、夜通し門の前で待っていた。",
+    "options": [
+      {
+        "label": "一緒に門の前で待った",
+        "gain": {
+          "specialties": {
+            "待つ": 1
+          },
+          "experiences": [
+            "24"
+          ]
+        }
+      },
+      {
+        "label": "みんなの顔を見ていた",
+        "text": "大きな子たちが泣くのを、はじめて見た。",
+        "gain": {
+          "specialties": {
+            "予感": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nw-picture-book",
+    "title": "古い絵本",
+    "minAge": 1,
+    "maxAge": 4,
+    "text": "誰かが廃墟から、色あせた絵本を拾ってきた。車、電車、ビル、そして大人たち。知らない世界の絵だった。",
+    "options": [
+      {
+        "label": "何度も読んでとせがんだ",
+        "gain": {
+          "specialties": {
+            "雑学": 1
+          },
+          "experiences": [
+            "34"
+          ]
+        }
+      },
+      {
+        "label": "絵の大人を指でなぞった",
+        "text": "この人たちは、どこへ行ったの？",
+        "gain": {
+          "specialties": {
+            "考える": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nw-move",
+    "title": "キャンプの引っ越し",
+    "minAge": 0,
+    "maxAge": 4,
+    "text": "獣が増えて、キャンプは新しい場所へ移ることになった。荷物を背負った子どもたちの長い列が、何日も歩いた。",
+    "options": [
+      {
+        "label": "背負われて揺られた",
+        "gain": {
+          "specialties": {
+            "歩く": 1
+          },
+          "experiences": [
+            "15"
+          ]
+        }
+      },
+      {
+        "label": "自分の足で少しだけ歩いた",
+        "text": "みんながほめてくれた。",
+        "gain": {
+          "specialties": {
+            "歩く": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nw-festival",
+    "title": "キャンプの祭り",
+    "minAge": 1,
+    "maxAge": 4,
+    "text": "収穫のあと、キャンプで小さな祭りがあった。鍋をたたいて、みんなが踊った。",
+    "options": [
+      {
+        "label": "一緒に踊った",
+        "gain": {
+          "specialties": {
+            "バランス": 1
+          }
+        }
+      },
+      {
+        "label": "木の実の甘いお菓子をもらった",
+        "gain": {
+          "specialties": {
+            "料理": 1
+          },
+          "items": [
+            "嗜好品"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "nw-sickness",
+    "title": "流行り病",
+    "minAge": 0,
+    "maxAge": 4,
+    "text": "キャンプで咳の病が流行った。何人かの小さな子が、起き上がれなくなった。",
+    "options": [
+      {
+        "label": "熱を出したが、生き延びた",
+        "gain": {
+          "specialties": {
+            "呼吸器": 1
+          },
+          "experiences": [
+            "66"
+          ]
+        }
+      },
+      {
+        "label": "病気の子の手を握っていた",
+        "gain": {
+          "specialties": {
+            "手当": 1
+          },
+          "experiences": [
+            "24"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "nw-old-photo",
+    "title": "大人の写真",
+    "minAge": 2,
+    "maxAge": 4,
+    "text": "年長の子が、大事そうに一枚の写真を見せてくれた。そこには、笑っている大人が写っていた。「お母さんだよ」",
+    "options": [
+      {
+        "label": "写真の顔をじっと見た",
+        "gain": {
+          "specialties": {
+            "見つける": 1
+          }
+        }
+      },
+      {
+        "label": "「お母さんってなに？」と聞いた",
+        "text": "大きな子は、困った顔で笑った。",
+        "gain": {
+          "specialties": {
+            "考える": 1
+          },
+          "experiences": [
+            "22"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "nw-traders",
+    "title": "交易の一行",
+    "minAge": 1,
+    "maxAge": 4,
+    "text": "よそのキャンプから、荷物を背負った一行がやってきた。塩や薬と、毛皮や干し肉を取り替えていた。",
+    "options": [
+      {
+        "label": "知らない人たちの話を聞いた",
+        "gain": {
+          "specialties": {
+            "地理": 1
+          }
+        }
+      },
+      {
+        "label": "飴をもらった",
+        "gain": {
+          "specialties": {
+            "伝える": 1
+          },
+          "items": [
+            "嗜好品"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "nw-stars",
+    "title": "満天の星",
+    "minAge": 1,
+    "maxAge": 4,
+    "text": "明かりのない夜空には、数えきれないほど星があった。年長の子が、星の名前を教えてくれた。",
+    "options": [
+      {
+        "label": "星を数えた",
+        "gain": {
+          "specialties": {
+            "考える": 1
+          }
+        }
+      },
+      {
+        "label": "流れ星に願いごとをした",
+        "gain": {
+          "specialties": {
+            "予感": 1
+          },
+          "experiences": [
+            "34"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "nw-flood",
+    "title": "川があふれた日",
+    "minAge": 0,
+    "maxAge": 4,
+    "text": "長雨で川があふれ、キャンプの近くまで水が来た。みんなで高いところへ逃げた。",
+    "options": [
+      {
+        "label": "しっかりしがみついていた",
+        "gain": {
+          "specialties": {
+            "掴む": 1
+          }
+        }
+      },
+      {
+        "label": "流れていくものを見ていた",
+        "text": "おもちゃも鍋も、みんな流れていった。",
+        "gain": {
+          "specialties": {
+            "見つける": 1
+          },
+          "experiences": [
+            "24"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "nw-wall",
+    "title": "見張り台",
+    "minAge": 1,
+    "maxAge": 4,
+    "text": "キャンプのまわりに柵と見張り台ができた。大きな子たちが、毎晩交代で見張りに立った。",
+    "options": [
+      {
+        "label": "見張りのまねをした",
+        "gain": {
+          "specialties": {
+            "見つける": 1
+          }
+        }
+      },
+      {
+        "label": "柵の内側で安心して眠った",
+        "gain": {
+          "specialties": {
+            "休む": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nw-funeral",
+    "title": "見送り",
+    "minAge": 2,
+    "maxAge": 4,
+    "text": "キャンプでいちばん年長だった子が、帰らなかった。みんなで石を積んで、花を供えた。",
+    "options": [
+      {
+        "label": "花を摘んで供えた",
+        "gain": {
+          "specialties": {
+            "手当": 1
+          },
+          "experiences": [
+            "24"
+          ]
+        }
+      },
+      {
+        "label": "みんなと一緒に歌った",
+        "gain": {
+          "specialties": {
+            "歌う": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nw-forest-grow",
+    "title": "広がる森",
+    "minAge": 2,
+    "maxAge": 4,
+    "text": "キャンプのまわりの廃墟は、年ごとに緑に呑まれていった。崩れたビルの窓から、木が生えていた。",
+    "options": [
+      {
+        "label": "木の上の鳥の巣を見つけた",
+        "gain": {
+          "specialties": {
+            "見つける": 1
+          }
+        }
+      },
+      {
+        "label": "廃墟の中をのぞいた",
+        "text": "中は暗く、ひんやりしていた。",
+        "gain": {
+          "specialties": {
+            "探索": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nw-first-snow",
+    "title": "はじめての雪",
+    "minAge": 0,
+    "maxAge": 3,
+    "text": "空から白いものが降ってきた。触ると、冷たくて消えた。",
+    "options": [
+      {
+        "label": "口を開けて受け止めた",
+        "gain": {
+          "specialties": {
+            "感覚器": 1
+          }
+        }
+      },
+      {
+        "label": "雪の上を転げ回った",
+        "gain": {
+          "specialties": {
+            "耐える": 1
+          }
+        }
+      }
+    ]
+  }
+]

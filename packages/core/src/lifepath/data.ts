@@ -8,6 +8,7 @@ import experienceJson from './data/experience.json';
 import fragmentJson from './data/fragment.json';
 import goalsJson from './data/goals.json';
 import newbornJson from './data/newborn.json';
+import newbornWorldJson from './data/newbornWorld.json';
 import newbornYearsJson from './data/newbornYears.json';
 import stagesJson from './data/stages.json';
 import survivalJson from './data/survival.json';
@@ -37,6 +38,8 @@ export const lifepathData = {
   survival: survivalJson as unknown as SurvivalEvent[],
   arrival: arrivalJson as unknown as LifeEvent[],
   newbornYears: newbornYearsJson as unknown as LifeEvent[],
+  /** 崩壊のあとに生まれた子の、キャンプと世界の出来事（自動） */
+  newbornWorld: newbornWorldJson as unknown as LifeEvent[],
   experiences: experienceJson as unknown as ExperienceEntry[],
   /** 動物生まれ（サプリ利用時）：育てた獣・獣と暮らした年・人間のキャンプへ */
   animal: animalJson as unknown as DrawTable[],

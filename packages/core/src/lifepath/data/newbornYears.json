@@ -265,5 +265,1452 @@
         }
       }
     ]
+  },
+  {
+    "id": "nb-first-steps",
+    "title": "はじめの一歩",
+    "minAge": 0,
+    "maxAge": 1,
+    "text": "つかまり立ちから、手を離した。一歩、二歩。まわりの子どもたちが歓声をあげた。",
+    "options": [
+      {
+        "label": "そのまま歩いた",
+        "gain": {
+          "specialties": {
+            "歩く": 1
+          }
+        }
+      },
+      {
+        "label": "しりもちをついて笑った",
+        "gain": {
+          "specialties": {
+            "落ちる": 1
+          }
+        }
+      },
+      {
+        "label": "走り出そうとした",
+        "gain": {
+          "specialties": {
+            "走る": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nb-mouth",
+    "title": "なんでも口に",
+    "minAge": 0,
+    "maxAge": 2,
+    "text": "目に入るものを、片っぱしから口に入れた。石、葉っぱ、虫。",
+    "options": [
+      {
+        "label": "苦い葉っぱを吐き出した",
+        "gain": {
+          "specialties": {
+            "鑑定": 1
+          }
+        }
+      },
+      {
+        "label": "虫を食べてしまった",
+        "text": "意外と平気だった。",
+        "gain": {
+          "specialties": {
+            "消化器": 1
+          }
+        }
+      },
+      {
+        "label": "取り上げられて大泣きした",
+        "gain": {
+          "specialties": {
+            "叫ぶ": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nb-lullaby",
+    "title": "子守唄",
+    "minAge": 0,
+    "maxAge": 2,
+    "text": "眠れない夜、誰かがいつも同じ歌を歌ってくれた。昔の世界の、意味のわからない歌だった。",
+    "options": [
+      {
+        "label": "歌を覚えた",
+        "gain": {
+          "specialties": {
+            "歌う": 1
+          }
+        }
+      },
+      {
+        "label": "歌声のするほうへ手を伸ばした",
+        "gain": {
+          "specialties": {
+            "聴く": 1
+          },
+          "experiences": [
+            "23"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "nb-crawl",
+    "title": "はいはいの冒険",
+    "minAge": 0,
+    "maxAge": 1,
+    "text": "目を離したすきに、寝床から這い出した。外は、知らないものであふれていた。",
+    "options": [
+      {
+        "label": "草むらの奥まで這っていった",
+        "gain": {
+          "specialties": {
+            "探索": 1
+          }
+        }
+      },
+      {
+        "label": "光るものを握りしめた",
+        "text": "割れたガラスのかけらだった。",
+        "gain": {
+          "specialties": {
+            "見つける": 1
+          }
+        }
+      },
+      {
+        "label": "物陰で眠ってしまった",
+        "text": "みんなが大騒ぎで探した。",
+        "gain": {
+          "specialties": {
+            "隠れる": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nb-lost",
+    "title": "迷子",
+    "minAge": 2,
+    "maxAge": 4,
+    "text": "キャンプの外の森で、みんなとはぐれた。木はどれも同じに見えた。",
+    "options": [
+      {
+        "label": "泣いて呼んだ",
+        "check": {
+          "specialties": [
+            "叫ぶ"
+          ],
+          "target": 7,
+          "success": {
+            "text": "声を聞きつけた年長の子が、走ってきてくれた。",
+            "gain": {
+              "specialties": {
+                "叫ぶ": 1
+              },
+              "experiences": [
+                "23"
+              ]
+            }
+          },
+          "failure": {
+            "text": "声は森に吸い込まれた。日が暮れるころ、ようやく見つけてもらった。",
+            "gain": {
+              "specialties": {
+                "耐える": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "label": "来た道をたどった",
+        "check": {
+          "specialties": [
+            "地理",
+            "追跡"
+          ],
+          "target": 7,
+          "success": {
+            "text": "踏み折った草をたどって、自分で戻った。",
+            "gain": {
+              "specialties": {
+                "追跡": 1
+              }
+            }
+          },
+          "failure": {
+            "text": "もっと奥へ迷い込んだ。見つかったのは翌朝だった。",
+            "gain": {
+              "specialties": {
+                "耐える": 1
+              },
+              "experiences": [
+                "45"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "label": "木の根元で待った",
+        "gain": {
+          "specialties": {
+            "待つ": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nb-mimic",
+    "title": "大きな子のまね",
+    "minAge": 1,
+    "maxAge": 4,
+    "text": "年長の子どもたちのすることを、何でもまねした。",
+    "options": [
+      {
+        "label": "火の番のまね",
+        "gain": {
+          "specialties": {
+            "休まない": 1
+          }
+        }
+      },
+      {
+        "label": "狩りのまね",
+        "text": "棒きれを振り回して走った。",
+        "gain": {
+          "specialties": {
+            "振る": 1
+          }
+        }
+      },
+      {
+        "label": "料理のまね",
+        "text": "泥のスープを作った。",
+        "gain": {
+          "specialties": {
+            "料理": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nb-treasure",
+    "title": "宝物",
+    "minAge": 1,
+    "maxAge": 4,
+    "text": "廃墟の近くで、きれいなものを拾った。それは、あなただけの宝物になった。",
+    "options": [
+      {
+        "label": "色のついたビー玉",
+        "gain": {
+          "specialties": {
+            "見つける": 1
+          }
+        }
+      },
+      {
+        "label": "動かない腕時計",
+        "gain": {
+          "specialties": {
+            "機械": 1
+          }
+        }
+      },
+      {
+        "label": "ぼろぼろのぬいぐるみ",
+        "gain": {
+          "specialties": {
+            "手当": 1
+          },
+          "experiences": [
+            "14"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "nb-fire",
+    "title": "焚き火",
+    "minAge": 1,
+    "maxAge": 3,
+    "text": "焚き火の赤い光に、吸い寄せられるように近づいた。",
+    "options": [
+      {
+        "label": "手を伸ばした",
+        "gain": {
+          "specialties": {
+            "耐える": 1
+          },
+          "experiences": [
+            "35"
+          ]
+        }
+      },
+      {
+        "label": "年長の子に止められた",
+        "text": "「火は友だちで、こわいもの」と教わった。",
+        "gain": {
+          "specialties": {
+            "考える": 1
+          }
+        }
+      },
+      {
+        "label": "火の番を手伝った",
+        "gain": {
+          "specialties": {
+            "休まない": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nb-letters",
+    "title": "字を教わる",
+    "minAge": 3,
+    "maxAge": 4,
+    "text": "地面に棒で、年長の子が字を書いてくれた。昔の世界の文字だった。",
+    "options": [
+      {
+        "label": "自分の名前を覚えた",
+        "gain": {
+          "specialties": {
+            "伝える": 1
+          }
+        }
+      },
+      {
+        "label": "数を覚えた",
+        "gain": {
+          "specialties": {
+            "考える": 1
+          }
+        }
+      },
+      {
+        "label": "絵を描いて遊んだ",
+        "gain": {
+          "specialties": {
+            "作る": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nb-water",
+    "title": "水くみ",
+    "minAge": 2,
+    "maxAge": 4,
+    "text": "小さなバケツを持って、大きな子たちと川へ水をくみに行った。",
+    "options": [
+      {
+        "label": "こぼさずに運んだ",
+        "check": {
+          "specialties": [
+            "バランス",
+            "歩く"
+          ],
+          "target": 7,
+          "success": {
+            "text": "一滴もこぼさなかった。みんながほめてくれた。",
+            "gain": {
+              "specialties": {
+                "バランス": 1
+              }
+            }
+          },
+          "failure": {
+            "text": "途中でひっくり返した。もう一度くみに行った。",
+            "gain": {
+              "specialties": {
+                "歩く": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "label": "川で魚を見つけた",
+        "gain": {
+          "specialties": {
+            "見つける": 1
+          }
+        }
+      },
+      {
+        "label": "足をすべらせて川に落ちた",
+        "text": "すぐに引き上げてもらった。",
+        "gain": {
+          "specialties": {
+            "泳ぐ": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nb-nightmare",
+    "title": "こわい夢",
+    "minAge": 1,
+    "maxAge": 4,
+    "text": "夜中に、こわい夢を見て飛び起きた。暗闇の中に、何かがいる気がした。",
+    "options": [
+      {
+        "label": "誰かの寝床にもぐりこんだ",
+        "gain": {
+          "specialties": {
+            "隠れる": 1
+          }
+        }
+      },
+      {
+        "label": "暗闇をじっと見つめた",
+        "text": "何もいなかった。たぶん。",
+        "gain": {
+          "specialties": {
+            "予感": 1
+          }
+        }
+      },
+      {
+        "label": "泣かずに我慢した",
+        "gain": {
+          "specialties": {
+            "耐える": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nb-friend",
+    "title": "仲よし",
+    "minAge": 1,
+    "maxAge": 4,
+    "text": "同じころに生まれた子と、いつも一緒にいた。けんかもしたけれど、すぐに仲直りした。",
+    "options": [
+      {
+        "label": "一緒に隠れんぼをした",
+        "gain": {
+          "specialties": {
+            "隠れる": 1
+          },
+          "experiences": [
+            "13"
+          ]
+        }
+      },
+      {
+        "label": "食べものを分けあった",
+        "gain": {
+          "specialties": {
+            "料理": 1
+          },
+          "experiences": [
+            "13"
+          ]
+        }
+      },
+      {
+        "label": "取っ組み合いのけんかをした",
+        "gain": {
+          "specialties": {
+            "掴む": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nb-bone",
+    "title": "大きな骨",
+    "minAge": 2,
+    "maxAge": 4,
+    "text": "森のはずれで、見たこともない大きな骨を見つけた。何の生きものの骨だろう。",
+    "options": [
+      {
+        "label": "骨を持ち帰った",
+        "text": "大きな子たちが目を丸くした。",
+        "gain": {
+          "specialties": {
+            "鑑定": 1
+          }
+        }
+      },
+      {
+        "label": "骨の持ち主を想像した",
+        "gain": {
+          "specialties": {
+            "閃く": 1
+          }
+        }
+      },
+      {
+        "label": "怖くて逃げた",
+        "gain": {
+          "specialties": {
+            "逃げる": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nb-lookout",
+    "title": "見張りについていく",
+    "minAge": 2,
+    "maxAge": 4,
+    "text": "夜の見張りに立つ年長の子に、こっそりついていった。",
+    "options": [
+      {
+        "label": "一緒に起きていた",
+        "gain": {
+          "specialties": {
+            "休まない": 1
+          }
+        }
+      },
+      {
+        "label": "闇の向こうに光る目を見た",
+        "gain": {
+          "specialties": {
+            "見つける": 1
+          },
+          "experiences": [
+            "35"
+          ]
+        }
+      },
+      {
+        "label": "すぐに眠ってしまった",
+        "text": "気がつくと、毛布をかけられていた。",
+        "gain": {
+          "specialties": {
+            "休む": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nb-hunt-watch",
+    "title": "狩りを見る",
+    "minAge": 3,
+    "maxAge": 4,
+    "text": "年長の子どもたちの狩りに、はじめて連れていってもらった。息をひそめて、茂みに隠れていた。",
+    "options": [
+      {
+        "label": "じっと動かずにいた",
+        "gain": {
+          "specialties": {
+            "動かない": 1
+          }
+        }
+      },
+      {
+        "label": "獲物の足跡を見つけた",
+        "gain": {
+          "specialties": {
+            "追跡": 1
+          }
+        }
+      },
+      {
+        "label": "さばくところを見た",
+        "gain": {
+          "specialties": {
+            "斬る": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nb-sing",
+    "title": "歌を覚える",
+    "minAge": 1,
+    "maxAge": 4,
+    "text": "キャンプでは、みんながよく歌った。あなたも、いくつもの歌を覚えた。",
+    "options": [
+      {
+        "label": "大きな声で歌った",
+        "gain": {
+          "specialties": {
+            "歌う": 1
+          }
+        }
+      },
+      {
+        "label": "新しい歌を作った",
+        "gain": {
+          "specialties": {
+            "閃く": 1
+          }
+        }
+      },
+      {
+        "label": "歌に合わせて踊った",
+        "gain": {
+          "specialties": {
+            "バランス": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nbt-big",
+    "title": "大きな赤ん坊",
+    "minAge": 1,
+    "maxAge": 4,
+    "weight": 4,
+    "talents": [
+      "big"
+    ],
+    "text": "あなたは、同じころに生まれた子の倍くらい大きかった。抱っこする子は、みんな腕が痛いと言った。",
+    "options": [
+      {
+        "label": "大きな子のおんぶに挑んだ",
+        "gain": {
+          "specialties": {
+            "受ける": 1
+          }
+        }
+      },
+      {
+        "label": "自分で歩いた",
+        "gain": {
+          "specialties": {
+            "歩く": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nbt-little",
+    "title": "すきまの子",
+    "minAge": 1,
+    "maxAge": 4,
+    "weight": 4,
+    "talents": [
+      "little"
+    ],
+    "text": "小さなあなたは、どんなすきまにも入りこめた。",
+    "options": [
+      {
+        "label": "床下の落とし物を拾ってきた",
+        "gain": {
+          "specialties": {
+            "しゃがむ": 1
+          },
+          "items": [
+            "嗜好品"
+          ]
+        }
+      },
+      {
+        "label": "かくれんぼで最後まで見つからなかった",
+        "gain": {
+          "specialties": {
+            "隠れる": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nbt-loud",
+    "title": "大きな泣き声",
+    "minAge": 1,
+    "maxAge": 4,
+    "weight": 4,
+    "talents": [
+      "loud"
+    ],
+    "text": "あなたの泣き声は、キャンプの外まで響いた。",
+    "options": [
+      {
+        "label": "泣き声で獣を追い払った",
+        "text": "見張りの子が笑った。",
+        "gain": {
+          "specialties": {
+            "叫ぶ": 1
+          }
+        }
+      },
+      {
+        "label": "泣き声のせいで隠れ場所が見つかった",
+        "gain": {
+          "specialties": {
+            "逃げる": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nbt-coward",
+    "title": "物音",
+    "minAge": 1,
+    "maxAge": 4,
+    "weight": 4,
+    "talents": [
+      "coward"
+    ],
+    "text": "ちいさな物音にも、あなたはびくっとした。",
+    "options": [
+      {
+        "label": "いちばんに危険に気づいた",
+        "text": "みんなはあなたのおかげで隠れられた。",
+        "gain": {
+          "specialties": {
+            "予感": 1
+          }
+        }
+      },
+      {
+        "label": "ずっと誰かのそばを離れなかった",
+        "gain": {
+          "specialties": {
+            "隠れる": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nbt-calm",
+    "title": "じっと見る子",
+    "minAge": 1,
+    "maxAge": 4,
+    "weight": 4,
+    "talents": [
+      "calm"
+    ],
+    "text": "ほかの子が泣きわめいても、あなたはじっとまわりを見ていた。",
+    "options": [
+      {
+        "label": "大人びた顔で焚き火を見ていた",
+        "gain": {
+          "specialties": {
+            "待つ": 1
+          }
+        }
+      },
+      {
+        "label": "知らない人の顔をじっと見つめた",
+        "gain": {
+          "specialties": {
+            "見つける": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nbt-glutton",
+    "title": "つまみ食い",
+    "minAge": 1,
+    "maxAge": 4,
+    "weight": 4,
+    "talents": [
+      "glutton"
+    ],
+    "text": "干し肉の匂いにつられて、あなたは食料置き場にもぐりこんだ。",
+    "options": [
+      {
+        "label": "こっそり食べた",
+        "gain": {
+          "specialties": {
+            "料理": 1
+          },
+          "items": [
+            "ジャーキー"
+          ]
+        }
+      },
+      {
+        "label": "見つかって怒られた",
+        "gain": {
+          "specialties": {
+            "消化器": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nbt-nightowl",
+    "title": "夜の目",
+    "minAge": 1,
+    "maxAge": 4,
+    "weight": 4,
+    "talents": [
+      "nightowl"
+    ],
+    "text": "みんなが寝静まった夜、あなただけが目を開けていた。",
+    "options": [
+      {
+        "label": "夜の鳥の声を覚えた",
+        "gain": {
+          "specialties": {
+            "聴く": 1
+          }
+        }
+      },
+      {
+        "label": "寝床を抜け出した",
+        "gain": {
+          "specialties": {
+            "隠れる": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nbt-tough",
+    "title": "病気知らず",
+    "minAge": 1,
+    "maxAge": 4,
+    "weight": 4,
+    "talents": [
+      "tough"
+    ],
+    "text": "キャンプで病気が流行っても、あなただけは平気だった。",
+    "options": [
+      {
+        "label": "寝込む子たちのそばにいた",
+        "gain": {
+          "specialties": {
+            "休まない": 1
+          }
+        }
+      },
+      {
+        "label": "ひとりで元気に走り回った",
+        "gain": {
+          "specialties": {
+            "走る": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nbt-climber",
+    "title": "高いところ",
+    "minAge": 1,
+    "maxAge": 4,
+    "weight": 4,
+    "talents": [
+      "climber"
+    ],
+    "text": "気がつくと、あなたは見張り台のてっぺんにいた。",
+    "options": [
+      {
+        "label": "遠くまで見渡した",
+        "gain": {
+          "specialties": {
+            "見つける": 1
+          }
+        }
+      },
+      {
+        "label": "降りられなくなった",
+        "gain": {
+          "specialties": {
+            "跳ぶ": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nbt-prankster",
+    "title": "いたずら",
+    "minAge": 1,
+    "maxAge": 4,
+    "weight": 4,
+    "talents": [
+      "prankster"
+    ],
+    "text": "あなたは、大きな子の寝床に、こっそりカエルを入れた。",
+    "options": [
+      {
+        "label": "悲鳴を聞いて大笑いした",
+        "gain": {
+          "specialties": {
+            "罠": 1
+          }
+        }
+      },
+      {
+        "label": "ばれて追いかけられた",
+        "gain": {
+          "specialties": {
+            "逃げる": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nbt-animal",
+    "title": "迷いこんだ子犬",
+    "minAge": 1,
+    "maxAge": 4,
+    "weight": 4,
+    "talents": [
+      "animal"
+    ],
+    "text": "キャンプに、やせた子犬が迷いこんだ。あなたは離れようとしなかった。",
+    "options": [
+      {
+        "label": "一緒に眠った",
+        "gain": {
+          "specialties": {
+            "追跡": 1
+          },
+          "experiences": [
+            "12"
+          ]
+        }
+      },
+      {
+        "label": "食べものを分けた",
+        "gain": {
+          "specialties": {
+            "料理": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nbt-hope",
+    "title": "笑う子",
+    "minAge": 1,
+    "maxAge": 4,
+    "weight": 4,
+    "talents": [
+      "hope"
+    ],
+    "text": "あなたが笑うと、くたびれた子どもたちの顔も、ふっとゆるんだ。",
+    "options": [
+      {
+        "label": "みんなの真ん中で笑った",
+        "gain": {
+          "specialties": {
+            "歌う": 1
+          }
+        }
+      },
+      {
+        "label": "泣いている子のところへ行った",
+        "gain": {
+          "specialties": {
+            "伝える": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nbt-scout",
+    "title": "見つけもの",
+    "minAge": 1,
+    "maxAge": 4,
+    "weight": 4,
+    "talents": [
+      "scout"
+    ],
+    "text": "あなたは、大きな子たちが見落としたものを、よく見つけた。",
+    "options": [
+      {
+        "label": "草むらの中のナイフを見つけた",
+        "gain": {
+          "specialties": {
+            "見つける": 1
+          },
+          "items": [
+            "ほうちょう"
+          ]
+        }
+      },
+      {
+        "label": "隠れていたヘビを見つけた",
+        "gain": {
+          "specialties": {
+            "予感": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nbt-professor",
+    "title": "「なんで？」",
+    "minAge": 1,
+    "maxAge": 4,
+    "weight": 4,
+    "talents": [
+      "professor"
+    ],
+    "text": "「なんで空は青いの？」「なんで大人はいないの？」あなたの質問に、誰も答えられなかった。",
+    "options": [
+      {
+        "label": "自分で考えた",
+        "gain": {
+          "specialties": {
+            "考える": 1
+          }
+        }
+      },
+      {
+        "label": "年長の子の話を全部覚えた",
+        "gain": {
+          "specialties": {
+            "雑学": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nbt-fighter",
+    "title": "かけっこ",
+    "minAge": 1,
+    "maxAge": 4,
+    "weight": 4,
+    "talents": [
+      "fighter"
+    ],
+    "text": "あなたは、年上の子とかけっこをしても負けなかった。",
+    "options": [
+      {
+        "label": "一番になった",
+        "gain": {
+          "specialties": {
+            "走る": 1
+          }
+        }
+      },
+      {
+        "label": "転んでも走り続けた",
+        "gain": {
+          "specialties": {
+            "耐える": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nbt-worker",
+    "title": "積み木",
+    "minAge": 1,
+    "maxAge": 4,
+    "weight": 4,
+    "talents": [
+      "worker"
+    ],
+    "text": "あなたは、木ぎれや石で、小さな家を作った。",
+    "options": [
+      {
+        "label": "大きな子が感心した",
+        "gain": {
+          "specialties": {
+            "作る": 1
+          }
+        }
+      },
+      {
+        "label": "壊れたものを直そうとした",
+        "gain": {
+          "specialties": {
+            "機械": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nbt-hunter",
+    "title": "木の実投げ",
+    "minAge": 1,
+    "maxAge": 4,
+    "weight": 4,
+    "talents": [
+      "hunter"
+    ],
+    "text": "あなたが投げた木の実は、木の上の鳥に当たった。",
+    "options": [
+      {
+        "label": "もう一度狙った",
+        "gain": {
+          "specialties": {
+            "投げる": 1
+          }
+        }
+      },
+      {
+        "label": "鳥を追いかけた",
+        "gain": {
+          "specialties": {
+            "追跡": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nbt-talker",
+    "title": "おしゃべり",
+    "minAge": 1,
+    "maxAge": 4,
+    "weight": 4,
+    "talents": [
+      "talker"
+    ],
+    "text": "あなたは、覚えた言葉を一日じゅうしゃべっていた。",
+    "options": [
+      {
+        "label": "大きな子たちの言葉をまねした",
+        "gain": {
+          "specialties": {
+            "伝える": 1
+          }
+        }
+      },
+      {
+        "label": "知らない言葉を作った",
+        "gain": {
+          "specialties": {
+            "閃く": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nbt-stubborn",
+    "title": "負けん気",
+    "minAge": 1,
+    "maxAge": 4,
+    "weight": 4,
+    "talents": [
+      "stubborn"
+    ],
+    "text": "年上の子にできることは、あなたも全部やりたがった。",
+    "options": [
+      {
+        "label": "できるまでやめなかった",
+        "gain": {
+          "specialties": {
+            "耐える": 1
+          }
+        }
+      },
+      {
+        "label": "悔しくて泣いた",
+        "gain": {
+          "specialties": {
+            "叫ぶ": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nbt-mama",
+    "title": "お世話",
+    "minAge": 1,
+    "maxAge": 4,
+    "weight": 4,
+    "talents": [
+      "mama"
+    ],
+    "text": "あなたは、自分より小さな赤ん坊の世話をしたがった。",
+    "options": [
+      {
+        "label": "赤ん坊をあやした",
+        "gain": {
+          "specialties": {
+            "手当": 1
+          },
+          "experiences": [
+            "12"
+          ]
+        }
+      },
+      {
+        "label": "食べものを運んだ",
+        "gain": {
+          "specialties": {
+            "料理": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nbt-dreamer",
+    "title": "見えない友だち",
+    "minAge": 1,
+    "maxAge": 4,
+    "weight": 4,
+    "talents": [
+      "dreamer"
+    ],
+    "text": "あなたには、誰にも見えない友だちがいた。",
+    "options": [
+      {
+        "label": "その子とずっと話していた",
+        "gain": {
+          "specialties": {
+            "閃く": 1
+          }
+        }
+      },
+      {
+        "label": "その子の話をみんなにした",
+        "gain": {
+          "specialties": {
+            "伝える": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nbt-artist",
+    "title": "壁の絵",
+    "minAge": 1,
+    "maxAge": 4,
+    "weight": 4,
+    "talents": [
+      "artist"
+    ],
+    "text": "あなたは、キャンプの壁いっぱいに炭で絵を描いた。",
+    "options": [
+      {
+        "label": "みんなが見に来た",
+        "gain": {
+          "specialties": {
+            "作る": 1
+          }
+        }
+      },
+      {
+        "label": "怒られて消した",
+        "gain": {
+          "specialties": {
+            "耐える": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nbt-swimmer",
+    "title": "水あそび",
+    "minAge": 1,
+    "maxAge": 4,
+    "weight": 4,
+    "talents": [
+      "swimmer"
+    ],
+    "text": "あなたは、川を見るとすぐに飛び込もうとした。",
+    "options": [
+      {
+        "label": "浅瀬で上手に浮いた",
+        "gain": {
+          "specialties": {
+            "泳ぐ": 1
+          }
+        }
+      },
+      {
+        "label": "流されかけて引き上げられた",
+        "gain": {
+          "specialties": {
+            "泳ぐ": 1
+          },
+          "experiences": [
+            "23"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "nbt-beloved",
+    "title": "寄ってくる獣",
+    "minAge": 1,
+    "maxAge": 4,
+    "weight": 4,
+    "talents": [
+      "beloved"
+    ],
+    "supplement": true,
+    "text": "キャンプのそばに来た獣が、なぜかあなたにだけは近づいてきた。",
+    "options": [
+      {
+        "label": "そっと手を伸ばした",
+        "gain": {
+          "specialties": {
+            "聴く": 1
+          }
+        }
+      },
+      {
+        "label": "一緒に日なたぼっこをした",
+        "gain": {
+          "specialties": {
+            "休む": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nbt-seer",
+    "title": "空の向こう",
+    "minAge": 1,
+    "maxAge": 4,
+    "weight": 4,
+    "talents": [
+      "seer"
+    ],
+    "supplement": true,
+    "text": "あなたは、誰もいない空を指さして「あそこに誰かいる」と言った。",
+    "options": [
+      {
+        "label": "その誰かに手を振った",
+        "gain": {
+          "specialties": {
+            "予感": 1
+          }
+        }
+      },
+      {
+        "label": "怖がって泣いた",
+        "gain": {
+          "specialties": {
+            "隠れる": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nbt-star",
+    "title": "小さな舞台",
+    "minAge": 1,
+    "maxAge": 4,
+    "weight": 4,
+    "talents": [
+      "star"
+    ],
+    "supplement": true,
+    "text": "焚き火のそばで、あなたが踊ると、みんなが手拍子をした。",
+    "options": [
+      {
+        "label": "もっと踊った",
+        "gain": {
+          "specialties": {
+            "歌う": 1
+          }
+        }
+      },
+      {
+        "label": "一緒に踊る子が増えた",
+        "gain": {
+          "specialties": {
+            "伝える": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nbt-shopplay",
+    "title": "取り替えっこ",
+    "minAge": 1,
+    "maxAge": 4,
+    "weight": 4,
+    "talents": [
+      "shopplay"
+    ],
+    "supplement": true,
+    "text": "あなたは、拾ったきれいな石を、大きな子の干し肉と取り替えた。",
+    "options": [
+      {
+        "label": "得をした",
+        "gain": {
+          "specialties": {
+            "鑑定": 1
+          },
+          "items": [
+            "ジャーキー"
+          ]
+        }
+      },
+      {
+        "label": "損をした",
+        "gain": {
+          "specialties": {
+            "伝える": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nbt-rider",
+    "title": "台車",
+    "minAge": 1,
+    "maxAge": 4,
+    "weight": 4,
+    "talents": [
+      "rider"
+    ],
+    "supplement": true,
+    "text": "荷物を運ぶ台車に乗せてもらうのが、あなたは大好きだった。",
+    "options": [
+      {
+        "label": "坂道を一緒に下った",
+        "gain": {
+          "specialties": {
+            "操作": 1
+          }
+        }
+      },
+      {
+        "label": "自分で押そうとした",
+        "gain": {
+          "specialties": {
+            "掴む": 1
+          }
+        }
+      }
+    ]
   }
 ]

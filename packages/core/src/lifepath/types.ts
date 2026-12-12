@@ -121,7 +121,8 @@ export type Scene =
   | { kind: 'world'; age: number; year: number; auto?: boolean }
   | { kind: 'survival'; age: number; year: number; category: SurvivalCategory; auto?: boolean }
   | { kind: 'arrival'; age: number }
-  | { kind: 'newbornYear'; age: number }
+  | { kind: 'newbornYear'; age: number; auto?: boolean }
+  | { kind: 'newbornWorld'; age: number; auto?: boolean }
   | { kind: 'animalBirth' }
   | { kind: 'animalYear'; age: number }
   | { kind: 'animalArrival'; age: number };
