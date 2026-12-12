@@ -1,10 +1,11 @@
 import { damageTableRows } from '../game-data/speciality';
-import { packBelongings } from './build';
+import { packBelongings, settleBudget } from './build';
 import { findItem, weaponAttack, weaponSpecialties } from './catalog';
 import { lifepathData, type LifepathData } from './data';
 import { createRng, hashSeed, shuffle, weightedPick, type Rng } from './rng';
 import {
   CARRYING_CAPACITY,
+  ITEM_BUDGET_J,
   MAX_AGE,
   MIN_AGE,
   REPLACEABLE_WEAPONS,
@@ -364,6 +365,7 @@ export const startLifepath = ({
     abilityPoints: {},
     items: [],
     itemDecisions: [],
+    consumed: [],
     experiences: [],
     woundPart: null,
     usedEvents: [],
@@ -418,9 +420,38 @@ const pickSimilarGoal = (ctx: Ctx, chosen: Goal, age: number): Goal => {
   return weightedPick(ctx.rng, similar.length > 0 ? similar : eligible, (g) => score(g) || 1);
 };
 
-/** 持ち物の問いの選択肢。何を捨てるか（null は手に入れた物を置いていく） */
+const spentJ = (items: readonly string[]) =>
+  items.reduce((acc, name) => acc + (findItem(name)?.j ?? 0), 0);
+
+/** 1つずつ捨てる（同じ物を2つ持っていたら1つだけ） */
+const removeItems = (items: string[], names: string[]) =>
+  names.reduce((acc, name) => {
+    const i = acc.indexOf(name);
+    return i < 0 ? acc : [...acc.slice(0, i), ...acc.slice(i + 1)];
+  }, items);
+
+const SETTLE_TITLE = 'キャンプの生活';
+const AUTO_SETTLE_LABEL = 'あとはおまかせ（袋といちばん強い武器を残す）';
+
+/** 持ち物の問いの選択肢。何を捨てるか（null は手に入れた物を置いていく、'auto' はおまかせ） */
 const MAX_DISCARD_OPTIONS = 7;
-const decisionChoices = (state: LifepathState, d: ItemDecision) => {
+const decisionChoices = (
+  state: LifepathState,
+  d: ItemDecision,
+): { label: string; discard: string[] | null | 'auto' }[] => {
+  if (d.kind === 'settle') {
+    // 袋をなくすと中身が持てなくなるときは、その袋は選べない（重さは通常ルール）
+    const held = [...new Set(state.items)]
+      .filter((name) => packBelongings(removeItems(state.items, [name])).dropped.length === 0)
+      .sort((a, b) => (findItem(b)?.j ?? 0) - (findItem(a)?.j ?? 0));
+    return [
+      ...held.slice(0, MAX_DISCARD_OPTIONS + 1).map((name) => ({
+        label: `${name}（${findItem(name)?.j ?? 0}J）がなくなった`,
+        discard: [name],
+      })),
+      { label: AUTO_SETTLE_LABEL, discard: 'auto' as const },
+    ];
+  }
   if (d.kind === 'replace') {
     const names = d.replaced.join('、');
     return [
@@ -444,6 +475,20 @@ const decisionChoices = (state: LifepathState, d: ItemDecision) => {
 };
 
 const decisionPrompt = (state: LifepathState, d: ItemDecision): Prompt => {
+  if (d.kind === 'settle')
+    return {
+      title: SETTLE_TITLE,
+      text: `キャンプで暮らすうちに、道具のいくつかは使いきったり壊れたりした。持ち物は${ITEM_BUDGET_J}Jまで。なくなった物を選んでください。`,
+      age: null,
+      draws: [
+        {
+          table: 'いまの持ち物',
+          label: state.items.join('、'),
+          text: `${spentJ(state.items)}J／${ITEM_BUDGET_J}J`,
+        },
+      ],
+      options: decisionChoices(state, d).map((c) => ({ label: c.label })),
+    };
   const item = findItem(d.item)!;
   const heldDraw: DrawResult = {
     table: 'いまの持ち物',
@@ -462,18 +507,38 @@ const decisionPrompt = (state: LifepathState, d: ItemDecision): Prompt => {
   };
 };
 
-/** 1つずつ捨てる（同じ物を2つ持っていたら1つだけ） */
-const removeItems = (items: string[], names: string[]) =>
-  names.reduce((acc, name) => {
-    const i = acc.indexOf(name);
-    return i < 0 ? acc : [...acc.slice(0, i), ...acc.slice(i + 1)];
-  }, items);
+/** いちばん攻撃力の高い武器（おまかせで残す） */
+const strongestWeapon = (items: readonly string[]) =>
+  items
+    .filter((n) => weaponAttack(n) !== null)
+    .sort((a, b) => (weaponAttack(b) ?? 0) - (weaponAttack(a) ?? 0))[0] ?? null;
+
+/** キャンプの生活でなくなった物を選ぶ。15J以内になるまで問う */
+const resolveSettle = (ctx: Ctx, picked: { label: string; discard: string[] | 'auto' }): LogEntry => {
+  const { state: s } = ctx;
+  const gone =
+    picked.discard === 'auto'
+      ? settleBudget(s.items, strongestWeapon(s.items), ctx.rng).consumed
+      : picked.discard;
+  s.items = removeItems(s.items, gone);
+  s.consumed.push(...gone);
+  if (spentJ(s.items) <= ITEM_BUDGET_J) s.itemDecisions.shift();
+  return {
+    age: null,
+    title: SETTLE_TITLE,
+    choice: picked.label,
+    text: '',
+    notes: [`${gone.join('、')}は使いきったり壊れたりした。`],
+  };
+};
 
 const resolveDecision = (ctx: Ctx, choice: number): LogEntry => {
   const { state: s } = ctx;
   const d = s.itemDecisions[0];
   const picked = decisionChoices(s, d)[choice];
   if (!picked) throw new Error(`選択肢 ${choice} はありません`);
+  if (d.kind === 'settle' || picked.discard === 'auto')
+    return resolveSettle(ctx, { label: picked.label, discard: picked.discard ?? [] });
   const notes: string[] = [];
   const title = d.kind === 'replace' ? '武器の持ち替え' : '持ち物の整理';
   if (picked.discard === null) {
@@ -510,6 +575,10 @@ const nextPrompt = (ctx: Ctx) => {
     }
   };
   settle();
+  // 最後の場面のあと、15Jを超えていたらキャンプの生活でなくなった物を選ぶ
+  const isLastScene = s.sceneIndex + 1 >= s.scenes.length;
+  if (isLastScene && s.itemDecisions.length === 0 && spentJ(s.items) > ITEM_BUDGET_J)
+    s.itemDecisions.push({ kind: 'settle' });
   const d = s.itemDecisions[0];
   if (d) s.pending = decisionPrompt(s, d);
   else goToScene(ctx, s.sceneIndex + 1);

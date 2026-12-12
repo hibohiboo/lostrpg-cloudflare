@@ -320,7 +320,7 @@ describe('持ち物', () => {
   const playStepByStep = (age: number, seed: string) => {
     let state = startLifepath({ age, seed });
     const chooser = createRng(hashSeed(`step:${seed}`));
-    const asked = { overflow: 0, replace: 0 };
+    const asked = { overflow: 0, replace: 0, settle: 0 };
     let maxOptions = 0;
     let lostWithoutAsking: string[] = [];
     while (state.pending) {
@@ -349,6 +349,13 @@ describe('持ち物', () => {
       expect(lostWithoutAsking, `${age}歳 ${seed}`).toEqual([]),
     );
   });
+  it('最後に15Jを超えた分は、プレイヤーが選んでなくす（buildCharacter が勝手になくさない）', () => {
+    runs.forEach(({ age, seed, state }) => {
+      const b = buildCharacter(state).belongings;
+      expect(b.consumed, `${age}歳 ${seed}`).toEqual(state.consumed);
+      expect(b.totalJ, `${age}歳 ${seed}`).toBeLessThanOrEqual(ITEM_BUDGET_J);
+    });
+  });
   it('持ちきれない物は最後に勝手に手放されない', () => {
     runs.forEach(({ age, seed, state }) =>
       expect(buildCharacter(state).belongings.dropped, `${age}歳 ${seed}`).toEqual([]),
@@ -357,6 +364,7 @@ describe('持ち物', () => {
   it('持ち物の問い（持ちきれない・武器の持ち替え）が実際に出る', () => {
     expect(runs.some((r) => r.asked.overflow > 0)).toBe(true);
     expect(runs.some((r) => r.asked.replace > 0)).toBe(true);
+    expect(runs.some((r) => r.asked.settle > 0)).toBe(true);
   });
   it('選択肢は10個未満（URL に1桁ずつ書ける）', () => {
     runs.forEach(({ maxOptions }) => expect(maxOptions).toBeLessThan(10));

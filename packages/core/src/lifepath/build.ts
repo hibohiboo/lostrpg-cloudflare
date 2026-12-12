@@ -155,7 +155,8 @@ export interface Belongings {
 
 /**
  * 持ち物を15J以内に収める（作者指定：超えた分はキャンプの生活で使いきったり壊れたりした）。
- * 袋といちばん使える武器は残し、ほかの物から（シードで決まる順に）なくす
+ * ふつうはプレイヤーが最後に選ぶ（engine の settle）。「おまかせ」のときと、念のための後始末にここを使う。
+ * 袋と残す武器は残し、ほかの物から（シードで決まる順に）なくす
  */
 export const settleBudget = (names: readonly string[], keepWeapon: string | null, rng: Rng) => {
   const spent = (list: readonly string[]) => list.reduce((acc, n) => acc + findItem(n)!.j, 0);
@@ -275,14 +276,12 @@ const settleAndPack = (state: LifepathState, specialties: readonly string[]): Be
     weapon ? weapon.name : null,
     createRng(hashSeed(`budget:${state.seed}#${state.age}`)),
   );
-  return { ...packBelongings(settled.kept), consumed: settled.consumed };
+  return { ...packBelongings(settled.kept), consumed: [...state.consumed, ...settled.consumed] };
 };
 
-/** 最後に15Jに合わせたことを来歴に書く */
-const campLines = (b: Belongings) => [
-  ...(b.consumed.length > 0 ? [`キャンプの生活で：${b.consumed.join('、')}は使いきったり壊れたりした。`] : []),
-  ...(b.food > 0 ? [`キャンプの生活で：食料も集まった（ジャーキー×${b.food}）。`] : []),
-];
+/** 最後に15Jに足りない分を食料で埋めたことを来歴に書く（なくなった物は来歴の「キャンプの生活」にある） */
+const campLines = (b: Belongings) =>
+  b.food > 0 ? [`キャンプの生活：食料も集まった（ジャーキー×${b.food}）。`] : [];
 
 export interface LifepathResult {
   character: Omit<CreateCharacterRequest, 'password'>;
