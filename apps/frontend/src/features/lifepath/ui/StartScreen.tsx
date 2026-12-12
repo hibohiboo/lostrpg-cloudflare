@@ -3,11 +3,11 @@ import { useState } from 'react';
 import { randomSeed } from '../lib/share';
 
 const bandText: Record<ReturnType<typeof ageBand>, string> = {
-  newborn: '崩壊のあとに生まれた。文明の記憶はない。クラスはニューエイジに決まる。',
+  newborn: '崩壊のあとに生まれた。文明の記憶はない。',
   fragment: '崩壊のとき0〜4歳。断片的な記憶しかない。',
   child: '崩壊のとき5〜9歳。親や先生の顔は覚えている。',
   youth: '崩壊のとき10〜14歳。読み書きや社会の仕組みを知っている。',
-  elder: '崩壊のとき15歳以上。もう子どもとは言えない年だった。オトナになることもある。',
+  elder: '崩壊のとき15歳以上。もう子どもとは言えない年だった。',
 };
 
 const collapseText = (age: number) => {
