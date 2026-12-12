@@ -29,7 +29,7 @@ export const LifepathGame = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white">
+    <div className="flex-grow min-h-screen bg-slate-950 text-white">
       <div className="mx-auto max-w-md px-4 py-6">
         {!state && <StartScreen onStart={start} debug={debug} />}
         {state && !finished && <PlayScreen state={state} onChoose={choose} debug={debug} />}

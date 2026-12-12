@@ -7,12 +7,15 @@ export interface LayoutProps {
   title?: string;
   /** ヘッダー（サイト名とナビ）を出さない */
   hideHeader?: boolean;
+  /** 本文を画面の端まで広げる（余白をつけない） */
+  fullWidth?: boolean;
 }
 
 export const Layout: React.FC<LayoutProps> = ({
   children,
   title = 'LOSTRPGサポートツール',
   hideHeader = false,
+  fullWidth = false,
 }) => (
   <div className="min-h-screen bg-gray-50 text-gray-900 font-sans flex flex-col">
     {!hideHeader && (
@@ -115,7 +118,13 @@ export const Layout: React.FC<LayoutProps> = ({
       </header>
     )}
 
-    <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-grow">
+    <main
+      className={
+        fullWidth
+          ? 'flex-grow flex flex-col'
+          : 'container mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-grow'
+      }
+    >
       {children}
     </main>
 
