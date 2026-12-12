@@ -74,7 +74,7 @@ export const PlayScreen = ({
       {debug && <DebugPoints state={state} />}
 
       <section className="space-y-3">
-        <h2 className="text-xl font-bold font-serif">{prompt.title}</h2>
+        <h2 className="text-xl font-bold font-mincho">{prompt.title}</h2>
         {prompt.text && <p className="text-gray-200 leading-relaxed">{prompt.text}</p>}
         {prompt.draws.map((d) => (
           <div key={d.table} className="rounded-xl bg-white/5 border border-white/10 p-3">

@@ -80,7 +80,7 @@ export const ResultScreen = ({
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="名前を入力"
-          className="w-full bg-transparent border-b border-white/30 text-2xl font-bold font-serif focus:outline-none"
+          className="w-full bg-transparent border-b border-white/30 text-2xl font-bold font-mincho focus:outline-none"
         />
         <p className="text-sm text-gray-300">
           {state.age}歳{result.collapseAge >= 0 ? `（崩壊のとき${result.collapseAge}歳）` : '（崩壊のあとに生まれた）'}
