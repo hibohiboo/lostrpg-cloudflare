@@ -6,7 +6,8 @@ const bandText: Record<ReturnType<typeof ageBand>, string> = {
   newborn: '崩壊のあとに生まれた。文明の記憶はない。クラスはニューエイジに決まる。',
   fragment: '崩壊のとき0〜4歳。断片的な記憶しかない。',
   child: '崩壊のとき5〜9歳。親や先生の顔は覚えている。',
-  youth: '崩壊のとき10歳以上。読み書きや社会の仕組みを知っている。',
+  youth: '崩壊のとき10〜14歳。読み書きや社会の仕組みを知っている。',
+  elder: '崩壊のとき15歳以上。もう子どもとは言えない年だった。オトナになることもある。',
 };
 
 const collapseText = (age: number) => {
@@ -14,12 +15,13 @@ const collapseText = (age: number) => {
   return collapseAge >= 0 ? `崩壊のとき ${collapseAge}歳` : `崩壊の${-collapseAge}年後に生まれた`;
 };
 
-const bandOrder = ['newborn', 'fragment', 'child', 'youth'] as const;
+const bandOrder = ['newborn', 'fragment', 'child', 'youth', 'elder'] as const;
 const bandLabel: Record<(typeof bandOrder)[number], string> = {
   newborn: '崩壊のあとに生まれた',
   fragment: '崩壊のとき0〜4歳',
   child: '崩壊のとき5〜9歳',
-  youth: '崩壊のとき10歳以上',
+  youth: '崩壊のとき10〜14歳',
+  elder: '崩壊のとき15歳以上',
 };
 const allAges = Array.from({ length: MAX_AGE - MIN_AGE + 1 }, (_, i) => MIN_AGE + i);
 

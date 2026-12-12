@@ -62,7 +62,8 @@ export const ageBand = (age: number) => {
   if (age < 5) return 'newborn' as const;
   if (age < 10) return 'fragment' as const;
   if (age < 15) return 'child' as const;
-  return 'youth' as const;
+  if (age < 20) return 'youth' as const;
+  return 'elder' as const;
 };
 
 /** 消えない傷を負ったときのキズモノの適性（仮） */
