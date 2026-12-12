@@ -352,13 +352,13 @@ const applyGain = (ctx: Ctx, gain: Gain | undefined, notes: string[]) => {
       notes.push(`${name}は大きすぎて、持っていけなかった。`);
     }
   });
-  (gain.experiences ?? []).forEach((d66) => {
-    if (!state.experiences.includes(d66)) state.experiences.push(d66);
-  });
+  // 経歴の候補。起きた回数を数えるので、同じものも重ねて入れる
+  state.experiences.push(...(gain.experiences ?? []));
   if (gain.wound) {
     state.classPoints.wounded = (state.classPoints.wounded ?? 0) + WOUND_CLASS_POINTS;
     if (!state.woundPart) {
       state.woundPart = rollWoundPart(ctx.rng);
+      state.experiences.push('L1');
       notes.push(`《${state.woundPart}》に消えない傷を負った。`);
     }
   }

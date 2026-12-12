@@ -48,7 +48,7 @@ export const PlayScreen = ({
 }: {
   state: LifepathState;
   onChoose: (index: number) => void;
-  /** 生まれの場面で、シードを変えて引き直す */
+  /** 生まれの場面で、生まれを引き直す（シードを変える） */
   onReroll?: () => void;
   debug?: boolean;
 }) => {
@@ -109,7 +109,7 @@ export const PlayScreen = ({
           onClick={onReroll}
           className="w-full rounded-xl border border-white/20 px-4 py-3 text-sm text-gray-300 active:scale-[0.98] transition"
         >
-          🎲 シードを変えて、生まれを引き直す
+          🎲 生まれを引き直す
         </button>
       )}
     </div>

@@ -199,6 +199,11 @@
               }
             }
           }
+        },
+        "gain": {
+          "experiences": [
+            "L8"
+          ]
         }
       },
       {
@@ -230,6 +235,11 @@
               "wound": true
             }
           }
+        },
+        "gain": {
+          "experiences": [
+            "L8"
+          ]
         }
       },
       {
@@ -550,7 +560,10 @@
           },
           "classes": {
             "scout": 1
-          }
+          },
+          "experiences": [
+            "L4"
+          ]
         }
       },
       {
@@ -743,6 +756,9 @@
         "gain": {
           "items": [
             "棍棒"
+          ],
+          "experiences": [
+            "L8"
           ]
         }
       },
@@ -1119,7 +1135,10 @@
           },
           "classes": {
             "fighter": 2
-          }
+          },
+          "experiences": [
+            "L5"
+          ]
         }
       },
       {
@@ -1169,7 +1188,10 @@
           },
           "classes": {
             "fighter": 2
-          }
+          },
+          "experiences": [
+            "L5"
+          ]
         }
       },
       {
@@ -1229,7 +1251,10 @@
           },
           "classes": {
             "fighter": 2
-          }
+          },
+          "experiences": [
+            "L5"
+          ]
         }
       },
       {
@@ -1503,6 +1528,11 @@
               ]
             }
           }
+        },
+        "gain": {
+          "experiences": [
+            "L7"
+          ]
         }
       },
       {
@@ -1533,6 +1563,11 @@
               }
             }
           }
+        },
+        "gain": {
+          "experiences": [
+            "L7"
+          ]
         }
       },
       {
@@ -1547,7 +1582,10 @@
           ],
           "classes": {
             "worker": 1
-          }
+          },
+          "experiences": [
+            "L7"
+          ]
         }
       }
     ]
@@ -1592,6 +1630,11 @@
               }
             }
           }
+        },
+        "gain": {
+          "experiences": [
+            "L7"
+          ]
         }
       },
       {
@@ -1620,7 +1663,10 @@
           "classes": {
             "worker": 1,
             "professor": 1
-          }
+          },
+          "experiences": [
+            "L7"
+          ]
         }
       }
     ]

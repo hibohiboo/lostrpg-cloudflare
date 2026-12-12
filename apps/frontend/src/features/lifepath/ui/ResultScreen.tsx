@@ -183,16 +183,12 @@ export const ResultScreen = ({
         )}
       </Section>
 
-      {result.experiences.length > 0 && (
-        <Section title="経験">
-          <ul className="space-y-1 text-sm">
-            {result.experiences.map((e) => (
-              <li key={e.d66}>
-                <span className="font-bold">{e.name}</span>
-                <span className="text-gray-300"> ― {e.text}</span>
-              </li>
-            ))}
-          </ul>
+      {result.experience && (
+        <Section title="経歴">
+          <p className="text-sm">
+            <span className="font-bold">{result.experience.name}</span>
+            <span className="text-gray-300"> ― {result.experience.text}</span>
+          </p>
         </Section>
       )}
 

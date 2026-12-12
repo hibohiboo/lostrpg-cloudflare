@@ -385,6 +385,37 @@ const settleAndPack = (state: LifepathState, specialties: readonly string[]): Be
 const campLines = (b: Belongings) =>
   b.food > 0 ? [`キャンプの生活：食料も集まった（ジャーキー×${b.food}）。`] : [];
 
+/** 崩壊のときこの年齢以上なら、崩壊前の暮らしをはっきり覚えている（経歴「古い世界」の候補） */
+const OLD_WORLD_AGE = 15;
+
+/**
+ * その人生にいちばん合う経歴を1つ選ぶ（作者指定：経歴は1つ）。
+ * 来歴で起きた回数 × 印象の強さ（weight）がいちばん大きいもの。同点なら後で起きたもの。
+ * 崩壊後の生まれ・崩壊のときの年齢からも候補を足す（同点なら出来事を優先）。消えない傷は負ったときに候補になる
+ */
+export const chooseExperience = (
+  state: LifepathState,
+  data: LifepathData = lifepathData,
+): ExperienceEntry | null => {
+  const collapseAge = state.age - YEARS_SINCE_COLLAPSE;
+  const background = [
+    ...(isBornAfterCollapse(state.age) ? ['L2'] : []),
+    ...(collapseAge >= OLD_WORLD_AGE ? ['L6'] : []),
+  ];
+  const votes = [...background, ...state.experiences];
+  const scored = data.experiences
+    .map((e) => ({
+      e,
+      score: votes.filter((d) => d === e.d66).length * (e.weight ?? 1),
+      last: votes.lastIndexOf(e.d66),
+    }))
+    .filter(({ score }) => score > 0);
+  if (scored.length === 0) return null;
+  return scored.reduce((best, x) =>
+    x.score > best.score || (x.score === best.score && x.last > best.last) ? x : best,
+  ).e;
+};
+
 export interface LifepathResult {
   character: Omit<CreateCharacterRequest, 'password'>;
   /** 武器攻撃に使う装備中の武器（武器攻撃を取っていなければ null） */
@@ -393,7 +424,8 @@ export interface LifepathResult {
   specialties: string[];
   abilities: string[];
   belongings: Belongings;
-  experiences: ExperienceEntry[];
+  /** その人生にいちばん合う経歴 */
+  experience: ExperienceEntry | null;
   woundPart: string | null;
   collapseAge: number;
   summary: string;
@@ -418,10 +450,8 @@ export const buildCharacter = (
   });
   const attackWeapon = abilities.some((a) => WEAPON_ABILITIES.includes(a.name)) ? weapon : null;
   const belongings = packed;
-  const experiences = state.experiences
-    .map((d) => data.experiences.find((e) => e.d66 === d))
-    .filter((e): e is ExperienceEntry => !!e);
   const collapseAge = state.age - YEARS_SINCE_COLLAPSE;
+  const experience = chooseExperience(state, data);
   const {origin} = state;
   const summary = isBornAfterCollapse(state.age)
     ? `崩壊のあと、${origin.birthplace ?? ''}で生まれる。${origin.guardian ?? ''}に育てられた${state.age}歳。`
@@ -435,7 +465,7 @@ export const buildCharacter = (
     }),
     ...campLines(packed),
     '',
-    ...experiences.map((e) => `【経験：${e.name}】${e.text}`),
+    ...(experience ? [`【経歴：${experience.name}】${experience.text}`] : []),
   ].join('\n');
   const abilityRows: Ability[] = abilities.map((a, i) => ({ id: `lp-ability-${i + 1}`, ...a }));
   const bags: Bag[] = belongings.bags.map((b, i) => ({
@@ -487,7 +517,7 @@ export const buildCharacter = (
     abilities: abilities.map((a) => a.name),
     attackWeapon,
     belongings,
-    experiences,
+    experience,
     woundPart,
     collapseAge,
     summary,

@@ -96,9 +96,12 @@ export interface DrawTable {
 }
 
 export interface ExperienceEntry {
+  /** ルールブックの経験表の d66。L で始まるのはライフパス独自の経歴 */
   d66: string;
   name: string;
   text: string;
+  /** 印象の強さ。来歴で起きた回数に掛けて、いちばんその人生に合う経歴を選ぶ */
+  weight?: number;
 }
 
 /** 進行の単位。開始時にすべて並べておく */
@@ -169,6 +172,7 @@ export interface LifepathState {
   itemDecisions: ItemDecision[];
   /** 最後に15Jに合わせるため、キャンプの生活でなくなった物 */
   consumed: string[];
+  /** 経歴の候補。起きた回数だけ並ぶ（同じものが何度も入る） */
   experiences: string[];
   woundPart: string | null;
   /** もう出たイベントのID（同じ人生で繰り返さない） */

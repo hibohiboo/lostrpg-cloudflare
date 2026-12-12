@@ -7,6 +7,7 @@ import {
   allBelongings,
   bestWeapon,
   buildCharacter,
+  chooseExperience,
   packBelongings,
   settleBudget,
   usableSpecialties,
@@ -499,6 +500,28 @@ describe('目標の場面（同じ目標でも年齢で起きることが変わ�
   );
   it.each(cases)('$id は「$stage」の毎年、違う場面になる', ({ years, g }) => {
     expect(canAssign(years, g.scenes ?? [])).toBe(true);
+  });
+});
+
+describe('経歴は1人に1つ', () => {
+  it('どの人生にも、その人生で候補になった経歴が1つ選ばれる', () => {
+    ages.forEach((age) =>
+      seeds.slice(0, 10).forEach((seed) => {
+        const state = autoPlay(age, seed);
+        const { experience } = buildCharacter(state);
+        expect(experience, `${age}歳 ${seed}`).not.toBeNull();
+      }),
+    );
+  });
+  it('起きた回数 × 印象の強さがいちばん大きいもの。同点なら後で起きたもの', () => {
+    const base = autoPlay(15, 'exp');
+    const pick = (experiences: string[]) => chooseExperience({ ...base, woundPart: null, experiences })?.d66;
+    // 恩人（重さ1）が2回 ＞ 師（重さ2）が… 同点2なら後の師
+    expect(pick(['23', '23', '46'])).toBe('46');
+    expect(pick(['46', '23', '23'])).toBe('23');
+    expect(pick(['23', '23', '23', '46'])).toBe('23');
+    // 死（重さ3）は1回でも強い
+    expect(pick(['46', '66', '23', '23'])).toBe('66');
   });
 });
 
