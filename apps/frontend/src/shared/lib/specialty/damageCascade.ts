@@ -1,57 +1,7 @@
-import { bodyParts, specialtyRows } from '@lostrpg/core/game-data/speciality';
-
-// 身体部位の位置を見つける
-const findBodyPartPosition = (
-  bodyPartName: string,
-): { row: number; col: number } | null => {
-  for (let col = 0; col < specialtyRows.length; col += 1) {
-    for (let row = 0; row < specialtyRows[col].length; row += 1) {
-      if (specialtyRows[col][row].name === bodyPartName) {
-        return { row, col };
-      }
-    }
-  }
-  return null;
-};
-
-// 周囲8マスのオフセット
-const SURROUNDING_OFFSETS = [
-  [-1, -1],
-  [-1, 0],
-  [-1, 1],
-  [0, -1],
-  [0, 1],
-  [1, -1],
-  [1, 0],
-  [1, 1],
-];
-
-// 身体部位の周囲8マスの特技を取得する
-const getSurroundingSpecialties = (bodyPartName: string): string[] => {
-  const position = findBodyPartPosition(bodyPartName);
-  if (!position) return [];
-
-  const surrounding: string[] = [];
-
-  SURROUNDING_OFFSETS.forEach(([colOffset, rowOffset]) => {
-    const newCol = position.col + colOffset;
-    const newRow = position.row + rowOffset;
-
-    if (
-      newCol >= 0 &&
-      newCol < specialtyRows.length &&
-      newRow >= 0 &&
-      newRow < specialtyRows[newCol].length
-    ) {
-      const specialty = specialtyRows[newCol][newRow];
-      if (!bodyParts.includes(specialty.name)) {
-        surrounding.push(specialty.name);
-      }
-    }
-  });
-
-  return surrounding;
-};
+import {
+  bodyParts,
+  surroundingSpecialties as getSurroundingSpecialties,
+} from '@lostrpg/core/game-data/speciality';
 
 // 特技のダメージ状態を切り替える（身体部位は周囲8マスの特技ダメージも連動する）
 export const toggleDamagedSpecialtyList = (

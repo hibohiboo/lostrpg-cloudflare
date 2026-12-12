@@ -1,0 +1,8 @@
+[
+  { "id": "preschool", "label": "保育園・幼稚園のころ", "minAge": 3, "maxAge": 5 },
+  { "id": "lower", "label": "小学校低学年", "minAge": 6, "maxAge": 8 },
+  { "id": "upper", "label": "小学校高学年", "minAge": 9, "maxAge": 11 },
+  { "id": "junior", "label": "中学生", "minAge": 12, "maxAge": 14 },
+  { "id": "high", "label": "高校生", "minAge": 15, "maxAge": 17 },
+  { "id": "after", "label": "高校を出たあと", "minAge": 18, "maxAge": 19 }
+]

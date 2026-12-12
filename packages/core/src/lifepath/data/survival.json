@@ -1,0 +1,1840 @@
+[
+  {
+    "id": "food-young",
+    "category": "food",
+    "title": "わけてもらった食べもの",
+    "minAge": 0,
+    "maxAge": 7,
+    "text": "大人のいなくなった町では、お店のシャッターがみんな下りたままだった。お腹がぐうぐう鳴って、もう泣く元気もない。そのとき、年上の子が袋から乾いたパンを出して、黙ってあなたに差し出した。",
+    "options": [
+      {
+        "label": "夢中で食べた",
+        "text": "あの味は一生忘れない。",
+        "gain": {
+          "specialties": {
+            "消化器": 1
+          },
+          "experiences": [
+            "25"
+          ]
+        }
+      },
+      {
+        "label": "「ありがとう」と言った",
+        "text": "その子は少しだけ笑った。",
+        "gain": {
+          "specialties": {
+            "伝える": 1
+          },
+          "classes": {
+            "hope": 1
+          }
+        }
+      },
+      {
+        "label": "もっと小さな子に半分あげた",
+        "text": "あなたの分は減ったけれど、胸はあたたかかった。",
+        "gain": {
+          "specialties": {
+            "手当": 1
+          },
+          "classes": {
+            "mama": 1
+          },
+          "experiences": [
+            "56"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "food-forage",
+    "category": "food",
+    "title": "食料さがし",
+    "minAge": 6,
+    "maxAge": 23,
+    "text": "配給のトラックは、もう何か月も来ていない。コンビニの棚はとっくに空で、駐車場のひび割れからは、見たこともない背の高い草が伸びている。食べものは、もう自分で見つけるしかない。",
+    "options": [
+      {
+        "label": "野草を摘む",
+        "check": {
+          "specialties": [
+            "鑑定",
+            "雑学"
+          ],
+          "target": 7,
+          "success": {
+            "text": "薬になる葉を見分けられた。",
+            "gain": {
+              "specialties": {
+                "鑑定": 1
+              },
+              "items": [
+                "コカの葉"
+              ],
+              "classes": {
+                "professor": 1
+              }
+            }
+          },
+          "failure": {
+            "text": "腹をこわした。何の葉だったのかはわからない。",
+            "gain": {
+              "specialties": {
+                "消化器": 1
+              },
+              "items": [
+                "なぞの葉"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "label": "罠を仕掛ける",
+        "check": {
+          "specialties": [
+            "罠",
+            "仕掛ける"
+          ],
+          "target": 8,
+          "success": {
+            "text": "ウサギがかかった。",
+            "gain": {
+              "specialties": {
+                "罠": 1
+              },
+              "items": [
+                "生肉"
+              ],
+              "classes": {
+                "hunter": 2
+              }
+            }
+          },
+          "failure": {
+            "text": "何もかからないまま三日が過ぎた。",
+            "gain": {
+              "specialties": {
+                "待つ": 1
+              },
+              "experiences": [
+                "25"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "label": "廃墟のスーパーを漁る",
+        "check": {
+          "specialties": [
+            "探索",
+            "見つける"
+          ],
+          "target": 7,
+          "success": {
+            "text": "棚の奥にジャーキーが残っていた。",
+            "gain": {
+              "specialties": {
+                "探索": 1
+              },
+              "items": [
+                "ジャーキー",
+                "ジャーキー"
+              ],
+              "classes": {
+                "scout": 1
+              }
+            }
+          },
+          "failure": {
+            "text": "とっくに漁り尽くされていた。",
+            "gain": {
+              "experiences": [
+                "25"
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "food-hunt",
+    "category": "food",
+    "title": "狩り",
+    "minAge": 9,
+    "maxAge": 23,
+    "text": "草に埋もれた公園の跡で、何かが跳ねた。額に短い角の生えたウサギだ。昔の図鑑には載っていなかった獣でも、焼けば肉になる。風下に回って、息をひそめた。",
+    "options": [
+      {
+        "label": "石を投げて仕留める",
+        "check": {
+          "specialties": [
+            "投げる",
+            "利き腕"
+          ],
+          "target": 8,
+          "success": {
+            "text": "一投で仕留めた。毛皮も剥いだ。",
+            "gain": {
+              "specialties": {
+                "投げる": 1
+              },
+              "items": [
+                "毛皮"
+              ],
+              "classes": {
+                "hunter": 2
+              }
+            }
+          },
+          "failure": {
+            "text": "逃げられた。",
+            "gain": {
+              "specialties": {
+                "利き腕": 1
+              }
+            }
+          }
+        },
+        "gain": {
+          "experiences": [
+            "L8"
+          ]
+        }
+      },
+      {
+        "label": "追い込んで捕まえる",
+        "check": {
+          "specialties": [
+            "追い込む",
+            "走る"
+          ],
+          "target": 8,
+          "success": {
+            "text": "仲間と挟み撃ちにした。",
+            "gain": {
+              "specialties": {
+                "追い込む": 1
+              },
+              "items": [
+                "生肉"
+              ],
+              "classes": {
+                "hunter": 1,
+                "fighter": 1
+              }
+            }
+          },
+          "failure": {
+            "text": "角で突かれた。",
+            "gain": {
+              "wound": true
+            }
+          }
+        },
+        "gain": {
+          "experiences": [
+            "L8"
+          ]
+        }
+      },
+      {
+        "label": "見送る",
+        "text": "命を奪う覚悟は、まだなかった。",
+        "gain": {
+          "specialties": {
+            "待つ": 1
+          },
+          "classes": {
+            "hope": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "shelter-young",
+    "category": "shelter",
+    "title": "眠る場所",
+    "minAge": 0,
+    "maxAge": 7,
+    "text": "夜になっても、どこにも明かりがつかない。街灯も、窓も、信号も、ずっと真っ暗なままだ。風の音と、ときどき遠くで鳴く獣の声。どこで眠ればいいのか、あなたにはわからなかった。",
+    "options": [
+      {
+        "label": "狭いところに潜り込んだ",
+        "text": "棚の下がいちばん安心できた。拾った棒をいつも抱えて眠った。",
+        "gain": {
+          "specialties": {
+            "しゃがむ": 1,
+            "隠れる": 1
+          },
+          "classes": {
+            "little": 1
+          },
+          "items": [
+            "棍棒"
+          ]
+        }
+      },
+      {
+        "label": "年上の子にくっついて眠った",
+        "text": "その子の寝息を聞きながら眠った。",
+        "gain": {
+          "specialties": {
+            "休む": 1
+          },
+          "experiences": [
+            "23"
+          ]
+        }
+      },
+      {
+        "label": "一晩じゅう泣いていた",
+        "text": "誰も来なかった。",
+        "gain": {
+          "specialties": {
+            "叫ぶ": 1
+          },
+          "experiences": [
+            "45"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "shelter-ruins",
+    "category": "shelter",
+    "title": "廃ビルの夜",
+    "minAge": 6,
+    "maxAge": 23,
+    "text": "日が傾いてきた。目の前のビルは、壁という壁を蔦に覆われ、割れた窓から若木の枝が突き出している。ついこのあいだまで人が働いていた場所とは思えない。今夜はここで明かすことにした。",
+    "options": [
+      {
+        "label": "屋上に陣取る",
+        "check": {
+          "specialties": [
+            "バランス",
+            "見つける"
+          ],
+          "target": 7,
+          "success": {
+            "text": "遠くまで見渡せた。危険が近づけばすぐにわかる。",
+            "gain": {
+              "specialties": {
+                "見つける": 1
+              },
+              "classes": {
+                "scout": 1
+              }
+            }
+          },
+          "failure": {
+            "text": "足を滑らせかけた。",
+            "gain": {
+              "specialties": {
+                "バランス": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "label": "地下に潜る",
+        "check": {
+          "specialties": [
+            "見つける",
+            "感覚器"
+          ],
+          "target": 8,
+          "success": {
+            "text": "倉庫で懐中電灯を見つけた。",
+            "gain": {
+              "items": [
+                "ライト"
+              ],
+              "specialties": {
+                "探索": 1
+              }
+            }
+          },
+          "failure": {
+            "text": "暗がりで何かに噛まれた。",
+            "gain": {
+              "wound": true,
+              "experiences": [
+                "35"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "label": "入口にバリケードを築く",
+        "text": "ロープと家具で入口をふさいだ。外した机の脚は棍棒になった。",
+        "gain": {
+          "specialties": {
+            "作る": 1,
+            "塞ぐ": 1
+          },
+          "items": [
+            "ロープ",
+            "棍棒"
+          ],
+          "classes": {
+            "worker": 1,
+            "big": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "shelter-house",
+    "category": "shelter",
+    "title": "無人の家",
+    "minAge": 8,
+    "maxAge": 23,
+    "text": "鍵の開いたままの家があった。玄関には靴がそろえて置かれ、カレンダーはあの年の、あの月のままめくられていない。食卓には埃をかぶった茶碗。持ち主は、もう帰ってこない。",
+    "options": [
+      {
+        "label": "家探しをする",
+        "check": {
+          "specialties": [
+            "探索",
+            "鑑定"
+          ],
+          "target": 6,
+          "success": {
+            "text": "押し入れからリュックサックが、台所から包丁が出てきた。",
+            "gain": {
+              "specialties": {
+                "探索": 1
+              },
+              "items": [
+                "リュックサック",
+                "ほうちょう"
+              ]
+            }
+          },
+          "failure": {
+            "text": "見つかったのは古い写真だけだった。",
+            "gain": {
+              "experiences": [
+                "24"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "label": "直して住む",
+        "text": "雨漏りをふさぎ、しばらくここで暮らした。毛布もあった。",
+        "gain": {
+          "specialties": {
+            "作る": 1,
+            "機械": 1
+          },
+          "items": [
+            "毛布"
+          ],
+          "classes": {
+            "worker": 2
+          }
+        }
+      },
+      {
+        "label": "一晩だけ休む",
+        "text": "台所にマッチが残っていた。",
+        "gain": {
+          "specialties": {
+            "休む": 1
+          },
+          "items": [
+            "火付け道具"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "companion-young",
+    "category": "companion",
+    "title": "手をひいてくれた子",
+    "minAge": 0,
+    "maxAge": 7,
+    "text": "誰もいない交差点で、あなたはひとり座り込んでいた。信号は消えたまま、車は道の真ん中で止まったまま錆びている。そこへ、知らない子が歩いてきて、黙って手を差し出した。",
+    "options": [
+      {
+        "label": "ついていった",
+        "text": "その子は、自分の古いリュックをあなたに背負わせてくれた。",
+        "gain": {
+          "specialties": {
+            "歩く": 1
+          },
+          "experiences": [
+            "23"
+          ],
+          "items": [
+            "リュックサック"
+          ]
+        }
+      },
+      {
+        "label": "名前を教えた",
+        "text": "その子はあなたの名前を何度も呼んでくれた。",
+        "gain": {
+          "specialties": {
+            "口": 1
+          },
+          "classes": {
+            "hope": 1
+          }
+        }
+      },
+      {
+        "label": "一緒に歌った",
+        "text": "知っている歌はひとつだけだった。",
+        "gain": {
+          "specialties": {
+            "歌う": 1
+          },
+          "classes": {
+            "hope": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "companion-group",
+    "category": "companion",
+    "title": "子どもたちの群れ",
+    "minAge": 6,
+    "maxAge": 23,
+    "text": "夕暮れの河原に、細い煙が上がっていた。近づくと、焚き火を囲んで、自分と同じくらいの子どもたちが十人ほど座っている。大人はひとりもいない。いちばん背の高い子が、こちらをじっと見た。",
+    "options": [
+      {
+        "label": "仲間に入れてもらう",
+        "check": {
+          "specialties": [
+            "伝える",
+            "口"
+          ],
+          "target": 7,
+          "success": {
+            "text": "お下がりのリュックをもらった。ここが居場所になった。",
+            "gain": {
+              "items": [
+                "リュックサック"
+              ],
+              "experiences": [
+                "12"
+              ],
+              "classes": {
+                "hope": 1
+              }
+            }
+          },
+          "failure": {
+            "text": "追い返された。",
+            "gain": {
+              "experiences": [
+                "45"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "label": "見張りを買って出る",
+        "text": "夜通し耳を澄ませた。",
+        "gain": {
+          "specialties": {
+            "聴く": 1,
+            "休まない": 1
+          },
+          "classes": {
+            "scout": 1
+          },
+          "experiences": [
+            "L4"
+          ]
+        }
+      },
+      {
+        "label": "ケンカで認めさせる",
+        "check": {
+          "specialties": [
+            "殴る",
+            "受ける"
+          ],
+          "target": 8,
+          "success": {
+            "text": "リーダーに勝ち、その棍棒を譲り受けた。",
+            "gain": {
+              "specialties": {
+                "殴る": 1
+              },
+              "items": [
+                "棍棒"
+              ],
+              "classes": {
+                "big": 1,
+                "fighter": 1
+              }
+            }
+          },
+          "failure": {
+            "text": "ひどく殴られた。",
+            "gain": {
+              "wound": true
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "companion-lost",
+    "category": "companion",
+    "title": "はぐれた子",
+    "minAge": 6,
+    "maxAge": 23,
+    "text": "草の伸び放題になった道ばたで、小さな子が泣いていた。泥だらけの服に、大人の上着を引きずるように羽織っている。たぶん、それが最後に残った家族の匂いなのだろう。",
+    "options": [
+      {
+        "label": "連れていく",
+        "text": "その子はあなたから離れなくなった。",
+        "gain": {
+          "specialties": {
+            "歩く": 1
+          },
+          "classes": {
+            "mama": 1
+          },
+          "experiences": [
+            "12"
+          ]
+        }
+      },
+      {
+        "label": "食べものを分ける",
+        "text": "なけなしの食料を分けた。",
+        "gain": {
+          "specialties": {
+            "料理": 1
+          },
+          "classes": {
+            "mama": 1
+          },
+          "experiences": [
+            "56"
+          ]
+        }
+      },
+      {
+        "label": "見なかったことにする",
+        "text": "振り返らなかった。今もときどき夢に見る。",
+        "gain": {
+          "specialties": {
+            "逃げる": 1
+          },
+          "experiences": [
+            "55"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "danger-young",
+    "category": "danger",
+    "title": "変異した獣",
+    "minAge": 0,
+    "maxAge": 7,
+    "text": "がさがさと、草むらが大きく揺れた。犬よりも、牛よりも大きな影が、ゆっくりこちらへ近づいてくる。大人が「ヘンイ」と呼んでいた獣だ。もう、守ってくれる大人はいない。",
+    "options": [
+      {
+        "label": "息をひそめた",
+        "text": "獣は通り過ぎていった。",
+        "gain": {
+          "specialties": {
+            "動かない": 1,
+            "隠れる": 1
+          }
+        }
+      },
+      {
+        "label": "大声で泣いた",
+        "check": {
+          "specialties": [
+            "叫ぶ"
+          ],
+          "target": 8,
+          "success": {
+            "text": "声を聞きつけた子どもたちが獣を追い払ってくれた。",
+            "gain": {
+              "experiences": [
+                "23"
+              ]
+            }
+          },
+          "failure": {
+            "text": "獣の爪がかすめた。",
+            "gain": {
+              "wound": true
+            }
+          }
+        }
+      },
+      {
+        "label": "抱えられて逃げた",
+        "text": "あなたを抱えた子は、振り返らずに走った。",
+        "gain": {
+          "specialties": {
+            "受ける": 1
+          },
+          "experiences": [
+            "23"
+          ]
+        }
+      },
+      {
+        "label": "棒きれを振り回した",
+        "text": "小さな手で振り回した棒に驚いて、獣は逃げていった。その棒は今も持っている。",
+        "gain": {
+          "items": [
+            "棍棒"
+          ],
+          "specialties": {
+            "振る": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "danger-beast",
+    "category": "danger",
+    "title": "ツノウサギの群れ",
+    "minAge": 6,
+    "maxAge": 23,
+    "text": "丈の高い草むらが、あちこちで一斉にざわめいた。次の瞬間、角を持つウサギの群れが飛び出してくる。人のいなくなった町で、獣たちは驚くほど数を増やした。もう、ここは彼らの縄張りだ。",
+    "options": [
+      {
+        "label": "棒を拾って戦う",
+        "check": {
+          "specialties": [
+            "振る",
+            "殴る"
+          ],
+          "target": 8,
+          "success": {
+            "text": "群れを追い払った。その棒は今も手放していない。",
+            "gain": {
+              "specialties": {
+                "振る": 1
+              },
+              "classes": {
+                "fighter": 2
+              }
+            }
+          },
+          "failure": {
+            "text": "角に突かれた。それでも棒は離さなかった。",
+            "gain": {
+              "wound": true
+            }
+          }
+        },
+        "text": "手近な太い棒を拾って構えた。",
+        "gain": {
+          "items": [
+            "棍棒"
+          ],
+          "experiences": [
+            "L8"
+          ]
+        }
+      },
+      {
+        "label": "逃げる",
+        "check": {
+          "specialties": [
+            "逃げる",
+            "走る"
+          ],
+          "target": 7,
+          "success": {
+            "text": "全力で逃げ切った。",
+            "gain": {
+              "specialties": {
+                "逃げる": 1
+              },
+              "classes": {
+                "scout": 1
+              }
+            }
+          },
+          "failure": {
+            "text": "追いつかれた。",
+            "gain": {
+              "wound": true
+            }
+          }
+        }
+      },
+      {
+        "label": "木の上でやり過ごす",
+        "text": "群れが去るまで木の上で耐えた。",
+        "gain": {
+          "specialties": {
+            "バランス": 1,
+            "待つ": 1
+          },
+          "classes": {
+            "little": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "danger-nushi",
+    "category": "danger",
+    "title": "ヌシの影",
+    "minAge": 10,
+    "maxAge": 23,
+    "text": "森に呑まれた団地の向こうに、木々よりも高い影が見えた。背中に苔と若木を生やした、この辺りのヌシだ。ヌシが歩いたあとには、なぎ倒された車と、獣道だけが残るという。",
+    "options": [
+      {
+        "label": "遠くから観察する",
+        "text": "動きの癖を覚えた。",
+        "gain": {
+          "specialties": {
+            "考える": 1,
+            "見つける": 1
+          },
+          "classes": {
+            "professor": 1,
+            "scout": 1
+          }
+        }
+      },
+      {
+        "label": "仲間を逃がすために立ちふさがる",
+        "check": {
+          "specialties": [
+            "塞ぐ",
+            "受ける"
+          ],
+          "target": 9,
+          "success": {
+            "text": "全員が逃げ切った。",
+            "gain": {
+              "specialties": {
+                "塞ぐ": 1
+              },
+              "classes": {
+                "big": 2
+              },
+              "experiences": [
+                "56"
+              ]
+            }
+          },
+          "failure": {
+            "text": "仲間は助かった。あなたは死にかけた。",
+            "gain": {
+              "wound": true,
+              "experiences": [
+                "66"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "label": "隠れてやり過ごす",
+        "text": "ヌシの足音が遠ざかるまで、息を止めていた。",
+        "gain": {
+          "specialties": {
+            "隠れる": 1
+          },
+          "experiences": [
+            "36"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "danger-fever",
+    "category": "danger",
+    "title": "熱病",
+    "minAge": 6,
+    "maxAge": 23,
+    "text": "雨の続いた季節、仲間のあいだで熱病が流行った。病院はとうに蔦に覆われ、薬局の棚は荒らされている。医者も、看護師も、もういない。熱にうなされる声が、夜どおし響いた。",
+    "options": [
+      {
+        "label": "薬を探しに行く",
+        "check": {
+          "specialties": [
+            "鑑定",
+            "探索"
+          ],
+          "target": 8,
+          "success": {
+            "text": "薬局跡で鎮痛剤を見つけた。",
+            "gain": {
+              "items": [
+                "鎮痛剤"
+              ],
+              "classes": {
+                "professor": 1
+              }
+            }
+          },
+          "failure": {
+            "text": "何も見つからなかった。",
+            "gain": {
+              "experiences": [
+                "24"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "label": "看病する",
+        "text": "眠らずに額の布を取り替え続けた。",
+        "gain": {
+          "specialties": {
+            "手当": 1,
+            "休まない": 1
+          },
+          "classes": {
+            "mama": 1
+          }
+        }
+      },
+      {
+        "label": "自分も倒れたが耐えた",
+        "text": "生き延びた。",
+        "gain": {
+          "specialties": {
+            "耐える": 1,
+            "心臓": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "danger-arm",
+    "category": "danger",
+    "title": "身を守るもの",
+    "minAge": 5,
+    "maxAge": 23,
+    "text": "夜ごとに、獣の声が近くなる。昼間に見かけた足跡は、昨日よりも大きかった。窓ガラスのない部屋では、扉ひとつ閉められない。素手のままでは、身を守れない。",
+    "options": [
+      {
+        "label": "太い枝を削って棍棒にする",
+        "text": "握りやすいように、何日もかけて削った。",
+        "gain": {
+          "specialties": {
+            "作る": 1
+          },
+          "items": [
+            "棍棒"
+          ]
+        }
+      },
+      {
+        "label": "錆びたバールを拾う",
+        "text": "崩れた車の脇に落ちていた。重いが、頼りになる。",
+        "gain": {
+          "specialties": {
+            "掴む": 1
+          },
+          "items": [
+            "バール"
+          ],
+          "classes": {
+            "big": 1
+          }
+        }
+      },
+      {
+        "label": "石を投げる練習をする",
+        "text": "空き缶を的に、毎日投げ続けた。",
+        "gain": {
+          "specialties": {
+            "投げる": 1,
+            "利き腕": 1
+          },
+          "classes": {
+            "hunter": 1
+          }
+        }
+      }
+    ],
+    "weight": 1.5
+  },
+  {
+    "id": "shelter-homecenter",
+    "category": "shelter",
+    "title": "ホームセンター跡",
+    "minAge": 8,
+    "maxAge": 23,
+    "text": "屋根の半分が落ちたホームセンター。広い売り場には雨水が溜まり、床の割れ目から草が生えている。それでも、棚の奥にはまだ品物が残っていた。今夜はここで明かすことにした。",
+    "options": [
+      {
+        "label": "工具売り場を漁る",
+        "text": "バールが一本、棚に残っていた。",
+        "gain": {
+          "specialties": {
+            "探索": 1
+          },
+          "items": [
+            "バール"
+          ],
+          "classes": {
+            "worker": 1
+          }
+        }
+      },
+      {
+        "label": "刃物売り場を探す",
+        "check": {
+          "specialties": [
+            "探索",
+            "見つける"
+          ],
+          "target": 7,
+          "success": {
+            "text": "ガラスケースの奥に包丁が残っていた。",
+            "gain": {
+              "items": [
+                "ほうちょう"
+              ]
+            }
+          },
+          "failure": {
+            "text": "割れたガラスで手を切った。",
+            "gain": {
+              "specialties": {
+                "耐える": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "label": "資材で寝床を作る",
+        "text": "ブルーシートとロープで、雨風をしのげる寝床ができた。",
+        "gain": {
+          "specialties": {
+            "作る": 1,
+            "休む": 1
+          },
+          "items": [
+            "ロープ"
+          ],
+          "classes": {
+            "worker": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "food-kitchen",
+    "category": "food",
+    "title": "民家の台所",
+    "minAge": 6,
+    "maxAge": 23,
+    "text": "人の住まなくなった家の台所。冷蔵庫は開けたくない臭いがして、流しには乾いた食器が積まれたままだ。窓の外から伸びた蔓が、換気扇に絡みついている。",
+    "options": [
+      {
+        "label": "包丁を持ち出す",
+        "text": "料理にも、身を守るのにも使える。",
+        "gain": {
+          "specialties": {
+            "料理": 1
+          },
+          "items": [
+            "ほうちょう"
+          ]
+        }
+      },
+      {
+        "label": "食べ物を探す",
+        "check": {
+          "specialties": [
+            "探索",
+            "鑑定"
+          ],
+          "target": 7,
+          "success": {
+            "text": "戸棚の奥に乾物が残っていた。",
+            "gain": {
+              "items": [
+                "ジャーキー",
+                "ジャーキー"
+              ]
+            }
+          },
+          "failure": {
+            "text": "腐ったものしかなかった。",
+            "gain": {
+              "experiences": [
+                "25"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "label": "鍋のふたを盾にする",
+        "text": "獣に襲われたとき、とっさに鍋のふたで防いだ。",
+        "gain": {
+          "specialties": {
+            "受ける": 1
+          },
+          "items": [
+            "なべぶた"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "shelter-museum",
+    "category": "shelter",
+    "title": "博物館",
+    "minAge": 10,
+    "maxAge": 23,
+    "weight": 0.15,
+    "text": "雨宿りに入った博物館は、天窓から差す光で緑色に染まっていた。床に積もった落ち葉、割れた展示ケース、恐竜の骨に巻きついた蔦。その奥に、一振りの刀が残っていた。",
+    "options": [
+      {
+        "label": "刀を持ち出す",
+        "text": "刀を背負って博物館を出た。",
+        "gain": {
+          "items": [
+            "カタナ"
+          ],
+          "specialties": {
+            "斬る": 1
+          },
+          "classes": {
+            "fighter": 2
+          },
+          "experiences": [
+            "L5"
+          ]
+        }
+      },
+      {
+        "label": "昔の暮らしの展示を見て回る",
+        "text": "大人たちがいた頃の写真を、いつまでも眺めていた。",
+        "gain": {
+          "specialties": {
+            "雑学": 1
+          },
+          "classes": {
+            "professor": 1
+          },
+          "experiences": [
+            "22"
+          ]
+        }
+      },
+      {
+        "label": "刀はそのままにしておく",
+        "text": "あれは、ここにあるべきものだと思った。",
+        "gain": {
+          "specialties": {
+            "予感": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "shelter-collector",
+    "category": "shelter",
+    "title": "趣味人の家",
+    "minAge": 10,
+    "maxAge": 23,
+    "weight": 0.15,
+    "text": "古い屋敷は、庭の木々に半分呑まれていた。障子は破れ、畳には苔が生えている。それでも床の間には刀掛けがあり、一振りの刀が、あの日と同じように置かれていた。",
+    "options": [
+      {
+        "label": "刀を持ち出す",
+        "text": "刀を手に取ると、ずしりと重かった。",
+        "gain": {
+          "items": [
+            "カタナ"
+          ],
+          "specialties": {
+            "斬る": 1
+          },
+          "classes": {
+            "fighter": 2
+          },
+          "experiences": [
+            "L5"
+          ]
+        }
+      },
+      {
+        "label": "屋敷の蔵を探す",
+        "check": {
+          "specialties": [
+            "探索",
+            "鑑定"
+          ],
+          "target": 8,
+          "success": {
+            "text": "蔵の中に、手入れの行き届いたナタがあった。",
+            "gain": {
+              "items": [
+                "ナタ"
+              ],
+              "classes": {
+                "worker": 1
+              }
+            }
+          },
+          "failure": {
+            "text": "蔵の扉は開かなかった。",
+            "gain": {}
+          }
+        }
+      },
+      {
+        "label": "一晩だけ休ませてもらう",
+        "text": "主のいない屋敷に頭を下げてから眠った。",
+        "gain": {
+          "specialties": {
+            "休む": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "shelter-bladetown",
+    "category": "shelter",
+    "title": "刃物の町",
+    "minAge": 10,
+    "maxAge": 23,
+    "weight": 0.15,
+    "text": "かつて刃物で有名だった町。商店街のアーケードは崩れ、看板は錆びて読めない。それでも工房の並ぶ通りには、油紙に包まれた品物がまだ残っていた。",
+    "options": [
+      {
+        "label": "刀を持ち出す",
+        "text": "工房の奥にあった刀を選んだ。",
+        "gain": {
+          "items": [
+            "カタナ"
+          ],
+          "specialties": {
+            "斬る": 1
+          },
+          "classes": {
+            "fighter": 2
+          },
+          "experiences": [
+            "L5"
+          ]
+        }
+      },
+      {
+        "label": "使い慣れた刃物を選ぶ",
+        "text": "刀より、毎日使えるナタを選んだ。",
+        "gain": {
+          "specialties": {
+            "斬る": 1
+          },
+          "items": [
+            "ナタ"
+          ],
+          "classes": {
+            "worker": 1
+          }
+        }
+      },
+      {
+        "label": "職人の道具を調べる",
+        "text": "研ぎ方の手引きを見つけ、刃物の手入れを覚えた。",
+        "gain": {
+          "specialties": {
+            "作る": 1,
+            "鑑定": 1
+          },
+          "classes": {
+            "worker": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "food-warehouse",
+    "category": "food",
+    "title": "閉ざされた倉庫",
+    "minAge": 8,
+    "maxAge": 23,
+    "text": "藪に囲まれた倉庫を見つけた。シャッターは下りたまま、錆びた南京錠がかかっている。誰も開けていないなら、中には食料が残っているかもしれない。",
+    "options": [
+      {
+        "label": "バールでこじ開ける",
+        "text": "近くの車からバールを外し、シャッターをこじ開けた。中には乾物が残っていた。",
+        "gain": {
+          "specialties": {
+            "機械": 1
+          },
+          "items": [
+            "バール",
+            "ジャーキー",
+            "ジャーキー"
+          ],
+          "classes": {
+            "worker": 1
+          }
+        }
+      },
+      {
+        "label": "窓を割って入る",
+        "check": {
+          "specialties": [
+            "殴る",
+            "跳ぶ"
+          ],
+          "target": 8,
+          "success": {
+            "text": "窓から潜り込み、食料を運び出した。",
+            "gain": {
+              "items": [
+                "ジャーキー",
+                "ジャーキー"
+              ],
+              "classes": {
+                "little": 1
+              }
+            }
+          },
+          "failure": {
+            "text": "割れたガラスで深く切った。",
+            "gain": {
+              "wound": true
+            }
+          }
+        }
+      },
+      {
+        "label": "開けられる者を待つ",
+        "text": "結局、誰も来なかった。",
+        "gain": {
+          "specialties": {
+            "待つ": 1
+          },
+          "experiences": [
+            "25"
+          ]
+        }
+      }
+    ],
+    "weight": 2.5
+  },
+  {
+    "id": "shelter-overgrown",
+    "category": "shelter",
+    "title": "森に呑まれた道",
+    "minAge": 8,
+    "maxAge": 23,
+    "text": "住んでいた町への道は、もう道ではなかった。アスファルトを割って伸びた藪と、電柱から電柱へ渡る蔓が、行く手をふさいでいる。人がいなくなっただけで、町は森に還りかけていた。",
+    "options": [
+      {
+        "label": "ナタで切り開く",
+        "text": "農家の納屋でナタを見つけ、何日もかけて道を切り開いた。",
+        "gain": {
+          "specialties": {
+            "斬る": 1
+          },
+          "items": [
+            "ナタ"
+          ],
+          "classes": {
+            "hunter": 1
+          }
+        }
+      },
+      {
+        "label": "回り道を探す",
+        "text": "地図を頭に描きながら、遠回りした。",
+        "gain": {
+          "specialties": {
+            "地理": 1,
+            "歩く": 1
+          },
+          "classes": {
+            "scout": 1
+          }
+        }
+      },
+      {
+        "label": "木に登って見渡す",
+        "check": {
+          "specialties": [
+            "バランス",
+            "掴む"
+          ],
+          "target": 7,
+          "success": {
+            "text": "遠くに煙が見えた。誰かが生きている。",
+            "gain": {
+              "specialties": {
+                "見つける": 1
+              }
+            }
+          },
+          "failure": {
+            "text": "枝から落ちた。",
+            "gain": {
+              "specialties": {
+                "落ちる": 1
+              }
+            }
+          }
+        }
+      }
+    ],
+    "weight": 2.5
+  },
+  {
+    "id": "companion-breaker",
+    "category": "companion",
+    "title": "壊し屋",
+    "minAge": 9,
+    "maxAge": 23,
+    "text": "扉でも壁でも壊して物資を集める、「壊し屋」と呼ばれる年上の子に出会った。大人の残した建物は、もう誰のものでもない。バールを肩に担いで、その子は笑った。",
+    "options": [
+      {
+        "label": "道具の使い方を教わる",
+        "text": "バールの使い方と、壊していいものの見分け方を教わった。",
+        "gain": {
+          "specialties": {
+            "機械": 1,
+            "鑑定": 1
+          },
+          "items": [
+            "バール"
+          ],
+          "classes": {
+            "worker": 1
+          },
+          "experiences": [
+            "46"
+          ]
+        }
+      },
+      {
+        "label": "一緒に物資を集める",
+        "check": {
+          "specialties": [
+            "探索",
+            "掴む"
+          ],
+          "target": 7,
+          "success": {
+            "text": "分け前としてナタをもらった。",
+            "gain": {
+              "items": [
+                "ナタ"
+              ],
+              "classes": {
+                "scout": 1
+              }
+            }
+          },
+          "failure": {
+            "text": "崩れた壁の下敷きになりかけた。",
+            "gain": {
+              "wound": true
+            }
+          }
+        }
+      },
+      {
+        "label": "やり方が気に入らず別れる",
+        "text": "壊すことでしか生きられないのは、嫌だった。",
+        "gain": {
+          "specialties": {
+            "考える": 1
+          },
+          "classes": {
+            "hope": 1
+          }
+        }
+      }
+    ],
+    "weight": 2.5
+  },
+  {
+    "id": "danger-craft",
+    "category": "danger",
+    "title": "手製の武器",
+    "minAge": 8,
+    "maxAge": 23,
+    "weight": 1.5,
+    "text": "店の刃物は、早いうちに誰かに持っていかれた。拾える武器には限りがある。だが廃材も、古タイヤも、錆びた釘も、町じゅうにいくらでも転がっている。ないなら、作るしかない。",
+    "options": [
+      {
+        "label": "廃材の木を削って杭にする",
+        "check": {
+          "specialties": [
+            "作る",
+            "機械"
+          ],
+          "target": 7,
+          "success": {
+            "text": "先を焼いて固めた、頑丈な杭ができた。",
+            "gain": {
+              "specialties": {
+                "作る": 1
+              },
+              "items": [
+                "杭"
+              ],
+              "classes": {
+                "worker": 2
+              }
+            }
+          },
+          "failure": {
+            "text": "削りすぎて折れた。残った棒は棍棒になった。",
+            "gain": {
+              "items": [
+                "棍棒"
+              ]
+            }
+          }
+        },
+        "gain": {
+          "experiences": [
+            "L7"
+          ]
+        }
+      },
+      {
+        "label": "ゴムと革でスリングを作る",
+        "check": {
+          "specialties": [
+            "作る",
+            "投げる"
+          ],
+          "target": 6,
+          "success": {
+            "text": "小石が驚くほど遠くまで飛んだ。",
+            "gain": {
+              "items": [
+                "スリング"
+              ],
+              "classes": {
+                "worker": 1,
+                "hunter": 1
+              }
+            }
+          },
+          "failure": {
+            "text": "ゴムがすぐに切れてしまった。",
+            "gain": {
+              "specialties": {
+                "作る": 1
+              }
+            }
+          }
+        },
+        "gain": {
+          "experiences": [
+            "L7"
+          ]
+        }
+      },
+      {
+        "label": "棍棒に釘を打ちつける",
+        "text": "不格好だが、ただの棒よりずっと頼りになる。",
+        "gain": {
+          "specialties": {
+            "作る": 1
+          },
+          "items": [
+            "棍棒"
+          ],
+          "classes": {
+            "worker": 1
+          },
+          "experiences": [
+            "L7"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "shelter-workshop",
+    "category": "shelter",
+    "title": "廃工場",
+    "minAge": 10,
+    "maxAge": 23,
+    "weight": 1.5,
+    "text": "機械の止まった町工場。旋盤には蜘蛛の巣が張り、天井の穴から伸びた木の根が床を這っている。それでも棚には、工具と鉄材が油にまみれて残っていた。",
+    "options": [
+      {
+        "label": "鉄板を打ち出して手斧を作る",
+        "check": {
+          "specialties": [
+            "作る",
+            "機械"
+          ],
+          "target": 8,
+          "success": {
+            "text": "何日もかけて、薪も骨も断てる手斧を作り上げた。",
+            "gain": {
+              "specialties": {
+                "機械": 1
+              },
+              "items": [
+                "手斧"
+              ],
+              "classes": {
+                "worker": 3
+              }
+            }
+          },
+          "failure": {
+            "text": "火花で手を焼いた。それでも鉄の扱いは覚えた。",
+            "gain": {
+              "specialties": {
+                "作る": 1,
+                "耐える": 1
+              }
+            }
+          }
+        },
+        "gain": {
+          "experiences": [
+            "L7"
+          ]
+        }
+      },
+      {
+        "label": "工具を持ち出す",
+        "text": "バールと、使えそうな工具を袋に詰めた。",
+        "gain": {
+          "items": [
+            "バール"
+          ],
+          "specialties": {
+            "鑑定": 1
+          },
+          "classes": {
+            "worker": 1
+          }
+        }
+      },
+      {
+        "label": "機械を直してみる",
+        "text": "止まっていた機械が一度だけ動いた。",
+        "gain": {
+          "specialties": {
+            "機械": 1,
+            "閃く": 1
+          },
+          "classes": {
+            "worker": 1,
+            "professor": 1
+          },
+          "experiences": [
+            "L7"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "food-young2",
+    "category": "food",
+    "title": "木の実",
+    "minAge": 0,
+    "maxAge": 7,
+    "text": "道ばたの木に、見たこともない赤い実がたくさんなっていた。大人がいたころには、こんな木はなかったはずだ。甘い匂いがして、お腹が鳴った。",
+    "options": [
+      {
+        "label": "年上の子に食べられるか聞いた",
+        "text": "「それは食べられる。そっちはだめ」。見分け方を教わった。",
+        "gain": {
+          "specialties": {
+            "鑑定": 1
+          }
+        }
+      },
+      {
+        "label": "ひとつだけかじってみた",
+        "text": "すっぱくて、少しおなかが痛くなった。",
+        "gain": {
+          "specialties": {
+            "消化器": 1
+          },
+          "experiences": [
+            "25"
+          ]
+        }
+      },
+      {
+        "label": "両手いっぱいに集めた",
+        "text": "みんなの分まで集めて、ほめられた。",
+        "gain": {
+          "specialties": {
+            "見つける": 1
+          },
+          "classes": {
+            "mama": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "shelter-young2",
+    "category": "shelter",
+    "title": "段ボールの家",
+    "minAge": 0,
+    "maxAge": 7,
+    "text": "子どもたちは、スーパーの段ボールを集めて小さな家をつくった。大人の家は広すぎて、暗すぎて、こわかったから。狭い段ボールの中なら、みんなの息の音が聞こえる。",
+    "options": [
+      {
+        "label": "いちばん奥で丸くなった",
+        "text": "狭いところは、なぜか安心できた。",
+        "gain": {
+          "specialties": {
+            "休む": 1
+          },
+          "classes": {
+            "little": 1
+          }
+        }
+      },
+      {
+        "label": "入り口を見張った",
+        "text": "眠い目をこすって、朝まで外を見ていた。",
+        "gain": {
+          "specialties": {
+            "待つ": 1
+          }
+        }
+      },
+      {
+        "label": "壁を補強した",
+        "text": "ガムテープを何重にも巻いた。雨にも負けなかった。",
+        "gain": {
+          "specialties": {
+            "作る": 1
+          },
+          "classes": {
+            "worker": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "companion-young2",
+    "category": "companion",
+    "title": "ぬいぐるみ",
+    "minAge": 0,
+    "maxAge": 7,
+    "text": "ママもパパもいなくなってから、ずっと抱えていたぬいぐるみ。耳はほつれて、色も泥でくすんでしまった。それでも、あなたの話を聞いてくれるのは、この子だけだった。",
+    "options": [
+      {
+        "label": "名前をつけて話しかけた",
+        "text": "ぬいぐるみは、今もあなたの荷物の中にいる。",
+        "gain": {
+          "specialties": {
+            "口": 1
+          },
+          "experiences": [
+            "14"
+          ]
+        }
+      },
+      {
+        "label": "泣いている子にあげた",
+        "text": "その子は泣きやみ、あなたの手を握った。",
+        "gain": {
+          "specialties": {
+            "手当": 1
+          },
+          "classes": {
+            "mama": 1
+          },
+          "experiences": [
+            "56"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "danger-young2",
+    "category": "danger",
+    "title": "夜の物音",
+    "minAge": 0,
+    "maxAge": 7,
+    "text": "夜、壁の向こうで何かが歩き回る音がした。重い足音。鼻を鳴らす音。草を踏む音。大人がいたころには、町にこんな音はなかった。",
+    "options": [
+      {
+        "label": "息を殺して隠れた",
+        "text": "音はやがて遠ざかっていった。",
+        "gain": {
+          "specialties": {
+            "隠れる": 1
+          },
+          "classes": {
+            "little": 1
+          }
+        }
+      },
+      {
+        "label": "年上の子を起こした",
+        "text": "みんなで物音を立てて、何かを追い払った。",
+        "gain": {
+          "specialties": {
+            "叫ぶ": 1
+          }
+        }
+      },
+      {
+        "label": "棒を握りしめた",
+        "text": "震える手で、朝まで棒を離さなかった。",
+        "gain": {
+          "specialties": {
+            "殴る": 1
+          },
+          "classes": {
+            "fighter": 1
+          }
+        }
+      }
+    ]
+  }
+]

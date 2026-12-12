@@ -122,3 +122,28 @@ export const damageTableRows = bodyParts.map((bodyPart, index) => ({
   diceNumber: index < 5 ? index + 2 : index + 3,
   name: bodyPart,
 }));
+
+/**
+ * 身体部位に部位ダメージが入ったとき、あわせて使用不能になる周囲8マスの特技（ルールブック：ギャップは無視）。
+ * 身体部位そのものは含めない（身体部位は部位ダメージで別に数える）
+ */
+export const surroundingSpecialties = (bodyPartName: string): string[] => {
+  const col = specialtyRows.findIndex((rows) =>
+    rows.some((s) => s.name === bodyPartName),
+  );
+  if (col === -1) return [];
+  const row = specialtyRows[col].findIndex((s) => s.name === bodyPartName);
+  return [-1, 0, 1]
+    .flatMap((dc) => [-1, 0, 1].map((dr) => [dc, dr] as const))
+    .filter(([dc, dr]) => dc !== 0 || dr !== 0)
+    .map(([dc, dr]) => specialtyRows[col + dc]?.[row + dr]?.name)
+    .filter(
+      (name): name is string => name !== undefined && !bodyParts.includes(name),
+    );
+};
+
+/** 部位ダメージの入った身体部位と、使用不能になる周囲の特技 */
+export const damagedWithSurroundings = (bodyPartName: string): string[] => [
+  bodyPartName,
+  ...surroundingSpecialties(bodyPartName),
+];
