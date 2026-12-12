@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useSearchParams } from 'react-router';
-import { debugSearch, fromSearch, isDebug, toSearch } from '../lib/share';
+import { debugSearch, fromSearch, isDebug, randomSeed, toSearch } from '../lib/share';
 import { useLifepath } from '../model/useLifepath';
 import { PlayScreen } from './PlayScreen';
 import { ResultScreen } from './ResultScreen';
@@ -32,7 +32,14 @@ export const LifepathGame = () => {
     <div className="flex-grow min-h-screen bg-slate-950 text-white">
       <div className="mx-auto max-w-md px-4 py-6">
         {!state && <StartScreen onStart={start} debug={debug} />}
-        {state && !finished && <PlayScreen state={state} onChoose={choose} debug={debug} />}
+        {state && !finished && (
+          <PlayScreen
+            state={state}
+            onChoose={choose}
+            onReroll={() => start(state.age, randomSeed())}
+            debug={debug}
+          />
+        )}
         {state && result && <ResultScreen state={state} result={result} onRestart={restart} />}
       </div>
     </div>

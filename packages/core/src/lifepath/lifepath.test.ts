@@ -280,6 +280,21 @@ describe('崩壊前は時期ごとに1回選び、残りの年は自動で進む
     const chosen = childhood.filter((l) => !l.auto).length;
     expect(chosen).toBe(lifepathData.stages.filter((st) => st.minAge < collapseAge).length);
   });
+  it('同じ時期のなかで、同じ目標は続かない（ランダムに3つ引いて、選んだ目標にいちばん近いもの）', () => {
+    [12, 17, 24].forEach((age) =>
+      seeds.forEach((seed) => {
+        const collapseAge = age - 5;
+        const childhood = autoPlay(age, seed).log.filter(
+          (l) => l.age !== null && l.age >= 3 && l.age < collapseAge,
+        );
+        const groups = childhood.reduce<string[][]>(
+          (acc, l) => (l.auto ? [...acc.slice(0, -1), [...acc[acc.length - 1], l.choice]] : [...acc, [l.choice]]),
+          [],
+        );
+        groups.forEach((g) => expect(new Set(g).size, `${age}歳 ${seed} ${g.join(',')}`).toBe(g.length));
+      }),
+    );
+  });
 });
 
 describe('年齢が低いほど短い', () => {

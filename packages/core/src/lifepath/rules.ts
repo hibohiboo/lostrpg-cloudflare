@@ -62,5 +62,5 @@ export const WOUND_CLASS_POINTS = 2;
 /** 武器を手に入れたとき、その武器の指定特技に入る経験点（仮） */
 export const WEAPON_SPECIALTY_POINTS = 1;
 
-/** 時期の残りの年を自動で進めるとき、選んだのと同じ目標の重み（他の目標は特技の重なりの数）（仮） */
-export const SAME_GOAL_WEIGHT = 4;
+/** 時期の残りの年を自動で進めるとき、ランダムに引く目標の数。その中から選んだ目標にいちばん近いものを選ぶ（作者指定） */
+export const SIMILAR_GOAL_DRAWS = 3;

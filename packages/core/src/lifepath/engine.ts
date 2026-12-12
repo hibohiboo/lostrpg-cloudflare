@@ -9,7 +9,7 @@ import {
   MAX_AGE,
   MIN_AGE,
   REPLACEABLE_WEAPONS,
-  SAME_GOAL_WEIGHT,
+  SIMILAR_GOAL_DRAWS,
   WEAPON_SPECIALTY_POINTS,
   WOUND_CLASS_POINTS,
   YEARS_SINCE_COLLAPSE,
@@ -207,6 +207,18 @@ const drawPrompt = (
   };
 };
 
+/** 目標を重みつきで、重ならないようにn個引く */
+const drawGoals = <T extends Goal>(rng: Rng, goals: T[], n: number): T[] => {
+  const drawn: T[] = [];
+  let rest = [...goals];
+  while (drawn.length < n && rest.length > 0) {
+    const item = weightedPick(rng, rest, (g) => g.weight ?? 1);
+    drawn.push(item);
+    rest = rest.filter((g) => g !== item);
+  }
+  return drawn;
+};
+
 const makePrompt = (ctx: Ctx, scene: Scene): Prompt => {
   const { data, state } = ctx;
   switch (scene.kind) {
@@ -224,13 +236,7 @@ const makePrompt = (ctx: Ctx, scene: Scene): Prompt => {
       const eligible = data.goals.filter(
         (g) => (g.minAge ?? MIN_AGE) <= scene.toAge && scene.fromAge <= (g.maxAge ?? 99),
       );
-      const options: LifeOption[] = [];
-      let rest = [...eligible];
-      while (options.length < 3 && rest.length > 0) {
-        const item = weightedPick(ctx.rng, rest, (g) => g.weight ?? 1);
-        options.push(item);
-        rest = rest.filter((g) => g !== item);
-      }
+      const options: LifeOption[] = drawGoals(ctx.rng, eligible, 3);
       return {
         title: `${scene.stage.label}（${scene.fromAge}〜${scene.toAge}歳）`,
         text: 'このころ、何に打ち込んだ？',
@@ -445,18 +451,18 @@ const goalSpecialties = (g: LifeOption) =>
   new Set([...Object.keys(g.gain?.specialties ?? {}), ...(g.check?.specialties ?? [])]);
 
 /**
- * 選んだ目標に近い目標を、その年齢でできるものから選ぶ。
- * 近さ = 特技の重なり。同じ目標がいちばん選ばれやすい
+ * 時期の残りの年の目標。その年齢でできる目標からランダムに3つ引き、
+ * 選んだ目標にいちばん近いもの（特技の重なりが多いもの）を選ぶ（作者指定）。
+ * 同じ時期で選んだ目標・もう自動で進めた目標は引かない（同じ目標が何年も続かない）
  */
-const pickSimilarGoal = (ctx: Ctx, chosen: Goal, age: number): Goal => {
+const pickSimilarGoal = (ctx: Ctx, chosen: Goal, age: number, done: string[]): Goal => {
   const base = goalSpecialties(chosen);
   const eligible = ctx.data.goals.filter((g) => inAge(g, age));
-  const score = (g: Goal) => {
-    if (g.id === chosen.id) return SAME_GOAL_WEIGHT;
-    return [...goalSpecialties(g)].filter((x) => base.has(x)).length;
-  };
-  const similar = eligible.filter((g) => score(g) > 0);
-  return weightedPick(ctx.rng, similar.length > 0 ? similar : eligible, (g) => score(g) || 1);
+  const fresh = eligible.filter((g) => g.id !== chosen.id && !done.includes(g.id));
+  const drawn = drawGoals(ctx.rng, fresh.length > 0 ? fresh : eligible, SIMILAR_GOAL_DRAWS);
+  const overlap = (g: Goal) => [...goalSpecialties(g)].filter((x) => base.has(x)).length;
+  // 引いた順はランダムなので、重なりが同じなら先に引いたもの
+  return drawn.reduce((best, g) => (overlap(g) > overlap(best) ? g : best), drawn[0] ?? chosen);
 };
 
 const spentJ = (items: readonly string[]) =>
@@ -693,9 +699,11 @@ export const advance = (
     );
     // 時期の残りの年は、選んだ目標に近いものを自動で進める
     if (scene?.kind === 'goal') {
-      Array.from({ length: scene.toAge - scene.fromAge }, (_, i) => scene.fromAge + 1 + i).forEach(
+      const done: string[] = [];
+      Array.from({ length: scene.toAge - scene.fromAge }, (_, k) => scene.fromAge + 1 + k).forEach(
         (age) => {
-          const goal = pickSimilarGoal(ctx, option as Goal, age);
+          const goal = pickSimilarGoal(ctx, option as Goal, age, done);
+          done.push(goal.id);
           s.log.push(
             resolveOption(ctx, goalAt(ctx, goal, age), {
               age,

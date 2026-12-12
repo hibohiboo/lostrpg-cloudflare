@@ -43,10 +43,13 @@ const DebugPoints = ({ state }: { state: LifepathState }) => {
 export const PlayScreen = ({
   state,
   onChoose,
+  onReroll,
   debug = false,
 }: {
   state: LifepathState;
   onChoose: (index: number) => void;
+  /** 生まれの場面で、シードを変えて引き直す */
+  onReroll?: () => void;
   debug?: boolean;
 }) => {
   const prompt = state.pending;
@@ -99,6 +102,16 @@ export const PlayScreen = ({
           </button>
         ))}
       </div>
+
+      {onReroll && state.choices.length === 0 && (
+        <button
+          type="button"
+          onClick={onReroll}
+          className="w-full rounded-xl border border-white/20 px-4 py-3 text-sm text-gray-300 active:scale-[0.98] transition"
+        >
+          🎲 シードを変えて、生まれを引き直す
+        </button>
+      )}
     </div>
   );
 };
