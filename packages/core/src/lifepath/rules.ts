@@ -31,8 +31,6 @@ export const WEAPON_REQUIRED_ABILITIES = [
 export const REPLACEABLE_WEAPONS = ['棍棒'];
 /** 所持限界（ルールブック 8.所持限界の決定） */
 export const CARRYING_CAPACITY = 5;
-/** 子ども時代を年ごとに遊ぶのは何歳からか（それより前は記憶に残らない） */
-export const CHILDHOOD_START_AGE = 3;
 /** 2つめのクラスを取る条件（仮）：1つめの適性の半分以上、かつこの点数以上 */
 export const SECOND_CLASS_MIN_POINTS = 2;
 

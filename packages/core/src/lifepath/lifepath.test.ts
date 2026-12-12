@@ -119,9 +119,21 @@ describe('どの年齢でもイベントが尽きない', () => {
   it('キャンプへの到着は4〜23歳のどこでも起きる', () => {
     for (let a = 4; a <= 23; a += 1) expect(lifepathData.arrival.some((e) => inAge(e, a)), `${a}歳`).toBe(true);
   });
-  it('今年の目標は3〜18歳のどこでも3つ以上ある', () => {
-    for (let a = 3; a <= 18; a += 1)
-      expect(lifepathData.goals.filter((g) => inAge(g, a)).length, `${a}歳`).toBeGreaterThanOrEqual(3);
+  it('崩壊前の時期は3〜19歳を切れ目なく覆う', () => {
+    const { stages } = lifepathData;
+    expect(stages[0].minAge).toBe(3);
+    expect(stages[stages.length - 1].maxAge).toBe(19);
+    stages.slice(1).forEach((s, i) => expect(s.minAge, s.label).toBe(stages[i].maxAge + 1));
+  });
+  it('どの時期でも（崩壊で途中までになっても）目標が3つ以上ある', () => {
+    lifepathData.stages.forEach((s) => {
+      for (let to = s.minAge; to <= s.maxAge; to += 1) {
+        const n = lifepathData.goals.filter(
+          (g) => (g.minAge ?? 0) <= to && s.minAge <= (g.maxAge ?? 99),
+        ).length;
+        expect(n, `${s.label}（〜${to}歳）`).toBeGreaterThanOrEqual(3);
+      }
+    });
   });
 });
 

@@ -238,7 +238,7 @@
             "耐える": 1
           },
           "classes": {
-            "adult": 5,
+            "adult": 3,
             "mama": 1
           },
           "experiences": [
@@ -255,7 +255,7 @@
             "伝える": 1
           },
           "classes": {
-            "adult": 5,
+            "adult": 3,
             "hope": 1
           },
           "items": [
@@ -281,7 +281,7 @@
               ],
               "classes": {
                 "worker": 1,
-                "adult": 5
+                "adult": 3
               }
             }
           },

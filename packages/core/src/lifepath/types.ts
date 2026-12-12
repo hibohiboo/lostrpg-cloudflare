@@ -49,7 +49,15 @@ export interface LifeEvent extends AgeRange {
   options: LifeOption[];
 }
 
-/** 今年の目標（子ども時代） */
+/** 崩壊前の時期の区切り。時期ごとに1回、目標を選ぶ */
+export interface ChildhoodStage {
+  id: string;
+  label: string;
+  minAge: number;
+  maxAge: number;
+}
+
+/** その時期の目標（崩壊前の子ども時代） */
 export interface Goal extends AgeRange, LifeOption {
   id: string;
   weight?: number;
@@ -86,7 +94,7 @@ export interface ExperienceEntry {
 export type Scene =
   | { kind: 'birth' }
   | { kind: 'newbornBirth' }
-  | { kind: 'goal'; age: number }
+  | { kind: 'goal'; stage: ChildhoodStage; fromAge: number; toAge: number }
   | { kind: 'fragment' }
   | { kind: 'crash' }
   | { kind: 'survival'; age: number; year: number; category: SurvivalCategory }

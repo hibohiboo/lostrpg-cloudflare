@@ -3,7 +3,6 @@ import { findItem, weaponAttack, weaponSpecialties } from './catalog';
 import { lifepathData, type LifepathData } from './data';
 import { createRng, hashSeed, shuffle, weightedPick, type Rng } from './rng';
 import {
-  CHILDHOOD_START_AGE,
   ITEM_BUDGET_J,
   MAX_AGE,
   MIN_AGE,
@@ -49,7 +48,7 @@ export const checkBonus = (
   );
 
 /** 開始時に、その年齢の人生の場面をすべて並べる */
-const buildScenes = (age: number, rng: Rng): Scene[] => {
+const buildScenes = (age: number, rng: Rng, data: LifepathData): Scene[] => {
   if (isBornAfterCollapse(age)) {
     const years: Scene[] = Array.from({ length: age }, (_, i) => ({
       kind: 'newbornYear',
@@ -60,9 +59,17 @@ const buildScenes = (age: number, rng: Rng): Scene[] => {
   const collapseAge = age - YEARS_SINCE_COLLAPSE;
   const scenes: Scene[] = [{ kind: 'birth' }];
   if (collapseAge >= 5) {
-    Array.from({ length: collapseAge - CHILDHOOD_START_AGE }, (_, i) =>
-      scenes.push({ kind: 'goal', age: CHILDHOOD_START_AGE + i }),
-    );
+    // 崩壊の前の年までに始まった時期ごとに1回
+    data.stages
+      .filter((stage) => stage.minAge < collapseAge)
+      .forEach((stage) =>
+        scenes.push({
+          kind: 'goal',
+          stage,
+          fromAge: stage.minAge,
+          toAge: Math.min(stage.maxAge, collapseAge - 1),
+        }),
+      );
   } else {
     scenes.push({ kind: 'fragment' });
   }
@@ -177,7 +184,10 @@ const makePrompt = (ctx: Ctx, scene: Scene): Prompt => {
         'あなたは大人のいない世界に生まれた。文明の記憶は、ひとつもない。',
       );
     case 'goal': {
-      const eligible = data.goals.filter((g) => inAge(g, scene.age));
+      // その時期のどこかの年齢でできる目標
+      const eligible = data.goals.filter(
+        (g) => (g.minAge ?? MIN_AGE) <= scene.toAge && scene.fromAge <= (g.maxAge ?? 99),
+      );
       const options: LifeOption[] = [];
       let rest = [...eligible];
       while (options.length < 3 && rest.length > 0) {
@@ -186,9 +196,9 @@ const makePrompt = (ctx: Ctx, scene: Scene): Prompt => {
         rest = rest.filter((g) => g !== item);
       }
       return {
-        title: `${scene.age}歳 今年の目標`,
-        text: '今年は何をがんばろう？',
-        age: scene.age,
+        title: `${scene.stage.label}（${scene.fromAge}〜${scene.toAge}歳）`,
+        text: 'このころ、何に打ち込んだ？',
+        age: scene.fromAge,
         draws: [],
         options,
       };
@@ -343,7 +353,7 @@ export const startLifepath = ({
     origin: {},
   };
   return withCtx(initial, data, (ctx) => {
-    ctx.state.scenes = buildScenes(age, ctx.rng);
+    ctx.state.scenes = buildScenes(age, ctx.rng, data);
     goToScene(ctx, 0);
   });
 };
