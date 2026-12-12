@@ -1,4 +1,5 @@
 import { damageTableRows } from '../game-data/speciality';
+import { packBelongings } from './build';
 import { findItem, weaponAttack, weaponSpecialties } from './catalog';
 import { lifepathData, type LifepathData } from './data';
 import { createRng, hashSeed, shuffle, weightedPick, type Rng } from './rng';
@@ -17,6 +18,7 @@ import type {
   AgeRange,
   DrawResult,
   Gain,
+  ItemDecision,
   Goal,
   LifeEvent,
   LifeOption,
@@ -96,7 +98,6 @@ export const mergeGains = (gains: (Gain | undefined)[]): Gain => {
     items: [],
     experiences: [],
     wound: false,
-    discardItems: false,
   };
   gains.forEach((g) => {
     if (!g) return;
@@ -108,7 +109,6 @@ export const mergeGains = (gains: (Gain | undefined)[]): Gain => {
     out.items.push(...(g.items ?? []));
     out.experiences.push(...(g.experiences ?? []));
     out.wound = out.wound || !!g.wound;
-    out.discardItems = out.discardItems || !!g.discardItems;
   });
   return out;
 };
@@ -241,21 +241,46 @@ const rollWoundPart = (rng: Rng) => {
 const spentJ = (items: string[]) =>
   items.reduce((s, name) => s + (findItem(name)?.j ?? 0), 0);
 
+/** 予算（15J）と所持限界の中に収まるか */
+const fits = (items: string[], name: string) =>
+  spentJ(items) + (findItem(name)?.j ?? 0) <= ITEM_BUDGET_J &&
+  packBelongings([...items, name]).dropped.length === 0;
+
+const addPoints = (base: Record<string, number>, src?: Record<string, number>) =>
+  Object.entries(src ?? {}).reduce(
+    (acc, [k, v]) => ({ ...acc, [k]: (acc[k] ?? 0) + v }),
+    base,
+  );
+
+/** 持ち物に加える。棍棒より強い武器なら、棍棒を手放すかは後で選んでもらう */
+const takeItem = (ctx: Pick<Ctx, 'state'>, name: string, notes: string[]) => {
+  const { state } = ctx;
+  const item = findItem(name)!;
+  state.items.push(name);
+  notes.push(`${name}を手に入れた。`);
+  const attack = weaponAttack(name);
+  const replaced = state.items.filter(
+    (held) =>
+      REPLACEABLE_WEAPONS.includes(held) &&
+      held !== name &&
+      attack !== null &&
+      attack > (weaponAttack(held) ?? 0),
+  );
+  if (replaced.length > 0) state.itemDecisions.push({ kind: 'replace', item: name, replaced });
+  // 武器を手に入れたら、使ううちにその指定特技に慣れる
+  if (item.trait.includes('武器'))
+    state.specialtyPoints = addPoints(
+      state.specialtyPoints,
+      Object.fromEntries(weaponSpecialties(item.specialty).map((x) => [x, WEAPON_SPECIALTY_POINTS])),
+    );
+};
+
 const applyGain = (ctx: Ctx, gain: Gain | undefined, notes: string[]) => {
   if (!gain) return;
   const { state } = ctx;
-  const add = (base: Record<string, number>, src?: Record<string, number>) =>
-    Object.entries(src ?? {}).reduce(
-      (acc, [k, v]) => ({ ...acc, [k]: (acc[k] ?? 0) + v }),
-      base,
-    );
-  state.specialtyPoints = add(state.specialtyPoints, gain.specialties);
-  state.classPoints = add(state.classPoints, gain.classes);
-  state.abilityPoints = add(state.abilityPoints, gain.abilities);
-  if (gain.discardItems && state.items.length > 0) {
-    notes.push(`${state.items.join('、')}を手放した。`);
-    state.items = [];
-  }
+  state.specialtyPoints = addPoints(state.specialtyPoints, gain.specialties);
+  state.classPoints = addPoints(state.classPoints, gain.classes);
+  state.abilityPoints = addPoints(state.abilityPoints, gain.abilities);
   (gain.items ?? []).forEach((name) => {
     const item = findItem(name);
     if (!item) throw new Error(`アイテム「${name}」がありません`);
@@ -263,34 +288,19 @@ const applyGain = (ctx: Ctx, gain: Gain | undefined, notes: string[]) => {
     const betterWeaponHeld =
       REPLACEABLE_WEAPONS.includes(name) &&
       state.items.some((held) => held === name || (weaponAttack(held) ?? -1) > (weaponAttack(name) ?? 0));
+    const waiting = state.itemDecisions.some((d) => d.kind === 'overflow');
     if (isBag && state.items.includes(name)) {
       notes.push(`${name}はもう持っているので、仲間に譲った。`);
     } else if (betterWeaponHeld) {
       notes.push(`もっといい武器があるので、${name}は置いていった。`);
-    } else if (spentJ(state.items) + item.j > ITEM_BUDGET_J) {
-      notes.push(`${name}は持ちきれず、手放した。`);
+    } else if (!waiting && fits(state.items, name)) {
+      takeItem(ctx, name, notes);
+    } else if (fits([], name)) {
+      // 何を捨てるかは、この場面のあとでプレイヤーが選ぶ
+      notes.push(`${name}を見つけたが、もう持ちきれない。`);
+      state.itemDecisions.push({ kind: 'overflow', item: name });
     } else {
-      state.items.push(name);
-      notes.push(`${name}を手に入れた。`);
-      // 攻撃力の高い武器に持ち替えたら、棍棒は手放す
-      const attack = weaponAttack(name);
-      const replaced = state.items.filter(
-        (held) =>
-          REPLACEABLE_WEAPONS.includes(held) &&
-          held !== name &&
-          attack !== null &&
-          attack > (weaponAttack(held) ?? 0),
-      );
-      if (replaced.length > 0) {
-        state.items = state.items.filter((held) => !replaced.includes(held));
-        notes.push(`${name}に持ち替えて、${replaced.join('、')}は手放した。`);
-      }
-      // 武器を手に入れたら、使ううちにその指定特技に慣れる
-      if (item.trait.includes('武器'))
-        state.specialtyPoints = add(
-          state.specialtyPoints,
-          Object.fromEntries(weaponSpecialties(item.specialty).map((x) => [x, WEAPON_SPECIALTY_POINTS])),
-        );
+      notes.push(`${name}は大きすぎて、持っていけなかった。`);
     }
   });
   (gain.experiences ?? []).forEach((d66) => {
@@ -350,6 +360,7 @@ export const startLifepath = ({
     classPoints: {},
     abilityPoints: {},
     items: [],
+    itemDecisions: [],
     experiences: [],
     woundPart: null,
     usedEvents: [],
@@ -363,7 +374,6 @@ export const startLifepath = ({
 
 export const isFinished = (state: LifepathState) => state.pending === null;
 
-/** 選択肢を選んで1場面すすめる。元の状態は変えない */
 /** 選択肢の結果（判定を含む）を当てはめて、来歴を1行作る */
 const resolveOption = (
   ctx: Ctx,
@@ -405,6 +415,103 @@ const pickSimilarGoal = (ctx: Ctx, chosen: Goal, age: number): Goal => {
   return weightedPick(ctx.rng, similar.length > 0 ? similar : eligible, (g) => score(g) || 1);
 };
 
+/** 持ち物の問いの選択肢。何を捨てるか（null は手に入れた物を置いていく） */
+const MAX_DISCARD_OPTIONS = 7;
+const decisionChoices = (state: LifepathState, d: ItemDecision) => {
+  if (d.kind === 'replace') {
+    const names = d.replaced.join('、');
+    return [
+      { label: `${names}も持っておく`, discard: [] as string[] },
+      { label: `${names}は手放す`, discard: d.replaced },
+    ];
+  }
+  const held = [...new Set(state.items)].sort(
+    (a, b) => (findItem(b)?.j ?? 0) - (findItem(a)?.j ?? 0),
+  );
+  return [
+    { label: `${d.item}は置いていく`, discard: null },
+    ...held.slice(0, MAX_DISCARD_OPTIONS).map((name) => ({
+      label: `${name}（${findItem(name)?.j ?? 0}J）を捨てる`,
+      discard: [name],
+    })),
+    ...(held.length > 1
+      ? [{ label: `持ち物を全部置いて、${d.item}を持つ`, discard: [...state.items] }]
+      : []),
+  ];
+};
+
+const decisionPrompt = (state: LifepathState, d: ItemDecision): Prompt => {
+  const item = findItem(d.item)!;
+  const heldDraw: DrawResult = {
+    table: 'いまの持ち物',
+    label: state.items.join('、') || 'なし',
+    text: `${spentJ(state.items)}J／${ITEM_BUDGET_J}J`,
+  };
+  return {
+    title: d.kind === 'replace' ? '武器の持ち替え' : '持ち物がいっぱい',
+    text:
+      d.kind === 'replace'
+        ? `${d.item}を手に入れた。${d.replaced.join('、')}はどうする？`
+        : `${d.item}（${item.j}J）を見つけた。でも、もう持ちきれない（持ち物は${ITEM_BUDGET_J}Jまで）。何かを捨てる？`,
+    age: null,
+    draws: [heldDraw],
+    options: decisionChoices(state, d).map((c) => ({ label: c.label })),
+  };
+};
+
+/** 1つずつ捨てる（同じ物を2つ持っていたら1つだけ） */
+const removeItems = (items: string[], names: string[]) =>
+  names.reduce((acc, name) => {
+    const i = acc.indexOf(name);
+    return i < 0 ? acc : [...acc.slice(0, i), ...acc.slice(i + 1)];
+  }, items);
+
+const resolveDecision = (ctx: Ctx, choice: number): LogEntry => {
+  const { state: s } = ctx;
+  const d = s.itemDecisions[0];
+  const picked = decisionChoices(s, d)[choice];
+  if (!picked) throw new Error(`選択肢 ${choice} はありません`);
+  const notes: string[] = [];
+  const title = d.kind === 'replace' ? '武器の持ち替え' : '持ち物の整理';
+  if (picked.discard === null) {
+    notes.push(`${d.item}は置いていった。`);
+    s.itemDecisions.shift();
+  } else {
+    if (picked.discard.length > 0) {
+      s.items = removeItems(s.items, picked.discard);
+      notes.push(`${[...new Set(picked.discard)].join('、')}を手放した。`);
+    }
+    // 持ちきれないなら、もう一度問う（overflow は先頭に残したまま）
+    if (d.kind === 'replace' || fits(s.items, d.item)) {
+      s.itemDecisions.shift();
+      if (d.kind === 'overflow') takeItem(ctx, d.item, notes);
+    }
+  }
+  return { age: null, title, choice: picked.label, text: '', notes };
+};
+
+/** 持ち物の問いが残っていればそれを、なければ次の場面を出す */
+const nextPrompt = (ctx: Ctx) => {
+  const { state: s } = ctx;
+  // もう問わなくてよくなったもの（捨てて空きができた・手放す物がもうない）は片づける
+  const settle = (): void => {
+    const d = s.itemDecisions[0];
+    if (!d) return;
+    if (d.kind === 'overflow' && fits(s.items, d.item)) {
+      s.itemDecisions.shift();
+      takeItem(ctx, d.item, s.log[s.log.length - 1].notes);
+      settle();
+    } else if (d.kind === 'replace' && !d.replaced.some((x) => s.items.includes(x))) {
+      s.itemDecisions.shift();
+      settle();
+    }
+  };
+  settle();
+  const d = s.itemDecisions[0];
+  if (d) s.pending = decisionPrompt(s, d);
+  else goToScene(ctx, s.sceneIndex + 1);
+};
+
 /** 選択肢を選んで1場面すすめる。元の状態は変えない */
 export const advance = (
   state: LifepathState,
@@ -418,6 +525,12 @@ export const advance = (
   return withCtx(state, data, (ctx) => {
     const { state: s } = ctx;
     s.stepLogFrom = s.log.length;
+    s.choices.push(choice);
+    if (s.itemDecisions.length > 0) {
+      s.log.push(resolveDecision(ctx, choice));
+      nextPrompt(ctx);
+      return;
+    }
     const scene = s.scenes[s.sceneIndex];
     s.log.push(
       resolveOption(ctx, option, {
@@ -441,8 +554,7 @@ export const advance = (
         },
       );
     }
-    s.choices.push(choice);
-    goToScene(ctx, s.sceneIndex + 1);
+    nextPrompt(ctx);
   });
 };
 

@@ -151,7 +151,7 @@ export interface Belongings {
 
 /**
  * 持ち物をまとめる。予算の残りはジャーキーにする（ルールブック：使いきらなかった分はジャーキー）。
- * 入りきらない物は後に手に入れた物から手放す。
+ * 入りきらない物は後に手に入れた物から外す（ライフパスでは手に入れるときに選ばせるので、ここでは起きない）。
  */
 export const packBelongings = (names: string[]): Belongings => {
   const list = [...names];

@@ -6,8 +6,6 @@ export interface Gain {
   classes?: Record<string, number>;
   /** アビリティ名 → 選ばれやすさ */
   abilities?: Record<string, number>;
-  /** それまでの持ち物をすべて手放す（items より先に処理する。例：荷物を置いて刀だけを持ち出す） */
-  discardItems?: boolean;
   /** 手に入れるアイテム名（予算15J以内で受け取る） */
   items?: string[];
   /** 経験表のd66（例: "14" = 形見） */
@@ -128,6 +126,14 @@ export interface LogEntry {
   auto?: boolean;
 }
 
+/**
+ * 持ち物について、プレイヤーに選んでもらうこと（勝手に捨てない）。
+ * overflow: 手に入れた物が持ちきれない。replace: 攻撃力の高い武器を手に入れて、棍棒を手放すか
+ */
+export type ItemDecision =
+  | { kind: 'overflow'; item: string }
+  | { kind: 'replace'; item: string; replaced: string[] };
+
 export interface LifepathState {
   seed: string;
   age: number;
@@ -144,6 +150,8 @@ export interface LifepathState {
   abilityPoints: Record<string, number>;
   /** 手に入れたアイテム名（順番どおり） */
   items: string[];
+  /** 持ち物について、これから選んでもらうこと（先頭がいまの問い） */
+  itemDecisions: ItemDecision[];
   experiences: string[];
   woundPart: string | null;
   /** もう出たイベントのID（同じ人生で繰り返さない） */

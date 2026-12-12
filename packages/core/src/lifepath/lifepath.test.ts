@@ -11,7 +11,8 @@ import {
   specialtyTarget,
 } from './catalog';
 import { lifepathData } from './data';
-import { autoPlay, replayLifepath, startLifepath } from './engine';
+import { advance, autoPlay, replayLifepath, startLifepath } from './engine';
+import { createRng, hashSeed } from './rng';
 import {
   ITEM_BUDGET_J,
   MAX_AGE,
@@ -21,7 +22,7 @@ import {
   WEAPON_REQUIRED_ABILITIES,
   abilityCountFor,
 } from './rules';
-import type { Gain, LifeOption } from './types';
+import type { Gain, LifeOption, LifepathState } from './types';
 
 const ages = Array.from({ length: MAX_AGE + 1 }, (_, i) => i);
 const seeds = Array.from({ length: 30 }, (_, i) => `test-${i}`);
@@ -85,13 +86,12 @@ describe('データの参照（公式データにない名前を使わない）'
   it.each(allChecks())('$where の判定の指定特技が存在する', ({ specialties }) => {
     specialties.forEach((s) => expect(isSpecialty(s), s).toBe(true));
   });
-  it('カタナは特別な場所（博物館・趣味人の家・刃物の町）でしか手に入らず、荷物を置いていく', () => {
+  it('カタナは特別な場所（博物館・趣味人の家・刃物の町）でしか手に入らない', () => {
     const special = ['shelter-museum', 'shelter-collector', 'shelter-bladetown'];
     gains
       .filter(({ gain }) => (gain.items ?? []).includes('カタナ'))
-      .forEach(({ where, gain }) => {
+      .forEach(({ where }) => {
         expect(special.some((id) => where.startsWith(`${id}/`)), where).toBe(true);
-        expect(gain.discardItems, where).toBe(true);
       });
   });
   it('イベントIDが重複しない', () => {
@@ -294,5 +294,59 @@ describe('武器攻撃の武器', () => {
 describe('持ち物', () => {
   it('袋のデータから容量が読める', () => {
     expect(items.find((i) => i.name === 'リュックサック')?.effect).toContain('総重量10');
+  });
+
+  // 選択も乱数で、1手ずつ遊ぶ。持ち物の問いを数え、勝手に捨てていないかを見る
+  const playStepByStep = (age: number, seed: string) => {
+    let state = startLifepath({ age, seed });
+    const chooser = createRng(hashSeed(`step:${seed}`));
+    const asked = { overflow: 0, replace: 0 };
+    let maxOptions = 0;
+    let lostWithoutAsking: string[] = [];
+    while (state.pending) {
+      const before: LifepathState = state;
+      const deciding = before.itemDecisions[0];
+      if (deciding) asked[deciding.kind] += 1;
+      maxOptions = Math.max(maxOptions, state.pending.options.length);
+      state = advance(state, chooser.int(0, state.pending.options.length - 1));
+      if (!deciding) {
+        const rest = state.items.slice();
+        const lost = before.items.filter((name) => {
+          const i = rest.indexOf(name);
+          if (i < 0) return true;
+          rest.splice(i, 1);
+          return false;
+        });
+        lostWithoutAsking = [...lostWithoutAsking, ...lost];
+      }
+    }
+    return { state, asked, maxOptions, lostWithoutAsking };
+  };
+  const runs = ages.flatMap((age) => seeds.map((seed) => ({ age, seed, ...playStepByStep(age, seed) })));
+
+  it('持ち物は、プレイヤーが選んだときにしか減らない', () => {
+    runs.forEach(({ age, seed, lostWithoutAsking }) =>
+      expect(lostWithoutAsking, `${age}歳 ${seed}`).toEqual([]),
+    );
+  });
+  it('持ちきれない物は最後に勝手に手放されない', () => {
+    runs.forEach(({ age, seed, state }) =>
+      expect(buildCharacter(state).belongings.dropped, `${age}歳 ${seed}`).toEqual([]),
+    );
+  });
+  it('持ち物の問い（持ちきれない・武器の持ち替え）が実際に出る', () => {
+    expect(runs.some((r) => r.asked.overflow > 0)).toBe(true);
+    expect(runs.some((r) => r.asked.replace > 0)).toBe(true);
+  });
+  it('選択肢は10個未満（URL に1桁ずつ書ける）', () => {
+    runs.forEach(({ maxOptions }) => expect(maxOptions).toBeLessThan(10));
+  });
+  it('持ち物の問いを含めても、選択の列から同じ人生が再現できる', () => {
+    runs
+      .filter((r) => r.asked.overflow + r.asked.replace > 0)
+      .slice(0, 20)
+      .forEach(({ age, seed, state }) =>
+        expect(replayLifepath(age, seed, state.choices).items).toEqual(state.items),
+      );
   });
 });
