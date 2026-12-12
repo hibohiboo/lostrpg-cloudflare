@@ -16,6 +16,10 @@ const Section = ({ title, children }: { title: string; children: React.ReactNode
   </section>
 );
 
+const HASHTAG = 'LOSTRPG';
+const TWEET_SUMMARY_MAX = 70;
+const clip = (text: string, max: number) => (text.length > max ? `${text.slice(0, max - 1)}…` : text);
+
 const itemLine = (i: { name: string; number: number; j: number; weight: number }) => {
   const count = i.number > 1 ? ` ×${i.number}` : '';
   return `${i.name}${count}（${i.j}J・重量${i.weight}）`;
@@ -37,12 +41,11 @@ export const ResultScreen = ({
   const classNames = character.classes.map((c) => c.name).join('／');
   const url = `${window.location.origin}/lifepath${toSearch({ age: state.age, seed: state.seed, choices: state.choices })}`;
 
-  const shareText = [
-    'LOST RPG ライフパス',
-    `${name || '名もなき子'}（${state.age}歳）${classNames}`,
-    result.summary,
-    url,
-  ].join('\n');
+  const headline = `${name || '名もなき子'}（${state.age}歳）${classNames}`;
+  const shareText = ['LOST RPG ライフパス', headline, result.summary, url, `#${HASHTAG}`].join('\n');
+  // X は全角を2文字と数えて280字まで。URL はリンクとして別に渡す
+  const tweetText = ['LOST RPG ライフパス', headline, clip(result.summary, TWEET_SUMMARY_MAX), `#${HASHTAG}`].join('\n');
+  const tweetUrl = `https://twitter.com/intent/tweet?${new URLSearchParams({ text: tweetText, url }).toString()}`;
 
   const share = async () => {
     if (navigator.share) {
@@ -85,6 +88,15 @@ export const ResultScreen = ({
         </div>
         <p className="text-sm leading-relaxed">{result.summary}</p>
       </div>
+
+      <a
+        href={tweetUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="block w-full rounded-xl bg-black border border-white/30 py-3 text-center font-bold"
+      >
+        𝕏 #{HASHTAG} でポスト
+      </a>
 
       <div className="grid grid-cols-2 gap-2">
         <button type="button" onClick={share} className="rounded-xl bg-amber-400 text-black font-bold py-3">
