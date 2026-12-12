@@ -36,12 +36,6 @@ const inAge = (r: AgeRange, age: number) =>
   (r.minAge ?? MIN_AGE) <= age && age <= (r.maxAge ?? 99);
 
 /** 2D6 + bonus >= target になる確率 */
-const DIE_FACES = [1, 2, 3, 4, 5, 6];
-const checkProbability = (target: number, bonus: number) =>
-  DIE_FACES.flatMap((a) => DIE_FACES.map((b) => a + b)).filter(
-    (sum) => sum + bonus >= target,
-  ).length / 36;
-
 /** 判定の修正：指定特技の経験点の合計の半分（最大+3） */
 export const checkBonus = (
   points: Record<string, number>,
@@ -121,9 +115,8 @@ const pickEvent = (
   const fresh = eligible.filter((e) => !ctx.state.usedEvents.includes(e.id));
   const list = fresh.length > 0 ? fresh : eligible;
   if (list.length === 0) throw new Error(`${age}歳で起きるイベントがありません`);
-  const { item, probability } = weightedPick(ctx.rng, list, (e) => e.weight ?? 1);
+  const item = weightedPick(ctx.rng, list, (e) => e.weight ?? 1);
   ctx.state.usedEvents.push(item.id);
-  ctx.state.lifeLog10 += Math.log10(probability);
   return item;
 };
 
@@ -142,15 +135,12 @@ const drawPrompt = (
   text: string,
 ): Prompt => {
   const picked = tables.map((table) => {
-    const { item, probability } = weightedPick(ctx.rng, table.entries, (x) => x.p);
-    ctx.state.birthLog10 += Math.log10(probability);
-    ctx.state.lifeLog10 += Math.log10(probability);
+    const item = weightedPick(ctx.rng, table.entries, (x) => x.p);
     ctx.state.origin[table.id] = item.label;
     const draw: DrawResult = {
       table: table.title,
       label: item.label,
       text: item.text,
-      oneIn: Math.round(1 / probability),
     };
     return { draw, gain: item.gain };
   });
@@ -187,7 +177,7 @@ const makePrompt = (ctx: Ctx, scene: Scene): Prompt => {
       const options: LifeOption[] = [];
       let rest = [...eligible];
       while (options.length < 3 && rest.length > 0) {
-        const { item } = weightedPick(ctx.rng, rest, (g) => g.weight ?? 1);
+        const item = weightedPick(ctx.rng, rest, (g) => g.weight ?? 1);
         options.push(item);
         rest = rest.filter((g) => g !== item);
       }
@@ -317,8 +307,6 @@ export const startLifepath = ({
     items: [],
     experiences: [],
     woundPart: null,
-    birthLog10: 0,
-    lifeLog10: 0,
     usedEvents: [],
     origin: {},
   };
@@ -357,8 +345,6 @@ export const advance = (
       const bonus = checkBonus(s.specialtyPoints, option.check.specialties);
       const dice: [number, number] = [rng.int(1, 6), rng.int(1, 6)];
       const success = dice[0] + dice[1] + bonus >= option.check.target;
-      const p = checkProbability(option.check.target, bonus);
-      s.lifeLog10 += Math.log10(success ? p : 1 - p);
       const outcome = success ? option.check.success : option.check.failure;
       entry.roll = { dice, bonus, target: option.check.target, success };
       entry.text = [entry.text, outcome.text].filter(Boolean).join(' ');

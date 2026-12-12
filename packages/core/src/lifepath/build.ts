@@ -2,6 +2,7 @@ import { specialties as allSpecialties } from '../game-data/speciality';
 import {
   abilityGroupOf,
   abilitySpecialtyName,
+  specialtyTarget,
   baseClassIds,
   findClass,
   findItem,
@@ -14,6 +15,7 @@ import {
   SECOND_CLASS_MIN_POINTS,
   SPECIALTY_COUNT,
   YEARS_SINCE_COLLAPSE,
+  ABILITY_MAX_TARGET,
   abilityCountFor,
   classAgeAllowed,
   classesCompatible,
@@ -56,14 +58,23 @@ export const decideAbilities = (
   rng: Rng,
 ) => {
   const count = abilityCountFor(classes.length);
-  const weight = (a: { name: string; specialty: string }) => {
+  /** 指定特技の目標値。指定特技がない（「-」「なし」「自由」）なら null */
+  const targetOf = (a: { specialty: string }) => {
     const spec = abilitySpecialtyName(a.specialty);
-    return (
-      1 +
-      (state.abilityPoints[a.name] ?? 0) * 2 +
-      (spec && specialties.includes(spec) ? 2 : 0)
-    );
+    return spec ? specialtyTarget(spec, specialties) : null;
   };
+  // 指定特技はなるべく習得しているものを。悪くても目標値7（2マス以内）で判定できるものを選ぶ
+  const fit = (a: { specialty: string }) => {
+    const t = targetOf(a);
+    if (t === null) return 2;
+    if (t === 5) return 4;
+    if (t === 6) return 1;
+    return 0.5;
+  };
+  const weight = (a: { name: string; specialty: string }) =>
+    fit(a) * (1 + (state.abilityPoints[a.name] ?? 0) * 2);
+  const reachable = (a: { specialty: string }) =>
+    (targetOf(a) ?? 0) <= ABILITY_MAX_TARGET;
   type AbilityData = NonNullable<ReturnType<typeof abilityGroupOf>>['list'][number];
   const chosen: AbilityData[] = [];
   const take = (groupIds: string[]) => {
@@ -71,7 +82,8 @@ export const decideAbilities = (
       .flatMap((id) => abilityGroupOf(id)?.list ?? [])
       .filter((a) => !chosen.some((c) => c.name === a.name));
     if (pool.length === 0) return;
-    chosen.push(weightedPick(rng, pool, weight).item);
+    const ok = pool.filter(reachable);
+    chosen.push(weightedPick(rng, ok.length > 0 ? ok : pool, weight));
   };
   // クラスごとに1つは、そのクラスのアビリティを取る
   classes.forEach((id) => take([id]));
@@ -162,20 +174,8 @@ export interface LifepathResult {
   experiences: ExperienceEntry[];
   woundPart: string | null;
   collapseAge: number;
-  /** 生まれの希少度：何人に1人か */
-  birthOneIn: number;
-  /** 人生全体の希少度：何人に1人か（log10） */
-  lifeLog10: number;
   summary: string;
 }
-
-export const formatOneIn = (log10: number) => {
-  const n = 10 ** -log10;
-  if (n >= 8e9) return '80億分の1以上';
-  if (n >= 1e8) return `約${Math.round(n / 1e8)}億人に1人`;
-  if (n >= 1e4) return `約${Math.round(n / 1e4)}万人に1人`;
-  return `約${Math.round(n).toLocaleString('ja-JP')}人に1人`;
-};
 
 export const buildCharacter = (
   state: LifepathState,
@@ -250,8 +250,6 @@ export const buildCharacter = (
     experiences,
     woundPart,
     collapseAge,
-    birthOneIn: Math.round(10 ** -state.birthLog10),
-    lifeLog10: state.lifeLog10,
     summary,
   };
 };

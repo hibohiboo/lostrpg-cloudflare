@@ -11,6 +11,8 @@ export const ITEM_BUDGET_J = 15;
 export const SPECIALTY_COUNT = 6;
 /** アビリティの数（クラス1なら4、クラス2なら3。ルールブック 1.クラスの決定） */
 export const abilityCountFor = (classCount: number) => (classCount === 1 ? 4 : 3);
+/** アビリティの指定特技は、悪くてもこの目標値で判定できるものにする（作者指定） */
+export const ABILITY_MAX_TARGET = 7;
 /** 所持限界（ルールブック 8.所持限界の決定） */
 export const CARRYING_CAPACITY = 5;
 /** 子ども時代を年ごとに遊ぶのは何歳からか（それより前は記憶に残らない） */

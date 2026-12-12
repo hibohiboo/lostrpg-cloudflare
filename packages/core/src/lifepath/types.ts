@@ -95,8 +95,6 @@ export interface DrawResult {
   table: string;
   label: string;
   text: string;
-  /** 何人に1人か */
-  oneIn: number;
 }
 
 /** 画面に出す問い */
@@ -134,10 +132,6 @@ export interface LifepathState {
   items: string[];
   experiences: string[];
   woundPart: string | null;
-  /** 生まれの抽選の確率の log10 の和（負の数） */
-  birthLog10: number;
-  /** 人生全体の抽選の確率の log10 の和（負の数） */
-  lifeLog10: number;
   /** もう出たイベントのID（同じ人生で繰り返さない） */
   usedEvents: string[];
   /** 生まれの抽選で決まったラベル（要約用） */

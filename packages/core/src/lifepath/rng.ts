@@ -34,12 +34,12 @@ export const createRng = (initial: number): Rng => {
   };
 };
 
-/** 重み付き抽選。選ばれた要素と、その確率を返す */
+/** 重み付き抽選 */
 export const weightedPick = <T>(
   rng: Rng,
   list: readonly T[],
   weightOf: (x: T) => number,
-): { item: T; probability: number } => {
+): T => {
   const total = list.reduce((sum, x) => sum + weightOf(x), 0);
   if (list.length === 0 || total <= 0) throw new Error('抽選対象がありません');
   const r = rng.next() * total;
@@ -48,8 +48,7 @@ export const weightedPick = <T>(
     acc += weightOf(x);
     return r < acc;
   });
-  const item = list[index === -1 ? list.length - 1 : index];
-  return { item, probability: weightOf(item) / total };
+  return list[index === -1 ? list.length - 1 : index];
 };
 
 /** シャッフル（Fisher–Yates）。元の配列は変えない */

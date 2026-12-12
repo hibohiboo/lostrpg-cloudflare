@@ -1,4 +1,9 @@
-import { formatOneIn, type LifepathResult, type LifepathState } from '@lostrpg/core/lifepath/index';
+import {
+  abilitySpecialtyName,
+  specialtyTarget,
+  type LifepathResult,
+  type LifepathState,
+} from '@lostrpg/core/lifepath/index';
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { SpecialtiesTable } from '@lostrpg/frontend/shared/ui';
@@ -30,14 +35,12 @@ export const ResultScreen = ({
   const [copied, setCopied] = useState(false);
   const { character } = result;
   const classNames = character.classes.map((c) => c.name).join('／');
-  const rarity = formatOneIn(result.lifeLog10);
   const url = `${window.location.origin}/lifepath${toSearch({ age: state.age, seed: state.seed, choices: state.choices })}`;
 
   const shareText = [
     'LOST RPG ライフパス',
     `${name || '名もなき子'}（${state.age}歳）${classNames}`,
     result.summary,
-    `この人生は${rarity}`,
     url,
   ].join('\n');
 
@@ -81,8 +84,6 @@ export const ResultScreen = ({
           ))}
         </div>
         <p className="text-sm leading-relaxed">{result.summary}</p>
-        <p className="text-amber-300 font-bold">この人生は {rarity}</p>
-        <p className="text-xs text-gray-400">生まれだけなら {result.birthOneIn.toLocaleString()}人に1人</p>
       </div>
 
       <div className="grid grid-cols-2 gap-2">
@@ -116,6 +117,11 @@ export const ResultScreen = ({
               <p className="font-bold">
                 【{a.name}】<span className="text-xs text-gray-400 font-normal">{a.group}／{a.type}／反動{a.recoil}／{a.specialty}</span>
               </p>
+              {abilitySpecialtyName(a.specialty) && (
+                <p className="text-xs text-amber-200">
+                  判定の目標値 {specialtyTarget(abilitySpecialtyName(a.specialty)!, character.specialties)}
+                </p>
+              )}
               <p className="text-gray-300">{a.effect}</p>
             </li>
           ))}

@@ -5,8 +5,10 @@ import { buildCharacter } from './build';
 import {
   abilityGroupOf,
   findAbility,
+  abilitySpecialtyName,
   findItem,
   isSpecialty,
+  specialtyTarget,
 } from './catalog';
 import { lifepathData } from './data';
 import { autoPlay, replayLifepath, startLifepath } from './engine';
@@ -15,6 +17,7 @@ import {
   MAX_AGE,
   CARRYING_CAPACITY,
   SPECIALTY_COUNT,
+  ABILITY_MAX_TARGET,
   abilityCountFor,
 } from './rules';
 import type { Gain, LifeOption } from './types';
@@ -116,6 +119,7 @@ describe('できあがるキャラクターがルールを守る', () => {
   const cases = ages.flatMap((age) => seeds.map((seed) => ({ age, seed })));
   it.each(cases)('$age 歳 / $seed', ({ age, seed }) => {
     const r = buildCharacter(autoPlay(age, seed));
+    const { character } = r;
     const ids = r.classes;
     // クラスは1か2
     expect(ids.length).toBeGreaterThanOrEqual(1);
@@ -141,6 +145,14 @@ describe('できあがるキャラクターがルールを守る', () => {
     ids.forEach((id) =>
       expect(r.abilities.some((a) => abilityGroupOf(id)!.list.some((x) => x.name === a))).toBe(true),
     );
+    // アビリティの指定特技は、悪くても目標値7で判定できる
+    character.abilities.forEach((a) => {
+      const spec = abilitySpecialtyName(a.specialty);
+      if (spec)
+        expect(specialtyTarget(spec, r.specialties), `${a.name}${a.specialty}`).toBeLessThanOrEqual(
+          ABILITY_MAX_TARGET,
+        );
+    });
     // 持ち物は15J以内、所持限界を超えない、袋の容量を超えない
     expect(r.belongings.totalJ).toBeLessThanOrEqual(ITEM_BUDGET_J);
     expect(r.belongings.carriedWeight).toBeLessThanOrEqual(CARRYING_CAPACITY);
@@ -182,6 +194,24 @@ describe('年齢が低いほど短い', () => {
   it('年齢の範囲外はエラー', () => {
     expect(() => startLifepath({ age: -1, seed: 'x' })).toThrow();
     expect(() => startLifepath({ age: MAX_AGE + 1, seed: 'x' })).toThrow();
+  });
+});
+
+describe('行為判定の目標値（ルールブック：5＋マス数、ギャップも1マス）', () => {
+  it('習得している特技なら5', () => {
+    expect(specialtyTarget('走る', ['走る'])).toBe(5);
+  });
+  it('同じ分野は上下のマス数を足す（ルールブックFAQ：《操作》で《締める》は15）', () => {
+    expect(specialtyTarget('締める', ['操作'])).toBe(15);
+  });
+  it('隣の分野はギャップを挟んで2マス', () => {
+    expect(specialtyTarget('聴く', ['追跡'])).toBe(7);
+  });
+  it('塗りつぶしたギャップは数えない', () => {
+    expect(specialtyTarget('聴く', ['追跡'], ['A'])).toBe(6);
+  });
+  it('いちばん近い特技から数える', () => {
+    expect(specialtyTarget('締める', ['操作', '刺す'])).toBe(7);
   });
 });
 

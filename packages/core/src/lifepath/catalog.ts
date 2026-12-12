@@ -16,3 +16,39 @@ export const abilitySpecialtyName = (specialty: string) => {
   const m = specialty.match(/《([^/》]+)/);
   return m ? m[1] : null;
 };
+
+/** 特技表の分野の数と、1分野の特技の数 */
+const ROWS_PER_FIELD = 11;
+const GAP_NAMES = ['A', 'B', 'C', 'D', 'E'];
+
+/** 特技表の上の位置。x は分野とギャップを並べた列（分野 c は 2c、ギャップは奇数）、y は行 */
+const specialtyPosition = (name: string) => {
+  const index = specialties.indexOf(name);
+  if (index === -1) return null;
+  return {
+    field: Math.floor(index / ROWS_PER_FIELD),
+    row: index % ROWS_PER_FIELD,
+  };
+};
+
+/**
+ * 行為判定の目標値（ルールブック「行為判定 B・C」）。
+ * 5 + 習得している特技から《指定特技》までの上下左右のマス数。分野の間のギャップも1マス、塗りつぶしたギャップは数えない。
+ * 習得している特技がない場合は Infinity。
+ */
+export const specialtyTarget = (
+  target: string,
+  owned: readonly string[],
+  filledGaps: readonly string[] = [],
+) => {
+  const to = specialtyPosition(target);
+  if (!to) throw new Error(`特技「${target}」がありません`);
+  const distances = owned.map((name) => {
+    const from = specialtyPosition(name);
+    if (!from) throw new Error(`特技「${name}」がありません`);
+    const [lo, hi] = [Math.min(from.field, to.field), Math.max(from.field, to.field)];
+    const gapsBetween = GAP_NAMES.slice(lo, hi).filter((g) => !filledGaps.includes(g)).length;
+    return Math.abs(from.row - to.row) + (hi - lo) + gapsBetween;
+  });
+  return 5 + Math.min(Infinity, ...distances);
+};
