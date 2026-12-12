@@ -52,3 +52,7 @@ export const specialtyTarget = (
   });
   return 5 + Math.min(Infinity, ...distances);
 };
+
+/** 武器の指定特技（「《斬る》《刺す》」→ ['斬る', '刺す']） */
+export const weaponSpecialties = (specialty: string) =>
+  specialty.split(/[《》]/).filter((x) => isSpecialty(x));

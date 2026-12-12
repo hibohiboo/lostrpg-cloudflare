@@ -6,7 +6,7 @@ import {
   baseClassIds,
   findClass,
   findItem,
-  isSpecialty,
+  weaponSpecialties,
 } from './catalog';
 import { lifepathData, type LifepathData } from './data';
 import { createRng, hashSeed, shuffle, weightedPick, type Rng } from './rng';
@@ -60,9 +60,6 @@ export interface WeaponChoice {
   target: number;
 }
 
-/** 武器の指定特技（「《斬る》《刺す》」→ ['斬る', '刺す']） */
-const weaponSpecialties = (specialty: string) =>
-  specialty.split(/[《》]/).filter((x) => isSpecialty(x));
 
 /** 持っている武器のうち、指定特技の目標値がいちばん低いもの。武器がなければ null */
 export const bestWeapon = (

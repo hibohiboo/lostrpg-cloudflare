@@ -84,6 +84,15 @@ describe('データの参照（公式データにない名前を使わない）'
   it.each(allChecks())('$where の判定の指定特技が存在する', ({ specialties }) => {
     specialties.forEach((s) => expect(isSpecialty(s), s).toBe(true));
   });
+  it('カタナは特別な場所（博物館・趣味人の家・刃物の町）でしか手に入らず、荷物を置いていく', () => {
+    const special = ['shelter-museum', 'shelter-collector', 'shelter-bladetown'];
+    gains
+      .filter(({ gain }) => (gain.items ?? []).includes('カタナ'))
+      .forEach(({ where, gain }) => {
+        expect(special.some((id) => where.startsWith(`${id}/`)), where).toBe(true);
+        expect(gain.discardItems, where).toBe(true);
+      });
+  });
   it('イベントIDが重複しない', () => {
     const ids = [
       ...lifepathData.fragments,

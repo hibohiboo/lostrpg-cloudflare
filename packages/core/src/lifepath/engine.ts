@@ -1,5 +1,5 @@
 import { damageTableRows } from '../game-data/speciality';
-import { findItem } from './catalog';
+import { findItem, weaponSpecialties } from './catalog';
 import { lifepathData, type LifepathData } from './data';
 import { createRng, hashSeed, shuffle, weightedPick, type Rng } from './rng';
 import {
@@ -7,6 +7,7 @@ import {
   ITEM_BUDGET_J,
   MAX_AGE,
   MIN_AGE,
+  WEAPON_SPECIALTY_POINTS,
   WOUND_CLASS_POINTS,
   YEARS_SINCE_COLLAPSE,
   isBornAfterCollapse,
@@ -85,6 +86,7 @@ export const mergeGains = (gains: (Gain | undefined)[]): Gain => {
     items: [],
     experiences: [],
     wound: false,
+    discardItems: false,
   };
   gains.forEach((g) => {
     if (!g) return;
@@ -96,6 +98,7 @@ export const mergeGains = (gains: (Gain | undefined)[]): Gain => {
     out.items.push(...(g.items ?? []));
     out.experiences.push(...(g.experiences ?? []));
     out.wound = out.wound || !!g.wound;
+    out.discardItems = out.discardItems || !!g.discardItems;
   });
   return out;
 };
@@ -236,6 +239,10 @@ const applyGain = (ctx: Ctx, gain: Gain | undefined, notes: string[]) => {
   state.specialtyPoints = add(state.specialtyPoints, gain.specialties);
   state.classPoints = add(state.classPoints, gain.classes);
   state.abilityPoints = add(state.abilityPoints, gain.abilities);
+  if (gain.discardItems && state.items.length > 0) {
+    notes.push(`${state.items.join('、')}を手放した。`);
+    state.items = [];
+  }
   (gain.items ?? []).forEach((name) => {
     const item = findItem(name);
     if (!item) throw new Error(`アイテム「${name}」がありません`);
@@ -247,6 +254,12 @@ const applyGain = (ctx: Ctx, gain: Gain | undefined, notes: string[]) => {
     } else {
       state.items.push(name);
       notes.push(`${name}を手に入れた。`);
+      // 武器を手に入れたら、使ううちにその指定特技に慣れる
+      if (item.trait.includes('武器'))
+        state.specialtyPoints = add(
+          state.specialtyPoints,
+          Object.fromEntries(weaponSpecialties(item.specialty).map((x) => [x, WEAPON_SPECIALTY_POINTS])),
+        );
     }
   });
   (gain.experiences ?? []).forEach((d66) => {

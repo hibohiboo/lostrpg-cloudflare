@@ -46,3 +46,6 @@ export const ageBand = (age: number) => {
 
 /** 消えない傷を負ったときのキズモノの適性（仮） */
 export const WOUND_CLASS_POINTS = 2;
+
+/** 武器を手に入れたとき、その武器の指定特技に入る経験点（仮） */
+export const WEAPON_SPECIALTY_POINTS = 1;

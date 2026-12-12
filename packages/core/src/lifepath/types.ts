@@ -6,6 +6,8 @@ export interface Gain {
   classes?: Record<string, number>;
   /** アビリティ名 → 選ばれやすさ */
   abilities?: Record<string, number>;
+  /** それまでの持ち物をすべて手放す（items より先に処理する。例：荷物を置いて刀だけを持ち出す） */
+  discardItems?: boolean;
   /** 手に入れるアイテム名（予算15J以内で受け取る） */
   items?: string[];
   /** 経験表のd66（例: "14" = 形見） */

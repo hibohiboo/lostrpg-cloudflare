@@ -362,14 +362,15 @@
       },
       {
         "label": "入口にバリケードを築く",
-        "text": "ロープと家具で入口をふさいだ。",
+        "text": "ロープと家具で入口をふさいだ。外した机の脚は棍棒になった。",
         "gain": {
           "specialties": {
             "作る": 1,
             "塞ぐ": 1
           },
           "items": [
-            "ロープ"
+            "ロープ",
+            "棍棒"
           ],
           "classes": {
             "worker": 1,
@@ -396,13 +397,14 @@
           ],
           "target": 6,
           "success": {
-            "text": "押し入れからリュックサックが出てきた。",
+            "text": "押し入れからリュックサックが、台所から包丁が出てきた。",
             "gain": {
               "specialties": {
                 "探索": 1
               },
               "items": [
-                "リュックサック"
+                "リュックサック",
+                "ほうちょう"
               ]
             }
           },
@@ -557,11 +559,14 @@
           ],
           "target": 8,
           "success": {
-            "text": "リーダーに勝った。",
+            "text": "リーダーに勝ち、その棍棒を譲り受けた。",
             "gain": {
               "specialties": {
                 "殴る": 1
               },
+              "items": [
+                "棍棒"
+              ],
               "classes": {
                 "big": 1,
                 "fighter": 1
@@ -702,25 +707,28 @@
           ],
           "target": 8,
           "success": {
-            "text": "群れを追い払った。拾った棒は今も手放していない。",
+            "text": "群れを追い払った。その棒は今も手放していない。",
             "gain": {
               "specialties": {
                 "振る": 1
               },
-              "items": [
-                "棍棒"
-              ],
               "classes": {
                 "fighter": 2
               }
             }
           },
           "failure": {
-            "text": "角に突かれた。",
+            "text": "角に突かれた。それでも棒は離さなかった。",
             "gain": {
               "wound": true
             }
           }
+        },
+        "text": "手近な太い棒を拾って構えた。",
+        "gain": {
+          "items": [
+            "棍棒"
+          ]
         }
       },
       {
@@ -891,6 +899,351 @@
           "specialties": {
             "耐える": 1,
             "心臓": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "danger-arm",
+    "category": "danger",
+    "title": "身を守るもの",
+    "minAge": 5,
+    "maxAge": 23,
+    "text": "夜ごとに獣の声が近づいてくる。素手では身を守れない。",
+    "options": [
+      {
+        "label": "太い枝を削って棍棒にする",
+        "text": "握りやすいように、何日もかけて削った。",
+        "gain": {
+          "specialties": {
+            "作る": 1
+          },
+          "items": [
+            "棍棒"
+          ]
+        }
+      },
+      {
+        "label": "錆びたバールを拾う",
+        "text": "崩れた車の脇に落ちていた。重いが、頼りになる。",
+        "gain": {
+          "specialties": {
+            "掴む": 1
+          },
+          "items": [
+            "バール"
+          ],
+          "classes": {
+            "big": 1
+          }
+        }
+      },
+      {
+        "label": "石を投げる練習をする",
+        "text": "空き缶を的に、毎日投げ続けた。",
+        "gain": {
+          "specialties": {
+            "投げる": 1,
+            "利き腕": 1
+          },
+          "classes": {
+            "hunter": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "shelter-homecenter",
+    "category": "shelter",
+    "title": "ホームセンター跡",
+    "minAge": 8,
+    "maxAge": 23,
+    "text": "屋根の半分落ちたホームセンターで夜を明かすことにした。",
+    "options": [
+      {
+        "label": "工具売り場を漁る",
+        "text": "バールが一本、棚に残っていた。",
+        "gain": {
+          "specialties": {
+            "探索": 1
+          },
+          "items": [
+            "バール"
+          ],
+          "classes": {
+            "worker": 1
+          }
+        }
+      },
+      {
+        "label": "刃物売り場を探す",
+        "check": {
+          "specialties": [
+            "探索",
+            "見つける"
+          ],
+          "target": 7,
+          "success": {
+            "text": "ガラスケースの奥に包丁が残っていた。",
+            "gain": {
+              "items": [
+                "ほうちょう"
+              ]
+            }
+          },
+          "failure": {
+            "text": "割れたガラスで手を切った。",
+            "gain": {
+              "specialties": {
+                "耐える": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "label": "資材で寝床を作る",
+        "text": "ブルーシートとロープで、雨風をしのげる寝床ができた。",
+        "gain": {
+          "specialties": {
+            "作る": 1,
+            "休む": 1
+          },
+          "items": [
+            "ロープ"
+          ],
+          "classes": {
+            "worker": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "food-kitchen",
+    "category": "food",
+    "title": "民家の台所",
+    "minAge": 6,
+    "maxAge": 23,
+    "text": "人の住まなくなった家の台所に入った。",
+    "options": [
+      {
+        "label": "包丁を持ち出す",
+        "text": "料理にも、身を守るのにも使える。",
+        "gain": {
+          "specialties": {
+            "料理": 1
+          },
+          "items": [
+            "ほうちょう"
+          ]
+        }
+      },
+      {
+        "label": "食べ物を探す",
+        "check": {
+          "specialties": [
+            "探索",
+            "鑑定"
+          ],
+          "target": 7,
+          "success": {
+            "text": "戸棚の奥に乾物が残っていた。",
+            "gain": {
+              "items": [
+                "ジャーキー",
+                "ジャーキー"
+              ]
+            }
+          },
+          "failure": {
+            "text": "腐ったものしかなかった。",
+            "gain": {
+              "experiences": [
+                "25"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "label": "鍋のふたを盾にする",
+        "text": "獣に襲われたとき、とっさに鍋のふたで防いだ。",
+        "gain": {
+          "specialties": {
+            "受ける": 1
+          },
+          "items": [
+            "なべぶた"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "shelter-museum",
+    "category": "shelter",
+    "title": "博物館",
+    "minAge": 10,
+    "maxAge": 23,
+    "weight": 0.1,
+    "text": "雨宿りに入った博物館。割れた展示ケースの奥に、一振りの刀が残っていた。",
+    "options": [
+      {
+        "label": "荷物を置いて、刀だけを持ち出す",
+        "text": "重い荷物はもう持てない。刀を背負って博物館を出た。",
+        "gain": {
+          "discardItems": true,
+          "items": [
+            "カタナ"
+          ],
+          "specialties": {
+            "斬る": 1
+          },
+          "classes": {
+            "fighter": 2
+          }
+        }
+      },
+      {
+        "label": "昔の暮らしの展示を見て回る",
+        "text": "大人たちがいた頃の写真を、いつまでも眺めていた。",
+        "gain": {
+          "specialties": {
+            "雑学": 1
+          },
+          "classes": {
+            "professor": 1
+          },
+          "experiences": [
+            "22"
+          ]
+        }
+      },
+      {
+        "label": "刀はそのままにしておく",
+        "text": "あれは、ここにあるべきものだと思った。",
+        "gain": {
+          "specialties": {
+            "予感": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "shelter-collector",
+    "category": "shelter",
+    "title": "趣味人の家",
+    "minAge": 10,
+    "maxAge": 23,
+    "weight": 0.1,
+    "text": "古い屋敷の床の間に、刀掛けと一振りの刀があった。持ち主は相当な趣味人だったらしい。",
+    "options": [
+      {
+        "label": "荷物を置いて、刀だけを持ち出す",
+        "text": "刀を手にしたとき、ほかの荷物はもういらないと思った。",
+        "gain": {
+          "discardItems": true,
+          "items": [
+            "カタナ"
+          ],
+          "specialties": {
+            "斬る": 1
+          },
+          "classes": {
+            "fighter": 2
+          }
+        }
+      },
+      {
+        "label": "屋敷の蔵を探す",
+        "check": {
+          "specialties": [
+            "探索",
+            "鑑定"
+          ],
+          "target": 8,
+          "success": {
+            "text": "蔵の中に、手入れの行き届いたナタがあった。",
+            "gain": {
+              "items": [
+                "ナタ"
+              ],
+              "classes": {
+                "worker": 1
+              }
+            }
+          },
+          "failure": {
+            "text": "蔵の扉は開かなかった。",
+            "gain": {}
+          }
+        }
+      },
+      {
+        "label": "一晩だけ休ませてもらう",
+        "text": "主のいない屋敷に頭を下げてから眠った。",
+        "gain": {
+          "specialties": {
+            "休む": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "shelter-bladetown",
+    "category": "shelter",
+    "title": "刃物の町",
+    "minAge": 10,
+    "maxAge": 23,
+    "weight": 0.1,
+    "text": "かつて刃物で有名だった町に辿り着いた。工房の並ぶ通りには、まだ品物が残っている。",
+    "options": [
+      {
+        "label": "荷物を置いて、刀だけを持ち出す",
+        "text": "工房の奥にあった刀を選んだ。ほかのものは置いていくしかなかった。",
+        "gain": {
+          "discardItems": true,
+          "items": [
+            "カタナ"
+          ],
+          "specialties": {
+            "斬る": 1
+          },
+          "classes": {
+            "fighter": 2
+          }
+        }
+      },
+      {
+        "label": "使い慣れた刃物を選ぶ",
+        "text": "刀より、毎日使えるナタを選んだ。",
+        "gain": {
+          "specialties": {
+            "斬る": 1
+          },
+          "items": [
+            "ナタ"
+          ],
+          "classes": {
+            "worker": 1
+          }
+        }
+      },
+      {
+        "label": "職人の道具を調べる",
+        "text": "研ぎ方の手引きを見つけ、刃物の手入れを覚えた。",
+        "gain": {
+          "specialties": {
+            "作る": 1,
+            "鑑定": 1
+          },
+          "classes": {
+            "worker": 2
           }
         }
       }
