@@ -1,0 +1,598 @@
+[
+  {
+    "id": "an-milk",
+    "title": "乳のにおい",
+    "minAge": 0,
+    "maxAge": 2,
+    "text": "あたたかい腹に顔をうずめると、甘い乳のにおいがした。群れの母は、あなたを自分の仔と区別しなかった。",
+    "options": [
+      {
+        "label": "夢中で吸った",
+        "text": "お腹がいっぱいになると、そのまま眠った。",
+        "gain": {
+          "specialties": {
+            "消化器": 1
+          },
+          "classes": {
+            "wild": 1
+          }
+        }
+      },
+      {
+        "label": "ほかの仔とくっついて眠った",
+        "text": "小さな心臓の音が、いくつも重なっていた。",
+        "gain": {
+          "specialties": {
+            "休む": 1
+          },
+          "classes": {
+            "wild": 1
+          },
+          "experiences": [
+            "12"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "an-warm",
+    "title": "毛皮のぬくもり",
+    "minAge": 0,
+    "maxAge": 4,
+    "text": "雪の夜。廃墟の隙間に吹きこむ風は冷たかった。群れは輪になって、あなたをその真ん中に入れた。",
+    "options": [
+      {
+        "label": "毛皮にもぐりこんだ",
+        "text": "寒さを知らないまま、朝が来た。",
+        "gain": {
+          "specialties": {
+            "耐える": 1
+          },
+          "classes": {
+            "wild": 1
+          }
+        }
+      },
+      {
+        "label": "外の音に耳をすました",
+        "text": "風の向こうで、何かが雪を踏んでいた。",
+        "gain": {
+          "specialties": {
+            "聴く": 1
+          },
+          "classes": {
+            "wild": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "an-crawl",
+    "title": "群れを追って",
+    "minAge": 0,
+    "maxAge": 4,
+    "text": "群れが移動を始めた。草に埋もれた道路を、獣たちは迷わず進んでいく。あなたは置いていかれまいと、必死にあとを追った。",
+    "options": [
+      {
+        "label": "四つ足で駆けた",
+        "text": "膝と手のひらが、すっかり固くなった。",
+        "gain": {
+          "specialties": {
+            "走る": 1
+          },
+          "classes": {
+            "wild": 2
+          },
+          "abilities": {
+            "よつあし": 1
+          }
+        }
+      },
+      {
+        "label": "くわえて運んでもらった",
+        "text": "首の後ろをくわえられ、ぶらぶら揺られて運ばれた。",
+        "gain": {
+          "specialties": {
+            "待つ": 1
+          },
+          "classes": {
+            "wild": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "an-storm",
+    "title": "嵐の夜",
+    "minAge": 0,
+    "maxAge": 9,
+    "text": "空が割れるような雷。崩れかけたビルの奥で、群れは身を寄せあった。濁流が、すぐそこまで迫っていた。",
+    "options": [
+      {
+        "label": "高いところへ逃げた",
+        "text": "水が引くまで、二日かかった。",
+        "gain": {
+          "specialties": {
+            "跳ぶ": 1,
+            "逃げる": 1
+          },
+          "classes": {
+            "wild": 1
+          }
+        }
+      },
+      {
+        "label": "群れの仔をかばった",
+        "text": "小さな仔は助かった。あなたも、群れの一員になった。",
+        "gain": {
+          "specialties": {
+            "受ける": 1
+          },
+          "classes": {
+            "wild": 1
+          },
+          "experiences": [
+            "56"
+          ]
+        }
+      },
+      {
+        "label": "震えながら耐えた",
+        "gain": {
+          "specialties": {
+            "耐える": 1
+          },
+          "classes": {
+            "wild": 1
+          },
+          "experiences": [
+            "35"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "an-sick",
+    "title": "倒れた仲間",
+    "minAge": 0,
+    "maxAge": 9,
+    "text": "群れの一頭が、動かなくなった。ほかの獣たちはしばらく鼻を寄せていたが、やがて歩き出した。",
+    "options": [
+      {
+        "label": "そばを離れなかった",
+        "text": "夜が明けるまで、冷たくなっていく体に寄りそった。",
+        "gain": {
+          "specialties": {
+            "待つ": 1
+          },
+          "classes": {
+            "wild": 1
+          },
+          "experiences": [
+            "24"
+          ]
+        }
+      },
+      {
+        "label": "群れについていった",
+        "text": "振り返らないのが、群れのおきてだった。",
+        "gain": {
+          "specialties": {
+            "歩く": 1
+          },
+          "classes": {
+            "wild": 1
+          }
+        }
+      },
+      {
+        "label": "草を噛ませてみた",
+        "text": "苦い草の汁を、口に含ませた。何かが効いた気がした。",
+        "gain": {
+          "specialties": {
+            "手当": 1
+          },
+          "classes": {
+            "wild": 1
+          },
+          "items": [
+            "コカの葉"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "an-howl",
+    "title": "遠吠え",
+    "minAge": 2,
+    "maxAge": 9,
+    "text": "夜、群れが一斉に空へ向かって吠えた。遠くの丘から、別の群れの声が返ってくる。",
+    "options": [
+      {
+        "label": "いっしょに吠えた",
+        "text": "喉が焼けるまで、声を張りあげた。",
+        "gain": {
+          "specialties": {
+            "叫ぶ": 1
+          },
+          "classes": {
+            "wild": 2
+          },
+          "abilities": {
+            "おたけび": 1
+          }
+        }
+      },
+      {
+        "label": "じっと聞いていた",
+        "text": "声の高さで、どの群れかがわかるようになった。",
+        "gain": {
+          "specialties": {
+            "聴く": 1
+          },
+          "classes": {
+            "wild": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "an-river",
+    "title": "川",
+    "minAge": 2,
+    "maxAge": 9,
+    "text": "アスファルトを割って流れる川。かつては道路だった場所を、澄んだ水が流れていく。群れは岸で水を飲んだ。",
+    "options": [
+      {
+        "label": "魚を手でつかんだ",
+        "text": "ぬるりと逃げる魚を、何度目かでつかまえた。",
+        "gain": {
+          "specialties": {
+            "掴む": 1
+          },
+          "classes": {
+            "wild": 1
+          }
+        }
+      },
+      {
+        "label": "流れを泳いで渡った",
+        "text": "向こう岸で、群れが待っていた。",
+        "gain": {
+          "specialties": {
+            "泳ぐ": 1
+          },
+          "classes": {
+            "wild": 1
+          }
+        }
+      },
+      {
+        "label": "水を見張った",
+        "text": "水を飲む群れのかわりに、茂みをにらんでいた。",
+        "gain": {
+          "specialties": {
+            "見つける": 1
+          },
+          "classes": {
+            "wild": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "an-hunt",
+    "title": "はじめての狩り",
+    "minAge": 4,
+    "maxAge": 9,
+    "text": "群れの若い獣たちが、角のあるウサギを追いこんでいく。あなたにも、役目が回ってきた。",
+    "options": [
+      {
+        "label": "茂みから飛びかかった",
+        "check": {
+          "specialties": [
+            "跳ぶ",
+            "噛む"
+          ],
+          "target": 7,
+          "success": {
+            "text": "牙のかわりに歯と爪で、獲物を押さえこんだ。群れが、あなたを見る目が変わった。",
+            "gain": {
+              "specialties": {
+                "噛む": 1
+              },
+              "classes": {
+                "wild": 2
+              },
+              "abilities": {
+                "抜刀牙": 1
+              },
+              "experiences": [
+                "L8"
+              ]
+            }
+          },
+          "failure": {
+            "text": "逃げられた。でも、次の狩りの場所はもうわかっていた。",
+            "gain": {
+              "specialties": {
+                "追跡": 1
+              },
+              "classes": {
+                "wild": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "label": "追いこみ役になった",
+        "text": "叫び声で、獲物を仲間のほうへ追い立てた。",
+        "gain": {
+          "specialties": {
+            "追い込む": 1,
+            "叫ぶ": 1
+          },
+          "classes": {
+            "wild": 1
+          }
+        }
+      },
+      {
+        "label": "においをたどった",
+        "text": "乾いた草の上にも、獲物の通った跡は残っていた。",
+        "gain": {
+          "specialties": {
+            "追跡": 1
+          },
+          "classes": {
+            "wild": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "an-rival",
+    "title": "群れの若い獣",
+    "minAge": 5,
+    "maxAge": 9,
+    "text": "群れの若い獣が、あなたに牙をむいた。体の大きさでは勝てない。群れのみんなが、じっと見ている。",
+    "options": [
+      {
+        "label": "にらみ返した",
+        "check": {
+          "specialties": [
+            "叫ぶ",
+            "耐える"
+          ],
+          "target": 7,
+          "success": {
+            "text": "先に目をそらしたのは、相手のほうだった。",
+            "gain": {
+              "specialties": {
+                "叫ぶ": 1
+              },
+              "classes": {
+                "wild": 2
+              }
+            }
+          },
+          "failure": {
+            "text": "首をくわえられ、地面に押さえつけられた。それでも群れからは追い出されなかった。",
+            "gain": {
+              "specialties": {
+                "耐える": 1
+              },
+              "classes": {
+                "wild": 1
+              },
+              "wound": true
+            }
+          }
+        }
+      },
+      {
+        "label": "腹を見せた",
+        "text": "争わないことも、群れの知恵だった。",
+        "gain": {
+          "specialties": {
+            "逸らす": 1
+          },
+          "classes": {
+            "wild": 1
+          }
+        }
+      },
+      {
+        "label": "知恵で出し抜いた",
+        "text": "相手が寝ている間に、いちばんいい寝床を取った。",
+        "gain": {
+          "specialties": {
+            "考える": 1
+          },
+          "classes": {
+            "wild": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "an-human",
+    "title": "二本足の子ども",
+    "minAge": 4,
+    "maxAge": 9,
+    "text": "廃墟の向こうに、二本の足で歩く生き物がいた。あなたと同じ形をしている。焚き火の煙の匂いがした。",
+    "options": [
+      {
+        "label": "物陰から見ていた",
+        "text": "あの子たちは、何かを口から出しあって笑っていた。",
+        "gain": {
+          "specialties": {
+            "隠れる": 1
+          },
+          "classes": {
+            "wild": 1
+          }
+        }
+      },
+      {
+        "label": "近づいてみた",
+        "text": "火が怖くて、それ以上は近づけなかった。",
+        "gain": {
+          "specialties": {
+            "現れる": 1
+          },
+          "classes": {
+            "wild": 1
+          },
+          "experiences": [
+            "44"
+          ]
+        }
+      },
+      {
+        "label": "群れのもとへ逃げ帰った",
+        "gain": {
+          "specialties": {
+            "逃げる": 1
+          },
+          "classes": {
+            "wild": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "an-ruins",
+    "title": "廃墟の匂い",
+    "minAge": 5,
+    "maxAge": 9,
+    "text": "蔦に覆われた家の中に、奇妙なものがたくさん落ちていた。どれも、人の匂いがかすかに残っている。",
+    "options": [
+      {
+        "label": "棒きれを拾った",
+        "text": "振り回すと、獣の爪より遠くまで届いた。",
+        "gain": {
+          "specialties": {
+            "振る": 1
+          },
+          "classes": {
+            "wild": 1
+          },
+          "items": [
+            "棍棒"
+          ]
+        }
+      },
+      {
+        "label": "布にくるまって眠った",
+        "text": "なぜか、なつかしい気がした。",
+        "gain": {
+          "specialties": {
+            "休む": 1
+          },
+          "classes": {
+            "wild": 1
+          },
+          "experiences": [
+            "16"
+          ]
+        }
+      },
+      {
+        "label": "食べられるものを探した",
+        "text": "銀色の缶の中身は、甘かった。",
+        "gain": {
+          "specialties": {
+            "探索": 1
+          },
+          "classes": {
+            "wild": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "an-nushi",
+    "title": "ヌシの縄張り",
+    "minAge": 6,
+    "maxAge": 9,
+    "text": "森の奥で、群れがぴたりと足を止めた。木々よりも高い影が、ゆっくりと首をもたげる。この辺りのヌシだ。",
+    "options": [
+      {
+        "label": "群れを逃がした",
+        "check": {
+          "specialties": [
+            "走る",
+            "逃げる"
+          ],
+          "target": 8,
+          "success": {
+            "text": "ヌシの注意を引きつけ、群れが逃げきるまで走り続けた。",
+            "gain": {
+              "specialties": {
+                "走る": 1
+              },
+              "classes": {
+                "wild": 2
+              },
+              "experiences": [
+                "L8"
+              ]
+            }
+          },
+          "failure": {
+            "text": "追いつかれ、牙がかすめた。群れは助かった。",
+            "gain": {
+              "specialties": {
+                "走る": 1
+              },
+              "classes": {
+                "wild": 1
+              },
+              "wound": true
+            }
+          }
+        }
+      },
+      {
+        "label": "伏せてやり過ごした",
+        "text": "息を止めて、地面と一つになった。",
+        "gain": {
+          "specialties": {
+            "動かない": 1
+          },
+          "classes": {
+            "wild": 1
+          }
+        }
+      },
+      {
+        "label": "ヌシの目を見た",
+        "text": "ヌシは、なぜかあなたを見逃した。",
+        "gain": {
+          "specialties": {
+            "予感": 1
+          },
+          "classes": {
+            "wild": 1
+          },
+          "experiences": [
+            "66"
+          ]
+        }
+      }
+    ]
+  }
+]

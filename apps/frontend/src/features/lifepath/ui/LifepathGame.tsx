@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { debugSearch, fromSearch, isDebug, randomSeed, toSearch } from '../lib/share';
 import { useLifepath } from '../model/useLifepath';
@@ -10,11 +10,16 @@ export const LifepathGame = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const debug = isDebug(searchParams);
   const { state, finished, result, start, choose, reset } = useLifepath(fromSearch(searchParams));
+  // 「もう一度」のあとも、サプリを利用するかどうかは覚えておく
+  const [supplement, setSupplement] = useState(state?.supplement ?? false);
 
   // 終わったら URL に人生を書き込む（そのまま共有・再現できる）
   useEffect(() => {
     if (state && finished) {
-      const next = toSearch({ age: state.age, seed: state.seed, choices: state.choices }, debug);
+      const next = toSearch(
+        { age: state.age, seed: state.seed, choices: state.choices, supplement: state.supplement },
+        debug,
+      );
       if (`?${searchParams.toString()}` !== next) setSearchParams(next, { replace: true });
     }
   }, [state, finished, searchParams, setSearchParams, debug]);
@@ -31,12 +36,21 @@ export const LifepathGame = () => {
   return (
     <div className="flex-grow min-h-screen bg-slate-950 text-white">
       <div className="mx-auto max-w-md px-4 py-6">
-        {!state && <StartScreen onStart={start} debug={debug} />}
+        {!state && (
+          <StartScreen
+            onStart={(age, seed, sup) => {
+              setSupplement(sup);
+              start(age, seed, sup);
+            }}
+            supplement={supplement}
+            debug={debug}
+          />
+        )}
         {state && !finished && (
           <PlayScreen
             state={state}
             onChoose={choose}
-            onReroll={() => start(state.age, randomSeed())}
+            onReroll={() => start(state.age, randomSeed(), state.supplement)}
             debug={debug}
           />
         )}

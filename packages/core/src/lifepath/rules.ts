@@ -45,6 +45,15 @@ export const classAgeAllowed = (classId: string, age: number) => {
 export const classesCompatible = (a: string, b: string) =>
   !((a === 'big' && b === 'little') || (a === 'little' && b === 'big'));
 
+/** 崩壊の前に生まれた子（5〜10歳）がニューエイジになるのに要る適性（仮）。崩壊の病で変わった子だけ */
+export const NEWAGE_MIN_POINTS = 3;
+/** サプリの追加クラス（ストレンジフィールド・ドラゴンプレイン）。サプリを利用するときだけ候補になる */
+export const SUPPLEMENT_CLASS_IDS = ['merchant', 'tamer', 'sherman', 'idol', 'wild', 'gale'];
+/** 動物生まれ（獣に育てられ、ヤセイジになる）が起きうる年齢の上限（作者指定：10歳以下） */
+export const ANIMAL_BIRTH_MAX_AGE = 10;
+/** 動物生まれの確率（%）（作者指定：低確率。値は仮） */
+export const ANIMAL_BIRTH_PERCENT = 8;
+
 /** 崩壊後に生まれた子（作者指定：5歳未満はニューエイジ固定） */
 export const isBornAfterCollapse = (age: number) => age < YEARS_SINCE_COLLAPSE;
 

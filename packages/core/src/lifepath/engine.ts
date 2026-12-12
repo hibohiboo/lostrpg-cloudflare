@@ -14,6 +14,8 @@ import {
   WOUND_CLASS_POINTS,
   YEARS_SINCE_COLLAPSE,
   isBornAfterCollapse,
+  ANIMAL_BIRTH_MAX_AGE,
+  ANIMAL_BIRTH_PERCENT,
 } from './rules';
 import type {
   AgeRange,
@@ -99,8 +101,22 @@ const afterCollapseScenes = (collapseAge: number, rng: Rng): Scene[] => {
   });
 };
 
+/**
+ * 動物生まれ：獣に育てられる。獣と暮らした年（崩壊のあとの年、または生まれてから）を1年ずつ選び、
+ * 最後に人間のキャンプへ。崩壊の前の暮らしは覚えていない
+ */
+const animalScenes = (age: number): Scene[] => {
+  const from = Math.max(0, age - YEARS_SINCE_COLLAPSE);
+  const years: Scene[] = Array.from({ length: age - from }, (_, i) => ({
+    kind: 'animalYear',
+    age: from + i,
+  }));
+  return [{ kind: 'animalBirth' }, ...years, { kind: 'animalArrival', age: Math.max(age - 1, 0) }];
+};
+
 /** 開始時に、その年齢の人生の場面をすべて並べる */
-const buildScenes = (age: number, rng: Rng, data: LifepathData): Scene[] => {
+const buildScenes = (age: number, rng: Rng, data: LifepathData, animal: boolean): Scene[] => {
+  if (animal) return animalScenes(age);
   if (isBornAfterCollapse(age)) {
     const years: Scene[] = Array.from({ length: age }, (_, i) => ({
       kind: 'newbornYear',
@@ -158,12 +174,15 @@ interface Ctx {
   data: LifepathData;
 }
 
+/** サプリの出来事・目標は、サプリを利用するときだけ */
+const usable = (ctx: Ctx, r: AgeRange) => !r.supplement || ctx.state.supplement;
+
 const pickEvent = (
   ctx: Ctx,
   pool: LifeEvent[],
   age: number,
 ): LifeEvent => {
-  const eligible = pool.filter((e) => inAge(e, age));
+  const eligible = pool.filter((e) => inAge(e, age) && usable(ctx, e));
   const fresh = eligible.filter((e) => !ctx.state.usedEvents.includes(e.id));
   const list = fresh.length > 0 ? fresh : eligible;
   if (list.length === 0) throw new Error(`${age}歳で起きるイベントがありません`);
@@ -234,7 +253,10 @@ const makePrompt = (ctx: Ctx, scene: Scene): Prompt => {
     case 'goal': {
       // その時期のどこかの年齢でできる目標
       const eligible = data.goals.filter(
-        (g) => (g.minAge ?? MIN_AGE) <= scene.toAge && scene.fromAge <= (g.maxAge ?? 99),
+        (g) =>
+          (g.minAge ?? MIN_AGE) <= scene.toAge &&
+          scene.fromAge <= (g.maxAge ?? 99) &&
+          usable(ctx, g),
       );
       const options: LifeOption[] = drawGoals(ctx.rng, eligible, 3);
       return {
@@ -258,7 +280,13 @@ const makePrompt = (ctx: Ctx, scene: Scene): Prompt => {
       return { ...p, title: `崩壊${scene.year}年目（${scene.age}歳） ${p.title}` };
     }
     case 'survival': {
-      const pool = data.survival.filter((e) => e.category === scene.category);
+      // 序盤だけの出来事は後半に、後半からの出来事は序盤に起きない
+      const pool = data.survival.filter(
+        (e) =>
+          e.category === scene.category &&
+          (e.minYear ?? 1) <= scene.year &&
+          scene.year <= (e.maxYear ?? YEARS_SINCE_COLLAPSE),
+      );
       const p = eventPrompt(pickEvent(ctx, pool, scene.age), scene.age);
       return { ...p, title: `崩壊${scene.year}年目（${scene.age}歳） ${p.title}` };
     }
@@ -269,6 +297,21 @@ const makePrompt = (ctx: Ctx, scene: Scene): Prompt => {
     case 'newbornYear': {
       const p = eventPrompt(pickEvent(ctx, data.newbornYears, scene.age), scene.age);
       return { ...p, title: `${scene.age}歳 ${p.title}` };
+    }
+    case 'animalBirth': {
+      const collapseAge = state.age - YEARS_SINCE_COLLAPSE;
+      const text = isBornAfterCollapse(state.age)
+        ? '崩壊のあとに生まれたあなたは、すぐに親を失った。泣き声を聞きつけたのは、人ではなかった。'
+        : `崩壊のとき${collapseAge}歳。混乱のなかで、あなたは家族とはぐれた。森に消えかけた小さな体を拾ったのは、人ではなかった。`;
+      return drawPrompt(ctx, data.animal, '獣の子', text);
+    }
+    case 'animalYear': {
+      const p = eventPrompt(pickEvent(ctx, data.animalYears, scene.age), scene.age);
+      return { ...p, title: `${scene.age}歳 ${p.title}` };
+    }
+    case 'animalArrival': {
+      const p = eventPrompt(pickEvent(ctx, data.animalArrival, scene.age), scene.age);
+      return { ...p, title: `${state.age}歳 ${p.title}` };
     }
     default:
       throw new Error('知らない場面です');
@@ -386,12 +429,15 @@ export interface StartOptions {
   age: number;
   seed: string;
   data?: LifepathData;
+  /** サプリを利用する（追加クラス・サプリの出来事・動物生まれ） */
+  supplement?: boolean;
 }
 
 export const startLifepath = ({
   age,
   seed,
   data = lifepathData,
+  supplement = false,
 }: StartOptions): LifepathState => {
   if (!Number.isInteger(age) || age < MIN_AGE || age > MAX_AGE)
     throw new Error(`年齢は${MIN_AGE}〜${MAX_AGE}で選んでください`);
@@ -415,9 +461,14 @@ export const startLifepath = ({
     woundPart: null,
     usedEvents: [],
     origin: {},
+    supplement,
+    animal: false,
   };
   return withCtx(initial, data, (ctx) => {
-    ctx.state.scenes = buildScenes(age, ctx.rng, data);
+    // 動物生まれはサプリを利用するときだけ（ヤセイジはサプリのクラス）。サプリなしの人生の乱数は変えない
+    ctx.state.animal =
+      supplement && age <= ANIMAL_BIRTH_MAX_AGE && ctx.rng.int(1, 100) <= ANIMAL_BIRTH_PERCENT;
+    ctx.state.scenes = buildScenes(age, ctx.rng, data, ctx.state.animal);
     goToScene(ctx, 0);
   });
 };
@@ -457,7 +508,7 @@ const goalSpecialties = (g: LifeOption) =>
  */
 const pickSimilarGoal = (ctx: Ctx, chosen: Goal, age: number, done: string[]): Goal => {
   const base = goalSpecialties(chosen);
-  const eligible = ctx.data.goals.filter((g) => inAge(g, age));
+  const eligible = ctx.data.goals.filter((g) => inAge(g, age) && usable(ctx, g));
   const fresh = eligible.filter((g) => g.id !== chosen.id && !done.includes(g.id));
   const drawn = drawGoals(ctx.rng, fresh.length > 0 ? fresh : eligible, SIMILAR_GOAL_DRAWS);
   const overlap = (g: Goal) => [...goalSpecialties(g)].filter((x) => base.has(x)).length;
@@ -725,10 +776,11 @@ export const replayLifepath = (
   seed: string,
   choices: number[],
   data: LifepathData = lifepathData,
+  supplement = false,
 ) =>
   choices.reduce(
     (state, c) => (isFinished(state) ? state : advance(state, c, data)),
-    startLifepath({ age, seed, data }),
+    startLifepath({ age, seed, data, supplement }),
   );
 
 /** 選択も乱数で決めて最後まで進める（バランス検査・テスト用） */
@@ -736,8 +788,9 @@ export const autoPlay = (
   age: number,
   seed: string,
   data: LifepathData = lifepathData,
+  supplement = false,
 ) => {
-  let state = startLifepath({ age, seed, data });
+  let state = startLifepath({ age, seed, data, supplement });
   const chooser = createRng(hashSeed(`choose:${seed}`));
   while (state.pending)
     state = advance(state, chooser.int(0, state.pending.options.length - 1), data);

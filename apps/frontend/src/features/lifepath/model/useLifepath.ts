@@ -13,14 +13,14 @@ export const useLifepath = (initial: LifepathParams | null) => {
   const [state, setState] = useState<LifepathState | null>(() => {
     if (!initial) return null;
     try {
-      return replayLifepath(initial.age, initial.seed, initial.choices);
+      return replayLifepath(initial.age, initial.seed, initial.choices, undefined, initial.supplement);
     } catch {
       return null;
     }
   });
 
-  const start = useCallback((age: number, seed: string) => {
-    setState(startLifepath({ age, seed }));
+  const start = useCallback((age: number, seed: string, supplement = false) => {
+    setState(startLifepath({ age, seed, supplement }));
   }, []);
   const choose = useCallback((index: number) => {
     setState((s) => (s ? advance(s, index) : s));
