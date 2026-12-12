@@ -500,6 +500,28 @@ describe('崩壊のあとの5年', () => {
     );
     expect(perYear).toEqual([5, 3, 3, 3, 3]);
   });
+  it('選ぶのは1年目に2つ・2〜5年目に1つで、残りは自動で来歴に残る', () => {
+    [6, 12, 15, 24].forEach((age) =>
+      seeds.forEach((seed) => {
+        const { log } = autoPlay(age, seed);
+        const count = (y: number, auto: boolean) =>
+          log.filter((l) => l.title.startsWith(`崩壊${y}年目`) && !!l.auto === auto).length;
+        const years = [1, 2, 3, 4, 5];
+        expect(years.map((y) => count(y, false)), `${age}歳 ${seed}`).toEqual([2, 1, 1, 1, 1]);
+        expect(years.map((y) => count(y, true)), `${age}歳 ${seed}`).toEqual([3, 2, 2, 2, 2]);
+      }),
+    );
+  });
+  it('自動の出来事は、問いとして出てこない', () => {
+    seeds.forEach((seed) => {
+      let state = startLifepath({ age: 17, seed });
+      while (state.pending) {
+        const scene = state.scenes[state.sceneIndex];
+        expect(scene && 'auto' in scene && scene.auto && state.itemDecisions.length === 0).toBeFalsy();
+        state = advance(state, 0);
+      }
+    });
+  });
   it('同じ人生で、同じ出来事は二度起きない', () => {
     ages.slice(5).forEach((age) =>
       seeds.forEach((seed) => {

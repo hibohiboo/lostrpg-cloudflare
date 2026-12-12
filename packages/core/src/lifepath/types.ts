@@ -108,8 +108,8 @@ export type Scene =
   | { kind: 'goal'; stage: ChildhoodStage; fromAge: number; toAge: number }
   | { kind: 'fragment' }
   | { kind: 'crash' }
-  | { kind: 'world'; age: number; year: number }
-  | { kind: 'survival'; age: number; year: number; category: SurvivalCategory }
+  | { kind: 'world'; age: number; year: number; auto?: boolean }
+  | { kind: 'survival'; age: number; year: number; category: SurvivalCategory; auto?: boolean }
   | { kind: 'arrival'; age: number }
   | { kind: 'newbornYear'; age: number };
 
@@ -136,7 +136,7 @@ export interface LogEntry {
   text: string;
   roll?: { dice: [number, number]; bonus: number; target: number; success: boolean };
   notes: string[];
-  /** 選ばずに自動で進んだ年 */
+  /** 選ばずに自動で進んだ年・出来事 */
   auto?: boolean;
 }
 

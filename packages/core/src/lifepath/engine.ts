@@ -55,14 +55,17 @@ export const checkBonus = (
 /**
  * 崩壊のあとの5年。1年に3〜5つの出来事で、世界の変わりようとサバイバルを描く（作者指定）。
  * 変化のいちばん激しい1年目は5つ（世界3・サバイバル2）、2〜4年目は3つ（世界2・サバイバル1）、
- * 5年目は世界・サバイバル・キャンプへの到着
+ * 5年目は世界・サバイバル・キャンプへの到着。
+ * テンポのため、選ぶのは1年目に2つ・2年目からは1つで、残りは自動で進む（作者指定）。
+ * 'auto' の付いた種類が自動
  */
-const YEAR_PLAN: ('world' | 'survival' | 'arrival')[][] = [
+type PlanItem = 'world' | 'survival' | 'arrival' | 'survival-auto';
+const YEAR_PLAN: PlanItem[][] = [
   ['world', 'survival', 'world', 'survival', 'world'],
   ['world', 'survival', 'world'],
   ['world', 'survival', 'world'],
   ['world', 'survival', 'world'],
-  ['world', 'survival', 'arrival'],
+  ['world', 'survival-auto', 'arrival'],
 ];
 
 /** サバイバルの種類を、4種類が偏らないように並べる（同じ種類が続かない） */
@@ -79,7 +82,7 @@ const survivalOrder = (rng: Rng, count: number): SurvivalCategory[] => {
 const afterCollapseScenes = (collapseAge: number, rng: Rng): Scene[] => {
   const categories = survivalOrder(
     rng,
-    YEAR_PLAN.flat().filter((k) => k === 'survival').length,
+    YEAR_PLAN.flat().filter((k) => k.startsWith('survival')).length,
   );
   let next = 0;
   return YEAR_PLAN.flatMap((kinds, i): Scene[] => {
@@ -87,9 +90,11 @@ const afterCollapseScenes = (collapseAge: number, rng: Rng): Scene[] => {
     const age = collapseAge + i;
     return kinds.map((kind): Scene => {
       if (kind === 'arrival') return { kind, age };
-      if (kind === 'world') return { kind, age, year };
+      // 世界の出来事は、いつも自動で進む
+      if (kind === 'world') return { kind, age, year, auto: true };
       next += 1;
-      return { kind, age, year, category: categories[next - 1] };
+      const survival: Scene = { kind: 'survival', age, year, category: categories[next - 1] };
+      return kind === 'survival-auto' ? { ...survival, auto: true } : survival;
     });
   });
 };
@@ -582,7 +587,27 @@ const resolveDecision = (ctx: Ctx, choice: number): LogEntry => {
   return { age: null, title, choice: picked.label, text: '', notes };
 };
 
-/** 持ち物の問いが残っていればそれを、なければ次の場面を出す */
+const isAutoScene = (scene: Scene | undefined) =>
+  !!scene && 'auto' in scene && scene.auto === true;
+
+/** 自動で進む場面。選択肢も乱数で選び、来歴に「このころの続き」として残す */
+const playAutoScene = (ctx: Ctx, prompt: Prompt) => {
+  const option = prompt.options[ctx.rng.int(0, prompt.options.length - 1)];
+  ctx.state.log.push(
+    resolveOption(ctx, option, {
+      age: prompt.age,
+      title: prompt.title,
+      choice: option.label,
+      text: [prompt.text, option.text].filter(Boolean).join(''),
+      auto: true,
+    }),
+  );
+};
+
+/**
+ * 持ち物の問いが残っていればそれを、なければ次の場面を出す。
+ * 次の場面が自動なら、その場で進めてまた次を探す（自動の出来事で持ち物の問いが生まれることもある）
+ */
 const nextPrompt = (ctx: Ctx) => {
   const { state: s } = ctx;
   // もう問わなくてよくなったもの（捨てて空きができた）は片づける
@@ -601,8 +626,15 @@ const nextPrompt = (ctx: Ctx) => {
   if (isLastScene && s.itemDecisions.length === 0 && spentJ(s.items) > ITEM_BUDGET_J)
     s.itemDecisions.push({ kind: 'settle' });
   const d = s.itemDecisions[0];
-  if (d) s.pending = decisionPrompt(s, d);
-  else goToScene(ctx, s.sceneIndex + 1);
+  if (d) {
+    s.pending = decisionPrompt(s, d);
+    return;
+  }
+  goToScene(ctx, s.sceneIndex + 1);
+  if (s.pending && isAutoScene(s.scenes[s.sceneIndex])) {
+    playAutoScene(ctx, s.pending);
+    nextPrompt(ctx);
+  }
 };
 
 /**
