@@ -74,7 +74,13 @@ const AgePicker = ({
   </div>
 );
 
-export const StartScreen = ({ onStart }: { onStart: (age: number, seed: string) => void }) => {
+export const StartScreen = ({
+  onStart,
+  debug = false,
+}: {
+  onStart: (age: number, seed: string) => void;
+  debug?: boolean;
+}) => {
   const [age, setAge] = useState(12);
   const [seed, setSeed] = useState(randomSeed);
   const [pickerOpen, setPickerOpen] = useState(false);
@@ -82,6 +88,11 @@ export const StartScreen = ({ onStart }: { onStart: (age: number, seed: string) 
     <div className="space-y-6">
       <header className="space-y-2 text-center">
         <p className="text-sm tracking-widest text-emerald-300">LOST RPG ライフパス</p>
+        {debug && (
+          <p className="inline-block rounded bg-amber-500/20 px-2 text-xs text-amber-200">
+            デバッグモード：特技と判定を途中でも表示します
+          </p>
+        )}
         <h1 className="text-3xl font-bold font-serif">崩壊から5年</h1>
         <p className="text-sm text-gray-300 leading-relaxed">
           5年前、隕石と未知の病で大人はみんな死んだ。

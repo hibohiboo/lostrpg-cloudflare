@@ -5,13 +5,27 @@ export interface LifepathParams {
   choices: number[];
 }
 
+/** URL に debug=1 があると、特技・判定など結果までの伏せ札を途中でも見せる */
+export const DEBUG_PARAM = 'debug';
+export const isDebug = (search: URLSearchParams) => search.get(DEBUG_PARAM) === '1';
+export const debugSearch = (debug: boolean) => (debug ? `?${DEBUG_PARAM}=1` : '');
+
+/** 通常のプレイでは伏せる、来歴の注記の中の特技名（傷の部位など） */
+export const maskSpecialties = (note: string): string => {
+  const open = note.indexOf('《');
+  const close = note.indexOf('》に', open);
+  if (open < 0 || close < 0) return note;
+  return maskSpecialties(note.slice(0, open) + note.slice(close + 2));
+};
+
 // シードは遊びの再現用で、秘密ではないので Math.random で足りる
 // eslint-disable-next-line sonarjs/pseudo-random
 export const randomSeed = () => Math.random().toString(36).slice(2, 8);
 
-export const toSearch = ({ age, seed, choices }: LifepathParams) => {
+export const toSearch = ({ age, seed, choices }: LifepathParams, debug = false) => {
   const p = new URLSearchParams({ age: String(age), seed });
   if (choices.length > 0) p.set('c', choices.join(''));
+  if (debug) p.set(DEBUG_PARAM, '1');
   return `?${p.toString()}`;
 };
 
