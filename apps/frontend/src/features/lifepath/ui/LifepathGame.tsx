@@ -71,7 +71,7 @@ export const LifepathGame = () => {
             debug={debug}
           />
         )}
-        {state && result && <ResultScreen state={state} result={result} onRestart={restart} />}
+        {state && result && <ResultScreen state={state} result={result} onRestart={restart} debug={debug} />}
       </div>
     </div>
   );

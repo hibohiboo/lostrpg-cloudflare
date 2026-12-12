@@ -31,10 +31,12 @@ export const ResultScreen = ({
   state,
   result,
   onRestart,
+  debug = false,
 }: {
   state: LifepathState;
   result: LifepathResult;
   onRestart: () => void;
+  debug?: boolean;
 }) => {
   const navigate = useNavigate();
   const [name, setName] = useState('');
@@ -213,7 +215,7 @@ export const ResultScreen = ({
       <button type="button" onClick={onRestart} className="w-full rounded-xl border border-white/30 py-3">
         別の人生をはじめる
       </button>
-      <p className="text-xs text-gray-500 text-center">シード：{state.seed}</p>
+      {debug && <p className="text-xs text-gray-500 text-center">シード：{state.seed}</p>}
     </div>
   );
 };
