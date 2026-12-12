@@ -163,9 +163,10 @@ describe('できあがるキャラクターがルールを守る', () => {
     if (ids.includes('newage')) expect(age).toBeLessThanOrEqual(10);
     // ビッグとチビは同時に取れない
     expect(ids.includes('big') && ids.includes('little')).toBe(false);
-    // 特技は6つ、重複なし、実在
-    expect(r.specialties).toHaveLength(SPECIALTY_COUNT);
-    expect(new Set(r.specialties).size).toBe(SPECIALTY_COUNT);
+    // 特技は6つ（リハビリを取ったら、＜キズ＞の周囲から1つ足して7つ）、重複なし、実在
+    const hasRehab = r.abilities.includes('リハビリ');
+    expect(r.specialties).toHaveLength(SPECIALTY_COUNT + (hasRehab ? 1 : 0));
+    expect(new Set(r.specialties).size).toBe(r.specialties.length);
     r.specialties.forEach((s) => expect(isSpecialty(s)).toBe(true));
     // アビリティはクラス1なら4、クラス2なら3。重複なし。汎用か取得クラスのもの
     expect(r.abilities).toHaveLength(abilityCountFor(ids.length));
@@ -185,9 +186,14 @@ describe('できあがるキャラクターがルールを守る', () => {
     // 武器が前提のアビリティを取ったなら、武器を装備している
     if (r.abilities.some((a) => WEAPON_REQUIRED_ABILITIES.includes(a)))
       expect(character.equipments.some((e) => e.trait.includes('武器'))).toBe(true);
-    // キズモノでも、使用不能の特技（＜キズ＞とその周囲）は1つまでしか持たない
+    // キズモノは使用不能の特技（＜キズ＞とその周囲）を持たない。リハビリで足した特技は周囲のもので、使用可能
     const damaged = character.damagedSpecialties;
-    expect(r.specialties.filter((x) => damaged.includes(x)).length).toBeLessThanOrEqual(1);
+    expect(r.specialties.filter((x) => damaged.includes(x))).toEqual([]);
+    if (hasRehab) {
+      const added = r.specialties[SPECIALTY_COUNT];
+      expect(damagedWithSurroundings(r.woundPart!)).toContain(added);
+      expect(damaged).toEqual(damagedWithSurroundings(r.woundPart!).filter((x) => x !== added));
+    }
     const usable = usableSpecialties(r.specialties, damaged);
     // アビリティの指定特技は、使える特技から数えて、悪くても目標値7で判定できる
     character.abilities.forEach((a) => {
@@ -218,7 +224,9 @@ describe('できあがるキャラクターがルールを守る', () => {
     // キズモノなら部位ダメージが1つ（＜キズ＞）と、その周囲8マスの特技が使用不能。キズモノでなければなし
     if (ids.includes('wounded')) {
       expect(r.character.damagedSpecialties.filter((x) => bodyParts.includes(x))).toEqual([r.woundPart]);
-      expect(r.character.damagedSpecialties).toEqual(damagedWithSurroundings(r.woundPart!));
+      expect(damagedWithSurroundings(r.woundPart!)).toEqual(
+        expect.arrayContaining(r.character.damagedSpecialties),
+      );
     } else expect(r.character.damagedSpecialties).toHaveLength(0);
   });
 });

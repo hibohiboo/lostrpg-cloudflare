@@ -1,4 +1,8 @@
-import { specialties as allSpecialties, damagedWithSurroundings } from '../game-data/speciality';
+import {
+  specialties as allSpecialties,
+  damagedWithSurroundings,
+  surroundingSpecialties,
+} from '../game-data/speciality';
 import {
   abilityGroupOf,
   abilitySpecialtyName,
@@ -15,7 +19,6 @@ import {
   CARRYING_CAPACITY,
   ITEM_BUDGET_J,
   SECOND_CLASS_MIN_POINTS,
-  MAX_DAMAGED_SPECIALTIES,
   SPECIALTY_COUNT,
   YEARS_SINCE_COLLAPSE,
   ABILITY_MAX_TARGET,
@@ -53,17 +56,41 @@ export const decideClasses = (state: LifepathState, rng: Rng): string[] => {
   return [first];
 };
 
-/**
- * 点数の高い6つ。使用不能の特技（＜キズ＞とその周囲）は1つまで
- * （作者指定：1つなら工夫で何とかなるが、2つ以上はおかしい）
- */
+/** 点数の高い6つ。使用不能の特技（＜キズ＞とその周囲）は取らない */
 export const decideSpecialties = (state: LifepathState, rng: Rng, damaged: readonly string[] = []) =>
-  rank(rng, allSpecialties, state.specialtyPoints).reduce<string[]>((acc, name) => {
-    if (acc.length >= SPECIALTY_COUNT) return acc;
-    const damagedOwned = acc.filter((x) => damaged.includes(x)).length;
-    if (damaged.includes(name) && damagedOwned >= MAX_DAMAGED_SPECIALTIES) return acc;
-    return [...acc, name];
-  }, []);
+  rank(
+    rng,
+    allSpecialties.filter((x) => !damaged.includes(x)),
+    state.specialtyPoints,
+  ).slice(0, SPECIALTY_COUNT);
+
+/**
+ * リハビリ（キズモノ）で追加で習得する特技：＜キズ＞の周囲8マスのうち、経験の点数がいちばん高いもの。
+ * 点数のある特技がなければ null（リハビリは取らない）
+ */
+export const rehabSpecialty = (state: LifepathState, woundPart: string, rng: Rng) =>
+  rank(rng, surroundingSpecialties(woundPart), state.specialtyPoints).find(
+    (x) => (state.specialtyPoints[x] ?? 0) > 0,
+  ) ?? null;
+
+/** ＜キズ＞の周囲の特技を1つ追加で習得するキズモノのアビリティ */
+export const REHAB_ABILITY = 'リハビリ';
+
+/**
+ * ＜キズ＞の身体部位と、その周囲8マスの特技は使用不能（ルールブック：部位ダメージ）。6つの特技には取らない。
+ * リハビリ（キズモノ）：周囲の特技を1つ追加で習得し、使用可能にする。周囲に経験があれば取る
+ */
+const decideSpecialtiesWithWound = (state: LifepathState, woundPart: string | null, rng: Rng) => {
+  if (!woundPart) return { specialties: decideSpecialties(state, rng), damaged: [], rehab: null };
+  const allDamaged = damagedWithSurroundings(woundPart);
+  const base = decideSpecialties(state, rng, allDamaged);
+  const rehab = rehabSpecialty(state, woundPart, rng);
+  return {
+    specialties: rehab ? [...base, rehab] : base,
+    damaged: allDamaged.filter((x) => x !== rehab),
+    rehab,
+  };
+};
 
 /** 判定に使える特技（使用不能の特技は、代用判定のもとにもできない） */
 export const usableSpecialties = (specialties: readonly string[], damaged: readonly string[]) =>
@@ -123,6 +150,7 @@ export const decideAbilities = (
   specialties: string[],
   weapon: WeaponChoice | null,
   rng: Rng,
+  { forced = [], excluded = [] }: { forced?: string[]; excluded?: string[] } = {},
 ) => {
   const count = abilityCountFor(classes.length);
   // 指定特技はなるべく習得しているものを。悪くても目標値7（2マス以内）で判定できるものを選ぶ
@@ -136,16 +164,20 @@ export const decideAbilities = (
   const weight = (a: { name: string; specialty: string }) =>
     fit(a) * (1 + (state.abilityPoints[a.name] ?? 0) * 2);
   type AbilityData = NonNullable<ReturnType<typeof abilityGroupOf>>['list'][number];
-  const chosen: AbilityData[] = [];
+  const chosen: AbilityData[] = classes
+    .flatMap((id) => abilityGroupOf(id)?.list ?? [])
+    .filter((a) => forced.includes(a.name));
   const take = (groupIds: string[]) => {
     const ok = groupIds
       .flatMap((id) => abilityGroupOf(id)?.list ?? [])
-      .filter((a) => !chosen.some((c) => c.name === a.name))
+      .filter((a) => !chosen.some((c) => c.name === a.name) && !excluded.includes(a.name))
       .filter((a) => abilityReachable(a, specialties, weapon));
     if (ok.length > 0) chosen.push(weightedPick(rng, ok, weight));
   };
   // 取れるものがあれば、クラスごとに1つはそのクラスのアビリティを取る
-  classes.forEach((id) => take([id]));
+  classes
+    .filter((id) => !chosen.some((c) => abilityGroupOf(id)?.list.some((a) => a.name === c.name)))
+    .forEach((id) => take([id]));
   // 残りは汎用と取得クラスから（汎用には指定特技のないアビリティが多いので尽きない）
   while (chosen.length < count) take(['general', ...classes]);
   return chosen;
@@ -364,14 +396,15 @@ export const buildCharacter = (
   const rng = createRng(hashSeed(`build:${state.seed}#${state.age}:${state.rng}`));
   const classes = decideClasses(state, rng);
   const woundPart = classes.includes('wounded') ? state.woundPart : null;
-  // ＜キズ＞の身体部位と、その周囲8マスの特技は使用不能（ルールブック：部位ダメージ）
-  const damaged = woundPart ? damagedWithSurroundings(woundPart) : [];
-  const specialties = decideSpecialties(state, rng, damaged);
+  const { specialties, damaged, rehab } = decideSpecialtiesWithWound(state, woundPart, rng);
   const usable = usableSpecialties(specialties, damaged);
   const packed = settleAndPack(state, usable);
   // 武器は装備している（いちばん使える）もの
   const weapon = bestWeapon(packed.equipped, usable);
-  const abilities = decideAbilities(state, classes, usable, weapon, rng);
+  const abilities = decideAbilities(state, classes, usable, weapon, rng, {
+    forced: rehab ? [REHAB_ABILITY] : [],
+    excluded: rehab ? [] : [REHAB_ABILITY],
+  });
   const attackWeapon = abilities.some((a) => WEAPON_ABILITIES.includes(a.name)) ? weapon : null;
   const belongings = packed;
   const experiences = state.experiences
