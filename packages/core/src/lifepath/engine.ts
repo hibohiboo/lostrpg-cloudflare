@@ -7,6 +7,7 @@ import {
   MAX_AGE,
   MIN_AGE,
   REPLACEABLE_WEAPONS,
+  SAME_GOAL_WEIGHT,
   WEAPON_SPECIALTY_POINTS,
   WOUND_CLASS_POINTS,
   YEARS_SINCE_COLLAPSE,
@@ -16,6 +17,7 @@ import type {
   AgeRange,
   DrawResult,
   Gain,
+  Goal,
   LifeEvent,
   LifeOption,
   LifepathState,
@@ -343,6 +345,7 @@ export const startLifepath = ({
     pending: null,
     choices: [],
     log: [],
+    stepLogFrom: 0,
     specialtyPoints: {},
     classPoints: {},
     abilityPoints: {},
@@ -361,6 +364,48 @@ export const startLifepath = ({
 export const isFinished = (state: LifepathState) => state.pending === null;
 
 /** 選択肢を選んで1場面すすめる。元の状態は変えない */
+/** 選択肢の結果（判定を含む）を当てはめて、来歴を1行作る */
+const resolveOption = (
+  ctx: Ctx,
+  option: LifeOption,
+  base: Omit<LogEntry, 'notes' | 'text'> & { text?: string },
+): LogEntry => {
+  const { state: s, rng } = ctx;
+  const notes: string[] = [];
+  const entry: LogEntry = { ...base, text: base.text ?? option.text ?? '', notes };
+  applyGain(ctx, option.gain, notes);
+  if (option.check) {
+    const bonus = checkBonus(s.specialtyPoints, option.check.specialties);
+    const dice: [number, number] = [rng.int(1, 6), rng.int(1, 6)];
+    const success = dice[0] + dice[1] + bonus >= option.check.target;
+    const outcome = success ? option.check.success : option.check.failure;
+    entry.roll = { dice, bonus, target: option.check.target, success };
+    entry.text = [entry.text, outcome.text].filter(Boolean).join(' ');
+    applyGain(ctx, outcome.gain, notes);
+  }
+  return entry;
+};
+
+/** 目標の特技（経験点の入る特技と、判定の特技） */
+const goalSpecialties = (g: LifeOption) =>
+  new Set([...Object.keys(g.gain?.specialties ?? {}), ...(g.check?.specialties ?? [])]);
+
+/**
+ * 選んだ目標に近い目標を、その年齢でできるものから選ぶ。
+ * 近さ = 特技の重なり。同じ目標がいちばん選ばれやすい
+ */
+const pickSimilarGoal = (ctx: Ctx, chosen: Goal, age: number): Goal => {
+  const base = goalSpecialties(chosen);
+  const eligible = ctx.data.goals.filter((g) => inAge(g, age));
+  const score = (g: Goal) => {
+    if (g.id === chosen.id) return SAME_GOAL_WEIGHT;
+    return [...goalSpecialties(g)].filter((x) => base.has(x)).length;
+  };
+  const similar = eligible.filter((g) => score(g) > 0);
+  return weightedPick(ctx.rng, similar.length > 0 ? similar : eligible, (g) => score(g) || 1);
+};
+
+/** 選択肢を選んで1場面すすめる。元の状態は変えない */
 export const advance = (
   state: LifepathState,
   choice: number,
@@ -371,28 +416,31 @@ export const advance = (
   const option = prompt.options[choice];
   if (!option) throw new Error(`選択肢 ${choice} はありません`);
   return withCtx(state, data, (ctx) => {
-    const { state: s, rng } = ctx;
-    const notes: string[] = [];
-    const entry: LogEntry = {
-      age: prompt.age,
-      title: prompt.title,
-      choice: option.label,
-      text: option.text ?? '',
-      notes,
-    };
-    if (prompt.draws.length > 0)
-      entry.text = prompt.draws.map((d) => `${d.table}：${d.label}`).join(' / ');
-    applyGain(ctx, option.gain, notes);
-    if (option.check) {
-      const bonus = checkBonus(s.specialtyPoints, option.check.specialties);
-      const dice: [number, number] = [rng.int(1, 6), rng.int(1, 6)];
-      const success = dice[0] + dice[1] + bonus >= option.check.target;
-      const outcome = success ? option.check.success : option.check.failure;
-      entry.roll = { dice, bonus, target: option.check.target, success };
-      entry.text = [entry.text, outcome.text].filter(Boolean).join(' ');
-      applyGain(ctx, outcome.gain, notes);
+    const { state: s } = ctx;
+    s.stepLogFrom = s.log.length;
+    const scene = s.scenes[s.sceneIndex];
+    s.log.push(
+      resolveOption(ctx, option, {
+        age: prompt.age,
+        title: prompt.title,
+        choice: option.label,
+        text:
+          prompt.draws.length > 0
+            ? prompt.draws.map((d) => `${d.table}：${d.label}`).join(' / ')
+            : undefined,
+      }),
+    );
+    // 時期の残りの年は、選んだ目標に近いものを自動で進める
+    if (scene?.kind === 'goal') {
+      Array.from({ length: scene.toAge - scene.fromAge }, (_, i) => scene.fromAge + 1 + i).forEach(
+        (age) => {
+          const goal = pickSimilarGoal(ctx, option as Goal, age);
+          s.log.push(
+            resolveOption(ctx, goal, { age, title: `${age}歳`, choice: goal.label, auto: true }),
+          );
+        },
+      );
     }
-    s.log.push(entry);
     s.choices.push(choice);
     goToScene(ctx, s.sceneIndex + 1);
   });

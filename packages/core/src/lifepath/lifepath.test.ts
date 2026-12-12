@@ -229,6 +229,19 @@ describe('シード固定で再現できる', () => {
   });
 });
 
+describe('崩壊前は時期ごとに1回選び、残りの年は自動で進む', () => {
+  it.each([10, 12, 17, 24])('%i歳：3歳から崩壊の前の年まで1年ずつ来歴に残る', (age) => {
+    const state = autoPlay(age, 'stage');
+    const collapseAge = age - 5;
+    const childhood = state.log.filter((l) => l.age !== null && l.age >= 3 && l.age < collapseAge);
+    expect(childhood.map((l) => l.age)).toEqual(
+      Array.from({ length: collapseAge - 3 }, (_, i) => 3 + i),
+    );
+    const chosen = childhood.filter((l) => !l.auto).length;
+    expect(chosen).toBe(lifepathData.stages.filter((st) => st.minAge < collapseAge).length);
+  });
+});
+
 describe('年齢が低いほど短い', () => {
   it('場面の数は年齢とともに増えるか同じ', () => {
     const counts = ages.map((age) => startLifepath({ age, seed: 'len' }).scenes.length);

@@ -2,7 +2,10 @@ import type { LifepathState, LogEntry } from '@lostrpg/core/lifepath/index';
 
 const LastResult = ({ entry }: { entry: LogEntry }) => (
   <div className="rounded-xl bg-black/30 border border-white/10 p-3 text-sm space-y-1">
-    <p className="text-gray-400 text-xs">{entry.title}</p>
+    <p className="text-gray-400 text-xs">
+      {entry.title}
+      {entry.auto && '（このころの続き）'}
+    </p>
     {entry.choice !== '次へ' && <p className="font-bold">▶ {entry.choice}</p>}
     {entry.roll && (
       <p className={entry.roll.success ? 'text-emerald-300' : 'text-rose-300'}>
@@ -27,7 +30,8 @@ export const PlayScreen = ({
 }) => {
   const prompt = state.pending;
   if (!prompt) return null;
-  const last = state.log[state.log.length - 1];
+  // 直前の1手で増えた来歴（時期の残りの年を自動で進めた分も含む）
+  const lastStep = state.log.slice(state.stepLogFrom);
   const progress = (state.sceneIndex / state.scenes.length) * 100;
   return (
     <div className="space-y-4">
@@ -35,7 +39,13 @@ export const PlayScreen = ({
         <div className="h-full bg-emerald-400 transition-all" style={{ width: `${progress}%` }} />
       </div>
 
-      {last && <LastResult key={state.log.length} entry={last} />}
+      {lastStep.length > 0 && (
+        <div className="space-y-2">
+          {lastStep.map((entry, i) => (
+            <LastResult key={state.stepLogFrom + i} entry={entry} />
+          ))}
+        </div>
+      )}
 
       <section className="space-y-3">
         <h2 className="text-xl font-bold font-serif">{prompt.title}</h2>

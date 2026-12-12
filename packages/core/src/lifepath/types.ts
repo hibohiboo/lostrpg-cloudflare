@@ -124,6 +124,8 @@ export interface LogEntry {
   text: string;
   roll?: { dice: [number, number]; bonus: number; target: number; success: boolean };
   notes: string[];
+  /** 選ばずに自動で進んだ年 */
+  auto?: boolean;
 }
 
 export interface LifepathState {
@@ -135,6 +137,8 @@ export interface LifepathState {
   pending: Prompt | null;
   choices: number[];
   log: LogEntry[];
+  /** 直前の1手で増えた来歴の先頭（画面で「前の結果」を出すため） */
+  stepLogFrom: number;
   specialtyPoints: Record<string, number>;
   classPoints: Record<string, number>;
   abilityPoints: Record<string, number>;
