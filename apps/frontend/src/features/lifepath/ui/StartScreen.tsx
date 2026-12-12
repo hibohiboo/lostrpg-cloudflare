@@ -173,7 +173,7 @@ export const StartScreen = ({
         onClick={() => onStart(age, seed, supplement)}
         className="w-full rounded-2xl bg-emerald-500 py-4 text-lg font-bold text-black active:scale-95 transition disabled:opacity-50"
       >
-        人生をはじめる
+        背景を作成する
       </button>
 
       {pickerOpen && (
