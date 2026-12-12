@@ -130,9 +130,41 @@ describe('データの参照（公式データにない名前を使わない）'
 describe('どの年齢でもイベントが尽きない', () => {
   const inAge = (r: { minAge?: number; maxAge?: number }, a: number) =>
     (r.minAge ?? 0) <= a && a <= (r.maxAge ?? 99);
-  it.each(['food', 'shelter', 'companion', 'danger'])('サバイバル %s は0〜22歳のどこでも起きる', (cat) => {
-    for (let a = 0; a <= 22; a += 1)
-      expect(lifepathData.survival.some((e) => e.category === cat && inAge(e, a)), `${a}歳`).toBe(true);
+  // n年目のサバイバルは、崩壊のときの年齢（0〜19歳）＋(n-1)歳。種類は1人に2回まで出るので、2つ以上ある
+  it.each(['food', 'shelter', 'companion', 'danger'])(
+    'サバイバル %s は、どの年・どの年齢でも（サプリなしで）2つ以上ある',
+    (cat) => {
+      [1, 2, 3, 4, 5].forEach((year) => {
+        for (let a = year - 1; a <= 19 + year - 1; a += 1) {
+          const n = lifepathData.survival.filter(
+            (e) =>
+              e.category === cat &&
+              !e.supplement &&
+              inAge(e, a) &&
+              (e.minYear ?? 1) <= year &&
+              year <= (e.maxYear ?? 5),
+          ).length;
+          expect(n, `${year}年目 ${a}歳`).toBeGreaterThanOrEqual(2);
+        }
+      });
+    },
+  );
+  it('序盤だけの出来事は後半に、後半からの出来事は序盤に起きない', () => {
+    [6, 12, 20].forEach((age) =>
+      seeds.forEach((seed) => {
+        const state = autoPlay(age, seed);
+        state.log
+          .filter((l) => l.title.startsWith('崩壊'))
+          .forEach((l) => {
+            const year = Number(l.title.match(/崩壊(\d)年目/)?.[1]);
+            const e = lifepathData.survival.find((x) => l.title.endsWith(` ${x.title}`) || l.title.endsWith(` ${x.title}（このころの続き）`));
+            if (e) {
+              expect(year, `${e.id} ${l.title}`).toBeGreaterThanOrEqual(e.minYear ?? 1);
+              expect(year, `${e.id} ${l.title}`).toBeLessThanOrEqual(e.maxYear ?? 5);
+            }
+          });
+      }),
+    );
   });
   // 崩壊のとき0〜19歳。n年目は崩壊のときの年齢＋(n-1)歳。その年に起きる世界の出来事の数だけ、違う出来事がある
   it.each([

@@ -280,7 +280,13 @@ const makePrompt = (ctx: Ctx, scene: Scene): Prompt => {
       return { ...p, title: `崩壊${scene.year}年目（${scene.age}歳） ${p.title}` };
     }
     case 'survival': {
-      const pool = data.survival.filter((e) => e.category === scene.category);
+      // 序盤だけの出来事は後半に、後半からの出来事は序盤に起きない
+      const pool = data.survival.filter(
+        (e) =>
+          e.category === scene.category &&
+          (e.minYear ?? 1) <= scene.year &&
+          scene.year <= (e.maxYear ?? YEARS_SINCE_COLLAPSE),
+      );
       const p = eventPrompt(pickEvent(ctx, pool, scene.age), scene.age);
       return { ...p, title: `崩壊${scene.year}年目（${scene.age}歳） ${p.title}` };
     }

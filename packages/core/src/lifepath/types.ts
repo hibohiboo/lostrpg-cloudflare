@@ -78,6 +78,9 @@ export interface WorldEvent extends LifeEvent {
 
 export interface SurvivalEvent extends LifeEvent {
   category: SurvivalCategory;
+  /** 起きてよい崩壊からの年（1〜5）。序盤だけ・後半からの出来事に付ける。なければいつでも */
+  minYear?: number;
+  maxYear?: number;
 }
 
 export type SurvivalCategory = 'food' | 'shelter' | 'companion' | 'danger';
