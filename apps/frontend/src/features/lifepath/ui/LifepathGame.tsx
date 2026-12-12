@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
+import { trackChoice, trackComplete, trackStart } from '../lib/analytics';
 import { debugSearch, fromSearch, isDebug, randomSeed, toSearch } from '../lib/share';
 import { useLifepath } from '../model/useLifepath';
 import { PlayScreen } from './PlayScreen';
@@ -12,6 +13,9 @@ export const LifepathGame = () => {
   const { state, finished, result, start, choose, reset } = useLifepath(fromSearch(searchParams));
   // 「もう一度」のあとも、サプリを利用するかどうかは覚えておく
   const [supplement, setSupplement] = useState(state?.supplement ?? false);
+  // 計測：この画面で遊びはじめた人生だけ完了を送る（共有された URL を開いただけでは送らない）。再描画で二重に送らない
+  const played = useRef(false);
+  const completedKey = useRef<string | null>(null);
 
   // 終わったら URL に人生を書き込む（そのまま共有・再現できる）
   useEffect(() => {
@@ -23,6 +27,14 @@ export const LifepathGame = () => {
       if (`?${searchParams.toString()}` !== next) setSearchParams(next, { replace: true });
     }
   }, [state, finished, searchParams, setSearchParams, debug]);
+
+  useEffect(() => {
+    if (!state || !result || !played.current) return;
+    const key = `${state.seed}:${state.choices.join('')}`;
+    if (completedKey.current === key) return;
+    completedKey.current = key;
+    trackComplete(state, result);
+  }, [state, result]);
 
   useEffect(() => {
     window.scrollTo({ top: 0 });
@@ -40,6 +52,8 @@ export const LifepathGame = () => {
           <StartScreen
             onStart={(age, seed, sup) => {
               setSupplement(sup);
+              played.current = true;
+              trackStart(age);
               start(age, seed, sup);
             }}
             supplement={supplement}
@@ -49,7 +63,10 @@ export const LifepathGame = () => {
         {state && !finished && (
           <PlayScreen
             state={state}
-            onChoose={choose}
+            onChoose={(index) => {
+              trackChoice(state, index);
+              choose(index);
+            }}
             onReroll={() => start(state.age, randomSeed(), state.supplement)}
             debug={debug}
           />

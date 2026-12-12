@@ -1,2 +1,10 @@
 @import '@lostrpg/ui/tailwind.css';
 @source "../../../../packages/ui/**/*.{js,ts,jsx,tsx,mdx}";
+
+/*
+ * 和文の明朝。font-serif は欧文の Georgia が先に来るので、半角数字が Georgia の
+ * 下がる数字（オールドスタイル）になる。和文の見出しはこちらを使う
+ */
+@theme {
+  --font-mincho: 'Hiragino Mincho ProN', 'Yu Mincho', YuMincho, 'Noto Serif JP', serif;
+}
