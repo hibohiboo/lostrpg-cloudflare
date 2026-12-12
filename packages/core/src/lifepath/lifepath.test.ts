@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { classList } from '../game-data/character';
 import { items } from '../game-data/item';
-import { abilityReachable, bestWeapon, buildCharacter, packBelongings, settleBudget } from './build';
+import {
+  abilityReachable,
+  allBelongings,
+  bestWeapon,
+  buildCharacter,
+  packBelongings,
+  settleBudget,
+} from './build';
 import {
   abilityGroupOf,
   findAbility,
@@ -165,7 +172,7 @@ describe('できあがるキャラクターがルールを守る', () => {
     r.abilities.forEach((a) => expect(allowed).toContain(a));
     // 各クラスから1つ以上（そのクラスに、取れるアビリティがあれば）
     const weapon = bestWeapon(
-      [...r.belongings.carried, ...r.belongings.equipped, ...r.belongings.bags.flatMap((b) => b.items)],
+      allBelongings(r.belongings),
       r.specialties,
     );
     ids.forEach((id) => {
@@ -284,7 +291,7 @@ describe('武器攻撃の武器', () => {
     ages.forEach((age) =>
       seeds.forEach((seed) => {
         const r = buildCharacter(autoPlay(age, seed));
-        if (!bestWeapon(r.belongings.carried.concat(r.belongings.equipped, r.belongings.bags.flatMap((b) => b.items)), r.specialties))
+        if (!bestWeapon(allBelongings(r.belongings), r.specialties))
           expect(r.abilities).not.toContain('武器攻撃');
       }),
     );
@@ -292,6 +299,20 @@ describe('武器攻撃の武器', () => {
 });
 
 describe('持ち物', () => {
+  it('装備と片手に持った物は所持限界に数えない（ルールブック）', () => {
+    // バールを片手に装備、もう片方の手にポリタンク、所持品はポリタンク(3)＋棍棒(2)で5
+    const b = packBelongings(['ポリタンク', 'ポリタンク', 'バール', '棍棒']);
+    expect(b.dropped).toEqual([]);
+    expect(b.equipped).toEqual(['バール']);
+    expect(b.held).toEqual(['ポリタンク']);
+    expect(b.carriedWeight).toBe(5);
+  });
+  it('両手の武器を装備すると、ほかの物は手に持てない', () => {
+    const b = packBelongings(['スリング', 'ポリタンク', 'ポリタンク']);
+    expect(b.equipped).toEqual(['スリング']);
+    expect(b.held).toEqual([]);
+    expect(b.dropped).toEqual(['ポリタンク']);
+  });
   it('15Jを超えたら、袋といちばん使える武器を残して15J以内にする', () => {
     const names = ['リュックサック', 'バール', 'ほうちょう', 'ロープ', '火付け道具', '毛布', '棍棒'];
     const { kept, consumed } = settleBudget(names, 'バール', createRng(1));
@@ -306,8 +327,9 @@ describe('持ち物', () => {
       seeds.slice(0, 10).forEach((seed) => {
         const b = buildCharacter(autoPlay(age, seed)).belongings;
         if (b.totalJ < ITEM_BUDGET_J) {
-          const names = [...b.equipped, ...b.carried, ...b.bags.flatMap((x) => x.items), 'ジャーキー'];
-          expect(packBelongings(names).dropped, `${age}歳 ${seed}`).not.toEqual([]);
+          const names = [...allBelongings(b), 'ジャーキー'];
+          const weapon = b.equipped.find((n) => findItem(n)!.trait.includes('武器'));
+          expect(packBelongings(names, weapon).dropped, `${age}歳 ${seed}`).not.toEqual([]);
         }
       }),
     );

@@ -7,6 +7,7 @@ import {
   findClass,
   findItem,
   weaponSpecialties,
+  weaponAttack,
 } from './catalog';
 import { lifepathData, type LifepathData } from './data';
 import { createRng, hashSeed, shuffle, weightedPick, type Rng } from './rng';
@@ -139,10 +140,12 @@ export const decideAbilities = (
 const bagCapacity = (effect: string) => Number(effect.match(/総重量(\d+)/)?.[1] ?? 0);
 
 export interface Belongings {
-  /** 袋に入れずに持つもの（袋そのものも含む） */
+  /** 所持品：袋に入れずに持つもの（袋そのものも含む）。所持限界まで */
   carried: string[];
   /** 装備しているもの（所持限界に数えない） */
   equipped: string[];
+  /** 片手に持っているもの（装備の代わりに1つずつ。所持限界に数えない） */
+  held: string[];
   bags: { name: string; capacity: number; items: string[] }[];
   totalJ: number;
   carriedWeight: number;
@@ -178,20 +181,62 @@ export const settleBudget = (names: readonly string[], keepWeapon: string | null
   return { kept, consumed };
 };
 
+const HAND_AREAS = ['片手', '両手'];
+const BODY_AREAS = ['頭部', '胴部', '腕部', '脚部'];
+
 /**
- * 持ち物をまとめる。15Jに足りない分はジャーキーにする（ルールブック：使いきらなかった分はジャーキー。作者指定：食料も集まった）。
+ * 装備するものを決める（ルールブック：装備の重量は所持限界から無視。同じ部位に1つ）。
+ * 武器は1つ（preferredWeapon か、いちばん攻撃力の高いもの）。防具などは頭部・胴部・腕部・脚部に1つずつ。
+ * 残った手の数も返す（片手には装備の代わりに、任意のアイテムを1つ持てる）
+ */
+const chooseEquipment = (names: readonly string[], preferredWeapon?: string | null) => {
+  const weapons = names.filter((n) => findItem(n)!.trait.includes('武器') && HAND_AREAS.includes(findItem(n)!.area));
+  const strongest = [...weapons].sort((x, y) => (weaponAttack(y) ?? 0) - (weaponAttack(x) ?? 0))[0];
+  const weapon = preferredWeapon && weapons.includes(preferredWeapon) ? preferredWeapon : strongest;
+  const equipped: string[] = weapon ? [weapon] : [];
+  const usedAreas = new Set<string>();
+  names.forEach((n) => {
+    const item = findItem(n)!;
+    if (n === weapon || item.type !== '装備' || !BODY_AREAS.includes(item.area) || usedAreas.has(item.area)) return;
+    usedAreas.add(item.area);
+    equipped.push(n);
+  });
+  const handsUsed = { 両手: 2, 片手: 1 }[weapon ? findItem(weapon)!.area : ''] ?? 0;
+  const hands = 2 - handsUsed;
+  return { equipped, hands };
+};
+
+const weightOf = (names: readonly string[]) => names.reduce((acc, n) => acc + findItem(n)!.weight, 0);
+const heaviestNonBag = (names: readonly string[], bagNames: readonly string[]) =>
+  names
+    .filter((n) => !bagNames.includes(n))
+    .sort((x, y) => findItem(y)!.weight - findItem(x)!.weight)[0];
+
+/** 1つずつ外す（同じ物を2つ持っていたら1つだけ） */
+const without = (items: readonly string[], names: readonly string[]) =>
+  names.reduce<string[]>((acc, name) => {
+    const i = acc.indexOf(name);
+    return i < 0 ? acc : [...acc.slice(0, i), ...acc.slice(i + 1)];
+  }, [...items]);
+
+/**
+ * 持ち物をルールブックどおりに持つ。
+ * 装備と片手に持った物、袋の中身（袋の容量まで）は所持限界に数えない。残り（袋そのものを含む）が所持品で、所持限界（5）まで。
+ * 15Jに足りない分はジャーキーにする（ルールブック：使いきらなかった分はジャーキー。作者指定：食料も集まった）。重さの許すかぎり。
  * 入りきらない物は後に手に入れた物から外す（ライフパスでは手に入れるときに選ばせるので、ここでは起きない）。
  */
-export const packBelongings = (names: string[]): Belongings => {
+export const packBelongings = (names: readonly string[], preferredWeapon?: string | null): Belongings => {
   const list = [...names];
   const dropped: string[] = [];
   const pack = (items: string[]) => {
-    const bags = items
+    const { equipped, hands } = chooseEquipment(items, preferredWeapon);
+    const rest = without(items, equipped);
+    const bags = rest
       .map((n) => findItem(n)!)
       .filter((i) => i.trait.includes('袋') && bagCapacity(i.effect) > 0)
       .map((i) => ({ name: i.name, capacity: bagCapacity(i.effect), items: [] as string[], used: 0 }));
-    const carried: string[] = [];
-    items.forEach((n) => {
+    let carried: string[] = [];
+    rest.forEach((n) => {
       const item = findItem(n)!;
       const isBagItself = bags.some((b) => b.name === n);
       const bag =
@@ -203,16 +248,25 @@ export const packBelongings = (names: string[]): Belongings => {
         bag.used += item.weight;
       } else carried.push(n);
     });
-    const carriedWeight = carried.reduce((s, n) => s + findItem(n)!.weight, 0);
-    return { bags, carried, carriedWeight };
+    // 所持限界を超えるときだけ、空いている手に重い物から持つ（袋は手に持たない）
+    const bagNames = bags.map((b) => b.name);
+    const held: string[] = [];
+    Array.from({ length: hands }).forEach(() => {
+      if (weightOf(carried) <= CARRYING_CAPACITY) return;
+      const heaviest = heaviestNonBag(carried, bagNames);
+      if (!heaviest) return;
+      held.push(heaviest);
+      carried = without(carried, [heaviest]);
+    });
+    return { bags, carried, equipped, held, carriedWeight: weightOf(carried) };
   };
   let packed = pack(list);
   while (packed.carriedWeight > CARRYING_CAPACITY && list.length > 0) {
     dropped.push(list.pop()!);
     packed = pack(list);
   }
-  // 予算の残りでジャーキー
-  const spent = list.reduce((s, n) => s + findItem(n)!.j, 0);
+  // 価値が15Jに足りない分をジャーキーで埋める（重さの許すかぎり）
+  const spent = list.reduce((acc, n) => acc + findItem(n)!.j, 0);
   let budget = ITEM_BUDGET_J - spent;
   let food = 0;
   while (budget > 0) {
@@ -225,9 +279,10 @@ export const packBelongings = (names: string[]): Belongings => {
   }
   return {
     carried: packed.carried,
-    equipped: [],
+    equipped: packed.equipped,
+    held: packed.held,
     bags: packed.bags.map(({ name, capacity, items }) => ({ name, capacity, items })),
-    totalJ: list.reduce((s, n) => s + findItem(n)!.j, 0),
+    totalJ: list.reduce((acc, n) => acc + findItem(n)!.j, 0),
     carriedWeight: packed.carriedWeight,
     dropped,
     consumed: [],
@@ -235,27 +290,13 @@ export const packBelongings = (names: string[]): Belongings => {
   };
 };
 
-/** 持ち物から1つ取り出して装備する。袋の中より手に持っているほうから先に取る */
-export const equipItem = (b: Belongings, name: string): Belongings => {
-  const fromCarried = b.carried.indexOf(name);
-  if (fromCarried !== -1) {
-    const carried = b.carried.filter((_, i) => i !== fromCarried);
-    return {
-      ...b,
-      carried,
-      equipped: [...b.equipped, name],
-      carriedWeight: carried.reduce((s, n) => s + findItem(n)!.weight, 0),
-    };
-  }
-  const bagIndex = b.bags.findIndex((bag) => bag.items.includes(name));
-  if (bagIndex === -1) throw new Error(`${name}を持っていません`);
-  const bags = b.bags.map((bag, i) => {
-    if (i !== bagIndex) return bag;
-    const at = bag.items.indexOf(name);
-    return { ...bag, items: bag.items.filter((_, j) => j !== at) };
-  });
-  return { ...b, bags, equipped: [...b.equipped, name] };
-};
+/** 持っている物すべての名前 */
+export const allBelongings = (b: Belongings) => [
+  ...b.equipped,
+  ...b.held,
+  ...b.carried,
+  ...b.bags.flatMap((x) => x.items),
+];
 
 /** 同じ名前をまとめて、キャラクターシートのアイテム欄の形にする */
 const toItems = (names: string[], prefix: string): CharacterItem[] => {
@@ -276,7 +317,11 @@ const settleAndPack = (state: LifepathState, specialties: readonly string[]): Be
     weapon ? weapon.name : null,
     createRng(hashSeed(`budget:${state.seed}#${state.age}`)),
   );
-  return { ...packBelongings(settled.kept), consumed: [...state.consumed, ...settled.consumed] };
+  // 残した武器を装備する
+  return {
+    ...packBelongings(settled.kept, weapon ? weapon.name : null),
+    consumed: [...state.consumed, ...settled.consumed],
+  };
 };
 
 /** 最後に15Jに足りない分を食料で埋めたことを来歴に書く（なくなった物は来歴の「キャンプの生活」にある） */
@@ -306,15 +351,11 @@ export const buildCharacter = (
   const classes = decideClasses(state, rng);
   const specialties = decideSpecialties(state, rng);
   const packed = settleAndPack(state, specialties);
-  const weapon = bestWeapon(
-    [...packed.carried, ...packed.bags.flatMap((b) => b.items)],
-    specialties,
-  );
+  // 武器は装備している（いちばん使える）もの
+  const weapon = bestWeapon(packed.equipped, specialties);
   const abilities = decideAbilities(state, classes, specialties, weapon, rng);
-  // 武器が前提のアビリティを取ったら、その武器を装備する
-  const needsWeapon = abilities.some((a) => WEAPON_REQUIRED_ABILITIES.includes(a.name));
   const attackWeapon = abilities.some((a) => WEAPON_ABILITIES.includes(a.name)) ? weapon : null;
-  const belongings = needsWeapon && weapon ? equipItem(packed, weapon.name) : packed;
+  const belongings = packed;
   const woundPart = classes.includes('wounded') ? state.woundPart : null;
   const experiences = state.experiences
     .map((d) => data.experiences.find((e) => e.d66 === d))
@@ -351,10 +392,14 @@ export const buildCharacter = (
     gaps: [],
     bags,
     items: toItems(belongings.carried, 'lp-item'),
-    equipments: belongings.equipped.map((n, i) => ({
+    // 片手に持った物は、キャラシートでは部位「片手」の装備として書く（所持限界に数えないため）
+    equipments: [
+      ...belongings.equipped.map((n) => ({ name: n, area: findItem(n)!.area })),
+      ...belongings.held.map((n) => ({ name: n, area: '片手' })),
+    ].map(({ name: n, area }, i) => ({
       id: `lp-equipment-${i + 1}`,
       ...findItem(n)!,
-      equipedArea: findItem(n)!.area,
+      equipedArea: area,
     })),
     staminaBase: 5,
     stamina: 10,

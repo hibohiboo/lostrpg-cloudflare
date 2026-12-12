@@ -245,9 +245,14 @@ const carriedWeightText = (items: string[]) => {
   const b = packBelongings(items);
   const bags = b.bags.map((bag) => {
     const used = bag.items.reduce((acc, n) => acc + (findItem(n)?.weight ?? 0), 0);
-    return `${bag.name} ${used}／${bag.capacity}`;
+    return `${bag.name}の中 ${used}／${bag.capacity}`;
   });
-  return [`手に持つ重さ ${b.carriedWeight}／${CARRYING_CAPACITY}`, ...bags].join('・');
+  return [
+    `所持品の重さ ${b.carriedWeight}／${CARRYING_CAPACITY}`,
+    ...bags,
+    ...(b.equipped.length > 0 ? [`装備：${b.equipped.join('、')}`] : []),
+    ...(b.held.length > 0 ? [`片手に持つ：${b.held.join('、')}`] : []),
+  ].join('・');
 };
 
 const addPoints = (base: Record<string, number>, src?: Record<string, number>) =>

@@ -146,14 +146,20 @@ export const ResultScreen = ({
       </Section>
 
       <Section title={`持ち物（${result.belongings.totalJ}J分）`}>
-        <ul className="text-sm space-y-1">
+        {result.belongings.equipped.length > 0 && (
+          <p className="text-sm">装備：{result.belongings.equipped.join('、')}</p>
+        )}
+        {result.belongings.held.length > 0 && (
+          <p className="text-sm">片手に持つ：{result.belongings.held.join('、')}</p>
+        )}
+        <p className="text-sm text-gray-400">
+          所持品（重さ{result.belongings.carriedWeight}／{character.carryingCapacity}）
+        </p>
+        <ul className="text-sm space-y-1 pl-4">
           {character.items.map((i) => (
             <li key={i.id}>{itemLine(i)}</li>
           ))}
         </ul>
-        {character.equipments.length > 0 && (
-          <p className="text-sm">装備：{character.equipments.map((e) => e.name).join('、')}</p>
-        )}
         {character.bags.map((b) => (
           <div key={b.id} className="text-sm">
             <p className="text-gray-400">{b.name}の中（容量{b.capacity}）</p>

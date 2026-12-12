@@ -6,6 +6,7 @@
 import { classList } from '../src/game-data/character';
 import {
   abilitySpecialtyName,
+  allBelongings,
   autoPlay,
   buildCharacter,
   MAX_AGE,
@@ -43,7 +44,7 @@ for (let i = 0; i < runs; i += 1) {
       inc('アビリティの指定特技の目標値', `目標値${r.attackWeapon.target}`);
   });
   r.experiences.forEach((e) => inc('経験表', e.name));
-  const allItems = [...r.belongings.carried, ...r.belongings.bags.flatMap((b) => b.items)];
+  const allItems = allBelongings(r.belongings);
   new Set(allItems).forEach((n) => inc('持ち物（持っている人）', n));
   // 一度でも手に入れた武器（持ち替えで手放したものも含む）
   const gotten = new Set(
