@@ -33,6 +33,8 @@ import type {
 } from './types';
 
 const NEXT_LABEL = '次へ';
+/** 生まれの抽選表のうち、個性の表のID（個性に合わせた出来事に使う） */
+const TALENT_TABLE_ID = 'talent';
 const SURVIVAL_CATEGORIES: SurvivalCategory[] = [
   'food',
   'shelter',
@@ -174,8 +176,10 @@ interface Ctx {
   data: LifepathData;
 }
 
-/** サプリの出来事・目標は、サプリを利用するときだけ */
-const usable = (ctx: Ctx, r: AgeRange) => !r.supplement || ctx.state.supplement;
+/** サプリの出来事・目標は、サプリを利用するときだけ。個性の出来事は、その個性の子にだけ */
+const usable = (ctx: Ctx, r: AgeRange) =>
+  (!r.supplement || ctx.state.supplement) &&
+  (!r.talents || r.talents.includes(ctx.state.talent ?? ''));
 
 const pickEvent = (
   ctx: Ctx,
@@ -206,8 +210,10 @@ const drawPrompt = (
   text: string,
 ): Prompt => {
   const picked = tables.map((table) => {
-    const item = weightedPick(ctx.rng, table.entries, (x) => x.p);
+    const entries = table.entries.filter((x) => usable(ctx, x));
+    const item = weightedPick(ctx.rng, entries, (x) => x.p);
     ctx.state.origin[table.id] = item.label;
+    if (table.id === TALENT_TABLE_ID) ctx.state.talent = item.id;
     const draw: DrawResult = {
       table: table.title,
       label: item.label,
@@ -280,10 +286,11 @@ const makePrompt = (ctx: Ctx, scene: Scene): Prompt => {
       return { ...p, title: `崩壊${scene.year}年目（${scene.age}歳） ${p.title}` };
     }
     case 'survival': {
-      // 序盤だけの出来事は後半に、後半からの出来事は序盤に起きない
+      // 序盤だけの出来事は後半に、後半からの出来事は序盤に起きない。
+      // 個性の出来事は1つずつしかないので、サバイバルの種類を問わず候補に入れる
       const pool = data.survival.filter(
         (e) =>
-          e.category === scene.category &&
+          (e.category === scene.category || !!e.talents) &&
           (e.minYear ?? 1) <= scene.year &&
           scene.year <= (e.maxYear ?? YEARS_SINCE_COLLAPSE),
       );
@@ -461,6 +468,7 @@ export const startLifepath = ({
     woundPart: null,
     usedEvents: [],
     origin: {},
+    talent: null,
     supplement,
     animal: false,
   };

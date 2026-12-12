@@ -1572,5 +1572,378 @@
         }
       }
     ]
+  },
+  {
+    "id": "tw1-big",
+    "year": 1,
+    "title": "大人と間違えられて",
+    "talents": [
+      "big"
+    ],
+    "weight": 3,
+    "minAge": 4,
+    "text": "背の高いあなたを、小さな子たちは大人だと思って駆け寄ってきた。違うと分かっても、手を離さなかった。",
+    "options": [
+      {
+        "label": "手をつないで歩いた",
+        "text": "その日から、あなたの後ろにはいつも誰かがいた。",
+        "gain": {
+          "specialties": {
+            "受ける": 1
+          },
+          "classes": {
+            "big": 1,
+            "mama": 1
+          }
+        }
+      },
+      {
+        "label": "大人のふりをした",
+        "text": "低い声で「大丈夫」と言ってみた。",
+        "gain": {
+          "specialties": {
+            "伝える": 1
+          },
+          "classes": {
+            "big": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "tw2-little",
+    "year": 2,
+    "title": "見つからない子",
+    "talents": [
+      "little"
+    ],
+    "weight": 3,
+    "minAge": 4,
+    "text": "略奪者の集団が通り過ぎていった。隠れていたあなたの頭の上を、何本もの足がまたいでいった。",
+    "options": [
+      {
+        "label": "息を殺した",
+        "text": "誰も、あなたに気づかなかった。",
+        "gain": {
+          "specialties": {
+            "隠れる": 1
+          },
+          "classes": {
+            "little": 1
+          }
+        }
+      },
+      {
+        "label": "あとをつけた",
+        "text": "小さな体は、物陰から物陰へ滑り込んだ。",
+        "gain": {
+          "specialties": {
+            "追跡": 1
+          },
+          "classes": {
+            "little": 1,
+            "scout": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "tw1-coward",
+    "year": 1,
+    "title": "最初の夜",
+    "talents": [
+      "coward"
+    ],
+    "weight": 3,
+    "minAge": 4,
+    "text": "大人のいない最初の夜。暗闇の中で、何もかもが恐ろしかった。",
+    "options": [
+      {
+        "label": "毛布をかぶって朝を待った",
+        "text": "朝日が、こんなにありがたいものだとは知らなかった。",
+        "gain": {
+          "specialties": {
+            "待つ": 1
+          },
+          "classes": {
+            "little": 1
+          }
+        }
+      },
+      {
+        "label": "物音に耳をすませた",
+        "text": "怖いからこそ、どんな音も聞き逃さなかった。",
+        "gain": {
+          "specialties": {
+            "聴く": 1
+          },
+          "classes": {
+            "scout": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "tw2-glutton",
+    "year": 2,
+    "title": "食べものの夢",
+    "talents": [
+      "glutton"
+    ],
+    "weight": 3,
+    "minAge": 4,
+    "text": "毎晩、ケーキとハンバーグの夢を見た。目が覚めると、お腹が鳴っていた。",
+    "options": [
+      {
+        "label": "食べられる草を覚えた",
+        "text": "夢のごちそうには遠いが、腹は満ちた。",
+        "gain": {
+          "specialties": {
+            "鑑定": 1
+          },
+          "classes": {
+            "hunter": 1
+          }
+        }
+      },
+      {
+        "label": "夢の味を料理で真似した",
+        "text": "似ても似つかなかった。",
+        "gain": {
+          "specialties": {
+            "料理": 1
+          },
+          "classes": {
+            "mama": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "tw3-bookworm",
+    "year": 3,
+    "title": "最後の一冊",
+    "talents": [
+      "bookworm"
+    ],
+    "weight": 3,
+    "minAge": 6,
+    "text": "持ち歩いていた本を、何度も読み返した。もう、表紙の文字もかすれている。",
+    "options": [
+      {
+        "label": "暗記した",
+        "text": "もう本がなくても、一字一句言える。",
+        "gain": {
+          "specialties": {
+            "考える": 1
+          },
+          "classes": {
+            "professor": 1
+          }
+        }
+      },
+      {
+        "label": "年下の子に読み聞かせた",
+        "text": "字を覚えた子もいた。",
+        "gain": {
+          "specialties": {
+            "伝える": 1
+          },
+          "classes": {
+            "hope": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "tw3-dreamer",
+    "year": 3,
+    "title": "不思議な夢",
+    "talents": [
+      "dreamer"
+    ],
+    "weight": 3,
+    "minAge": 4,
+    "text": "空がひび割れて、向こう側から光がこぼれる夢を見た。目が覚めても、その光が見える気がした。",
+    "options": [
+      {
+        "label": "夢のことを書きとめた",
+        "text": "誰にも見せないノートが、少しずつ厚くなっていった。",
+        "gain": {
+          "specialties": {
+            "閃く": 1
+          },
+          "classes": {
+            "newage": 1
+          }
+        }
+      },
+      {
+        "label": "みんなに話した",
+        "text": "「変なの」と笑われたが、ひとりだけ真剣に聞いてくれた。",
+        "gain": {
+          "specialties": {
+            "伝える": 1
+          },
+          "experiences": [
+            "44"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "tw4-loud",
+    "year": 4,
+    "title": "合図の声",
+    "talents": [
+      "loud"
+    ],
+    "weight": 3,
+    "minAge": 4,
+    "text": "見張りの合図は、いつのまにかあなたの役目になっていた。あなたの声なら、森の端まで届く。",
+    "options": [
+      {
+        "label": "合図を決めた",
+        "text": "短く二回は危険、長く一回は集合。",
+        "gain": {
+          "specialties": {
+            "叫ぶ": 1
+          },
+          "classes": {
+            "scout": 1
+          }
+        }
+      },
+      {
+        "label": "歌で知らせた",
+        "text": "仲間だけに分かる歌を作った。",
+        "gain": {
+          "specialties": {
+            "歌う": 1
+          },
+          "classes": {
+            "hope": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "tw4-artist",
+    "year": 4,
+    "title": "色のない世界",
+    "talents": [
+      "artist"
+    ],
+    "weight": 3,
+    "minAge": 4,
+    "text": "絵の具はもう手に入らない。それでもあなたは、炭と土と草の汁で描き続けた。",
+    "options": [
+      {
+        "label": "色を作った",
+        "text": "赤い土、黄色い花、青い実。",
+        "gain": {
+          "specialties": {
+            "作る": 1
+          },
+          "classes": {
+            "worker": 1
+          }
+        }
+      },
+      {
+        "label": "仲間の顔を描いた",
+        "text": "描いた顔は、どれも笑っていた。",
+        "gain": {
+          "specialties": {
+            "見つける": 1
+          },
+          "experiences": [
+            "14"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "tw2-animal",
+    "year": 2,
+    "title": "戻ってきた動物たち",
+    "talents": [
+      "animal"
+    ],
+    "weight": 3,
+    "minAge": 4,
+    "text": "人のいなくなった町に、動物たちが戻ってきた。シカ、イノシシ、サル。あなたは、その足跡を見分けられるようになった。",
+    "options": [
+      {
+        "label": "足跡を覚えた",
+        "text": "どこに何がいるか、すぐに分かった。",
+        "gain": {
+          "specialties": {
+            "追跡": 1
+          },
+          "classes": {
+            "hunter": 1
+          }
+        }
+      },
+      {
+        "label": "遠くから眺めた",
+        "text": "動物たちは、人間がいなくなったことを喜んでいるようだった。",
+        "gain": {
+          "specialties": {
+            "待つ": 1
+          },
+          "classes": {
+            "tamer": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "tw2-seer",
+    "year": 2,
+    "title": "ささやき",
+    "talents": [
+      "seer"
+    ],
+    "weight": 3,
+    "minAge": 4,
+    "supplement": true,
+    "text": "夜になると、誰もいないはずの場所から、ささやき声が聞こえる。あなたにだけ。",
+    "options": [
+      {
+        "label": "耳を傾けた",
+        "text": "声は、明日の天気を言い当てた。",
+        "gain": {
+          "specialties": {
+            "予感": 1
+          },
+          "classes": {
+            "sherman": 2
+          }
+        }
+      },
+      {
+        "label": "耳をふさいだ",
+        "text": "それでも、声はやまなかった。",
+        "gain": {
+          "specialties": {
+            "耐える": 1
+          },
+          "classes": {
+            "sherman": 1
+          }
+        }
+      }
+    ]
   }
 ]

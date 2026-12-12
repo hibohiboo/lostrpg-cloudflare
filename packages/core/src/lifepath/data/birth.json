@@ -9,7 +9,11 @@
       { "id": "farm", "label": "農村", "text": "田んぼと畑に囲まれた村に生まれた。", "p": 10, "gain": { "specialties": { "耐える": 1, "料理": 1 }, "classes": { "hunter": 1 } } },
       { "id": "coast", "label": "海辺の町", "text": "潮の匂いのする港町に生まれた。", "p": 6, "gain": { "specialties": { "泳ぐ": 2 }, "classes": { "hunter": 1 } } },
       { "id": "mountain", "label": "山あいの集落", "text": "山に抱かれた小さな集落に生まれた。", "p": 3, "gain": { "specialties": { "追跡": 1, "歩く": 1 }, "classes": { "hunter": 2 } } },
-      { "id": "island", "label": "離島", "text": "船でしか行けない島に生まれた。", "p": 1, "gain": { "specialties": { "泳ぐ": 1, "待つ": 1 }, "experiences": ["22"] } }
+      { "id": "island", "label": "離島", "text": "船でしか行けない島に生まれた。", "p": 1, "gain": { "specialties": { "泳ぐ": 1, "待つ": 1 }, "experiences": ["22"] } },
+      { "id": "danchi", "label": "古い団地", "text": "同じ顔の棟が並ぶ団地に生まれた。階段と屋上が遊び場だった。", "p": 6, "gain": { "specialties": { "跳ぶ": 1, "隠れる": 1 }, "classes": { "little": 1 } } },
+      { "id": "onsen", "label": "温泉街", "text": "湯けむりの立つ温泉街に生まれた。観光客の話を聞くのが好きだった。", "p": 3, "gain": { "specialties": { "休む": 1, "伝える": 1 } } },
+      { "id": "factory", "label": "工場の町", "text": "煙突と倉庫の並ぶ町に生まれた。機械の音を子守唄に育った。", "p": 4, "gain": { "specialties": { "機械": 1, "聴く": 1 }, "classes": { "worker": 1 } } },
+      { "id": "snow", "label": "雪国", "text": "冬になると家が雪に埋もれる町に生まれた。寒さには強かった。", "p": 3, "gain": { "specialties": { "耐える": 1, "歩く": 1 }, "classes": { "big": 1 } } }
     ]
   },
   {
@@ -24,22 +28,47 @@
       { "id": "move", "label": "転勤の多い家", "text": "引っ越しばかりで、すぐに新しい土地に馴染む術を覚えた。", "p": 8, "gain": { "specialties": { "地理": 1 }, "classes": { "scout": 1 } } },
       { "id": "facility", "label": "施設", "text": "たくさんの兄弟のいる施設で育った。", "p": 7, "gain": { "specialties": { "伝える": 1 }, "classes": { "hope": 1 } } },
       { "id": "lab", "label": "研究者の家", "text": "家にはわけのわからない本と機械が積まれていた。", "p": 3, "gain": { "specialties": { "科学": 1 }, "classes": { "professor": 2 } } },
-      { "id": "sdf", "label": "自衛官の家", "text": "朝はラッパのような目覚ましで起こされた。", "p": 2, "gain": { "specialties": { "休まない": 1 }, "classes": { "fighter": 2 } } }
+      { "id": "sdf", "label": "自衛官の家", "text": "朝はラッパのような目覚ましで起こされた。", "p": 2, "gain": { "specialties": { "休まない": 1 }, "classes": { "fighter": 2 } } },
+      { "id": "temple", "label": "寺の家", "text": "朝晩のお経を聞いて育った。墓地も怖くなかった。", "p": 5, "gain": { "specialties": { "待つ": 1 }, "classes": { "sherman": 2, "hope": 1 } } },
+      { "id": "doctor", "label": "医者の家", "text": "消毒液の匂いのする家だった。包帯の巻き方は、遊びで覚えた。", "p": 4, "gain": { "specialties": { "手当": 1 }, "classes": { "mama": 1, "professor": 1 } } },
+      { "id": "fisher", "label": "漁師の家", "text": "夜明け前に船を出す親の背中を見て育った。", "p": 4, "gain": { "specialties": { "泳ぐ": 1 }, "classes": { "hunter": 1, "big": 1 } } },
+      { "id": "remarried", "label": "新しい家族", "text": "ある日、知らない兄弟ができた。ぎこちない食卓にも、だんだん慣れた。", "p": 5, "gain": { "specialties": { "伝える": 1 }, "classes": { "hope": 1, "mama": 1 }, "experiences": ["13"] } }
     ]
   },
   {
     "id": "talent",
     "title": "個性",
     "entries": [
-      { "id": "big", "label": "体が大きい", "text": "クラスでいちばん背が高かった。", "p": 12, "gain": { "specialties": { "受ける": 1 }, "classes": { "big": 3 } } },
-      { "id": "little", "label": "体が小さい", "text": "いつも前から数えたほうが早かった。", "p": 12, "gain": { "specialties": { "隠れる": 1 }, "classes": { "little": 3 } } },
-      { "id": "worker", "label": "手先が器用", "text": "壊れたおもちゃを直すのが好きだった。", "p": 12, "gain": { "specialties": { "作る": 1 }, "classes": { "worker": 3 } } },
-      { "id": "professor", "label": "物知り", "text": "なんでも知りたがった。", "p": 12, "gain": { "specialties": { "雑学": 1 }, "classes": { "professor": 3 } } },
-      { "id": "fighter", "label": "運動神経がいい", "text": "かけっこでは誰にも負けなかった。", "p": 12, "gain": { "specialties": { "走る": 1 }, "classes": { "fighter": 3 } } },
-      { "id": "scout", "label": "目ざとい", "text": "なくし物を見つけるのが得意だった。", "p": 12, "gain": { "specialties": { "見つける": 1 }, "classes": { "scout": 3 } } },
-      { "id": "hunter", "label": "狙いが正確", "text": "石投げで缶を倒すのが上手かった。", "p": 10, "gain": { "specialties": { "投げる": 1 }, "classes": { "hunter": 3 } } },
-      { "id": "mama", "label": "世話好き", "text": "泣いている子を放っておけなかった。", "p": 10, "gain": { "specialties": { "手当": 1 }, "classes": { "mama": 3 } } },
-      { "id": "hope", "label": "まわりを明るくする", "text": "いるだけでその場が明るくなった。", "p": 8, "gain": { "specialties": { "歌う": 1 }, "classes": { "hope": 3 } } }
+      { "id": "big", "label": "体が大きい", "text": "クラスでいちばん背が高かった。", "p": 6, "gain": { "specialties": { "受ける": 1 }, "classes": { "big": 3 } } },
+      { "id": "little", "label": "体が小さい", "text": "いつも前から数えたほうが早かった。", "p": 6, "gain": { "specialties": { "隠れる": 1 }, "classes": { "little": 3 } } },
+      { "id": "worker", "label": "手先が器用", "text": "壊れたおもちゃを直すのが好きだった。", "p": 6, "gain": { "specialties": { "作る": 1 }, "classes": { "worker": 3 } } },
+      { "id": "professor", "label": "物知り", "text": "なんでも知りたがった。", "p": 6, "gain": { "specialties": { "雑学": 1 }, "classes": { "professor": 3 } } },
+      { "id": "fighter", "label": "運動神経がいい", "text": "かけっこでは誰にも負けなかった。", "p": 6, "gain": { "specialties": { "走る": 1 }, "classes": { "fighter": 3 } } },
+      { "id": "scout", "label": "目ざとい", "text": "なくし物を見つけるのが得意だった。", "p": 6, "gain": { "specialties": { "見つける": 1 }, "classes": { "scout": 3 } } },
+      { "id": "hunter", "label": "狙いが正確", "text": "石投げで缶を倒すのが上手かった。", "p": 5, "gain": { "specialties": { "投げる": 1 }, "classes": { "hunter": 3 } } },
+      { "id": "mama", "label": "世話好き", "text": "泣いている子を放っておけなかった。", "p": 5, "gain": { "specialties": { "手当": 1 }, "classes": { "mama": 3 } } },
+      { "id": "hope", "label": "まわりを明るくする", "text": "いるだけでその場が明るくなった。", "p": 4, "gain": { "specialties": { "歌う": 1 }, "classes": { "hope": 3 } } },
+      { "id": "loud", "label": "声が大きい", "text": "「静かに」と言われるのが毎日の仕事だった。", "p": 4, "gain": { "specialties": { "叫ぶ": 1 }, "classes": { "hope": 1, "fighter": 1, "scout": 1 } } },
+      { "id": "coward", "label": "怖がり", "text": "暗いところと大きな音が苦手で、いつも誰かの後ろにいた。", "p": 4, "gain": { "specialties": { "予感": 1 }, "classes": { "scout": 2, "little": 1 } } },
+      { "id": "stubborn", "label": "負けず嫌い", "text": "じゃんけんで負けても、勝つまでやめなかった。", "p": 4, "gain": { "specialties": { "耐える": 1 }, "classes": { "fighter": 2, "big": 1 } } },
+      { "id": "animal", "label": "動物好き", "text": "野良猫の名前を、近所でいちばんたくさん知っていた。", "p": 4, "gain": { "specialties": { "追跡": 1 }, "classes": { "hunter": 2, "tamer": 2 } } },
+      { "id": "climber", "label": "木登りが得意", "text": "気づくといつも、高いところにいた。", "p": 4, "gain": { "specialties": { "跳ぶ": 1 }, "classes": { "little": 2, "scout": 1 } } },
+      { "id": "swimmer", "label": "泳ぎが得意", "text": "夏はプールに入りびたりで、真っ黒に日焼けしていた。", "p": 4, "gain": { "specialties": { "泳ぐ": 1 }, "classes": { "fighter": 2, "hunter": 1 } } },
+      { "id": "strong", "label": "力持ち", "text": "重い荷物を運ぶとき、いつも呼ばれた。", "p": 4, "gain": { "specialties": { "掴む": 1 }, "classes": { "big": 2, "worker": 1 } } },
+      { "id": "glutton", "label": "食いしん坊", "text": "給食のおかわりの列には、いつも一番に並んでいた。", "p": 4, "gain": { "specialties": { "料理": 1 }, "classes": { "mama": 2, "hunter": 1 } } },
+      { "id": "bookworm", "label": "本の虫", "text": "図書室の本を、端から順番に読んでいた。", "p": 4, "gain": { "specialties": { "考える": 1 }, "classes": { "professor": 3 } } },
+      { "id": "calm", "label": "落ち着いている", "text": "みんなが騒いでいるときも、ひとりだけ静かに周りを見ていた。", "p": 4, "gain": { "specialties": { "待つ": 1 }, "classes": { "scout": 1, "mama": 1, "professor": 1 } } },
+      { "id": "prankster", "label": "いたずら好き", "text": "落とし穴を掘っては、先生に叱られていた。", "p": 4, "gain": { "specialties": { "罠": 1 }, "classes": { "little": 1, "hunter": 1, "worker": 1 } } },
+      { "id": "talker", "label": "口が達者", "text": "口げんかで負けたことがなかった。大人もよく言い負かした。", "p": 4, "gain": { "specialties": { "伝える": 1 }, "classes": { "hope": 1, "merchant": 1, "scout": 1 } } },
+      { "id": "dreamer", "label": "空想好き", "text": "ノートの端に、知らない国の地図ばかり描いていた。", "p": 4, "gain": { "specialties": { "閃く": 1 }, "classes": { "hope": 1, "professor": 1, "newage": 1 } } },
+      { "id": "nightowl", "label": "夜ふかし", "text": "みんなが寝たあと、窓の外の音を聞くのが好きだった。", "p": 4, "gain": { "specialties": { "聴く": 1 }, "classes": { "scout": 2, "hunter": 1 } } },
+      { "id": "tough", "label": "丈夫", "text": "風邪ひとつひかず、学校を休んだことがなかった。", "p": 4, "gain": { "specialties": { "休まない": 1 }, "classes": { "big": 1, "fighter": 1, "mama": 1 } } },
+      { "id": "artist", "label": "絵がうまい", "text": "教室の後ろには、いつもあなたの絵が貼られていた。", "p": 4, "gain": { "specialties": { "作る": 1 }, "classes": { "worker": 2, "scout": 1 } } },
+      { "id": "shopplay", "label": "お店ごっこが好き", "text": "葉っぱのお金で、何でも売り買いした。おつりの計算は大人より速かった。", "p": 4, "supplement": true, "gain": { "specialties": { "鑑定": 1 }, "classes": { "merchant": 3 } } },
+      { "id": "beloved", "label": "動物に好かれる", "text": "知らない犬でも、なぜかしっぽを振って寄ってきた。", "p": 4, "supplement": true, "gain": { "specialties": { "聴く": 1 }, "classes": { "tamer": 3 } } },
+      { "id": "seer", "label": "不思議なものが見える", "text": "誰もいない神社の境内で、ときどき誰かと話していた。", "p": 4, "supplement": true, "gain": { "specialties": { "予感": 1 }, "classes": { "sherman": 3 } } },
+      { "id": "star", "label": "人前に立つのが好き", "text": "学芸会では、いつも主役に手を挙げた。", "p": 4, "supplement": true, "gain": { "specialties": { "歌う": 1 }, "classes": { "idol": 3 } } },
+      { "id": "rider", "label": "乗り物好き", "text": "補助輪がとれたのは、誰よりも早かった。", "p": 4, "supplement": true, "gain": { "specialties": { "操作": 1 }, "classes": { "gale": 3 } } }
     ]
   }
 ]

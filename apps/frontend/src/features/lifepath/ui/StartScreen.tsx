@@ -147,25 +147,26 @@ export const StartScreen = ({
         />
         <span className="text-sm">
           <span className="font-bold">サプリを利用</span>
-          <span className="block text-xs text-gray-400 mt-1">
-            終末列島百景・関ヶ原暴竜平原の追加クラス（アキンド・カイヌシ・オガミヤ・アイドル・ヤセイジ・ハヤテ）も選ばれるかもしれない
-          </span>
+          <span className="block text-xs text-gray-400 mt-1">追加クラスが選ばれるかも</span>
         </span>
       </label>
 
-      <details className="text-sm text-gray-400">
-        <summary className="cursor-pointer">シード（同じシードなら同じ人生）</summary>
-        <div className="flex gap-2 mt-2">
-          <input
-            value={seed}
-            onChange={(e) => setSeed(e.target.value)}
-            className="flex-1 rounded-lg bg-black/40 border border-white/20 px-3 py-2 text-white"
-          />
-          <button type="button" onClick={() => setSeed(randomSeed())} className="rounded-lg border border-white/20 px-3">
-            変える
-          </button>
-        </div>
-      </details>
+      {/* 生まれは遊ぶ画面で引き直せるので、シードはデバッグのときだけ見せる */}
+      {debug && (
+        <details className="text-sm text-gray-400">
+          <summary className="cursor-pointer">シード（同じシードなら同じ人生）</summary>
+          <div className="flex gap-2 mt-2">
+            <input
+              value={seed}
+              onChange={(e) => setSeed(e.target.value)}
+              className="flex-1 rounded-lg bg-black/40 border border-white/20 px-3 py-2 text-white"
+            />
+            <button type="button" onClick={() => setSeed(randomSeed())} className="rounded-lg border border-white/20 px-3">
+              変える
+            </button>
+          </div>
+        </details>
+      )}
 
       <button
         type="button"
@@ -173,7 +174,7 @@ export const StartScreen = ({
         onClick={() => onStart(age, seed, supplement)}
         className="w-full rounded-2xl bg-emerald-500 py-4 text-lg font-bold text-black active:scale-95 transition disabled:opacity-50"
       >
-        人生をはじめる
+        背景を作成する
       </button>
 
       {pickerOpen && (
