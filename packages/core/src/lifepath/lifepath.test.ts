@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { classList } from '../game-data/character';
 import { items } from '../game-data/item';
-import { buildCharacter } from './build';
+import { bestWeapon, buildCharacter } from './build';
 import {
   abilityGroupOf,
   findAbility,
@@ -153,6 +153,18 @@ describe('できあがるキャラクターがルールを守る', () => {
           ABILITY_MAX_TARGET,
         );
     });
+    // 武器攻撃は、持っている武器の指定特技で、悪くても目標値7で判定できる。その武器を装備している
+    if (r.abilities.includes('武器攻撃')) {
+      expect(r.attackWeapon).not.toBeNull();
+      const w = r.attackWeapon!;
+      expect(findItem(w.name)!.trait).toContain('武器');
+      expect(findItem(w.name)!.specialty).toContain(`《${w.specialty}》`);
+      expect(specialtyTarget(w.specialty, r.specialties)).toBe(w.target);
+      expect(w.target).toBeLessThanOrEqual(ABILITY_MAX_TARGET);
+      expect(character.equipments.map((e) => e.name)).toContain(w.name);
+    } else {
+      expect(r.attackWeapon).toBeNull();
+    }
     // 持ち物は15J以内、所持限界を超えない、袋の容量を超えない
     expect(r.belongings.totalJ).toBeLessThanOrEqual(ITEM_BUDGET_J);
     expect(r.belongings.carriedWeight).toBeLessThanOrEqual(CARRYING_CAPACITY);
@@ -212,6 +224,26 @@ describe('行為判定の目標値（ルールブック：5＋マス数、ギャ
   });
   it('いちばん近い特技から数える', () => {
     expect(specialtyTarget('締める', ['操作', '刺す'])).toBe(7);
+  });
+});
+
+describe('武器攻撃の武器', () => {
+  it('持っている武器のうち、指定特技の目標値がいちばん低いものを使う', () => {
+    // ほうちょう《斬る》《刺す》と棍棒《殴る》。《刺す》を習得していれば、ほうちょうの《刺す》で目標値5
+    expect(bestWeapon(['棍棒', 'ほうちょう'], ['刺す'])).toEqual({ name: 'ほうちょう', specialty: '刺す', target: 5 });
+    expect(bestWeapon(['棍棒', 'ほうちょう'], ['殴る'])).toEqual({ name: '棍棒', specialty: '殴る', target: 5 });
+  });
+  it('武器を持っていなければ null', () => {
+    expect(bestWeapon(['リュックサック', 'ジャーキー'], ['殴る'])).toBeNull();
+  });
+  it('武器を持っていなければ武器攻撃は取らない', () => {
+    ages.forEach((age) =>
+      seeds.forEach((seed) => {
+        const r = buildCharacter(autoPlay(age, seed));
+        if (!bestWeapon(r.belongings.carried.concat(r.belongings.equipped, r.belongings.bags.flatMap((b) => b.items)), r.specialties))
+          expect(r.abilities).not.toContain('武器攻撃');
+      }),
+    );
   });
 });
 

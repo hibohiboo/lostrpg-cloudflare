@@ -6,6 +6,7 @@ import {
   baseClassIds,
   findClass,
   findItem,
+  isSpecialty,
 } from './catalog';
 import { lifepathData, type LifepathData } from './data';
 import { createRng, hashSeed, shuffle, weightedPick, type Rng } from './rng';
@@ -16,6 +17,7 @@ import {
   SPECIALTY_COUNT,
   YEARS_SINCE_COLLAPSE,
   ABILITY_MAX_TARGET,
+  WEAPON_ABILITIES,
   abilityCountFor,
   classAgeAllowed,
   classesCompatible,
@@ -51,20 +53,53 @@ export const decideClasses = (state: LifepathState, rng: Rng): string[] => {
 export const decideSpecialties = (state: LifepathState, rng: Rng) =>
   rank(rng, allSpecialties, state.specialtyPoints).slice(0, SPECIALTY_COUNT);
 
+export interface WeaponChoice {
+  name: string;
+  /** 判定に使う武器の指定特技 */
+  specialty: string;
+  target: number;
+}
+
+/** 武器の指定特技（「《斬る》《刺す》」→ ['斬る', '刺す']） */
+const weaponSpecialties = (specialty: string) =>
+  specialty.split(/[《》]/).filter((x) => isSpecialty(x));
+
+/** 持っている武器のうち、指定特技の目標値がいちばん低いもの。武器がなければ null */
+export const bestWeapon = (
+  itemNames: readonly string[],
+  specialties: readonly string[],
+): WeaponChoice | null =>
+  [...new Set(itemNames)]
+    .map((n) => findItem(n)!)
+    .filter((i) => i.trait.includes('武器'))
+    .flatMap((i) =>
+      weaponSpecialties(i.specialty).map((spec) => ({
+        name: i.name,
+        specialty: spec,
+        target: specialtyTarget(spec, specialties),
+      })),
+    )
+    .reduce<WeaponChoice | null>((best, w) => (!best || w.target < best.target ? w : best), null);
+
 export const decideAbilities = (
   state: LifepathState,
   classes: string[],
   specialties: string[],
+  weapon: WeaponChoice | null,
   rng: Rng,
 ) => {
   const count = abilityCountFor(classes.length);
-  /** 指定特技の目標値。指定特技がない（「-」「なし」「自由」）なら null */
-  const targetOf = (a: { specialty: string }) => {
+  /**
+   * 指定特技の目標値。指定特技がない（「-」「なし」「自由」）なら null。
+   * 武器攻撃は「装備中の武器の指定特技」で判定するので、持っている武器で数える。武器がなければ取れない（Infinity）
+   */
+  const targetOf = (a: { name: string; specialty: string }) => {
+    if (WEAPON_ABILITIES.includes(a.name)) return weapon ? weapon.target : Infinity;
     const spec = abilitySpecialtyName(a.specialty);
     return spec ? specialtyTarget(spec, specialties) : null;
   };
   // 指定特技はなるべく習得しているものを。悪くても目標値7（2マス以内）で判定できるものを選ぶ
-  const fit = (a: { specialty: string }) => {
+  const fit = (a: { name: string; specialty: string }) => {
     const t = targetOf(a);
     if (t === null) return 2;
     if (t === 5) return 4;
@@ -73,7 +108,7 @@ export const decideAbilities = (
   };
   const weight = (a: { name: string; specialty: string }) =>
     fit(a) * (1 + (state.abilityPoints[a.name] ?? 0) * 2);
-  const reachable = (a: { specialty: string }) =>
+  const reachable = (a: { name: string; specialty: string }) =>
     (targetOf(a) ?? 0) <= ABILITY_MAX_TARGET;
   type AbilityData = NonNullable<ReturnType<typeof abilityGroupOf>>['list'][number];
   const chosen: AbilityData[] = [];
@@ -96,6 +131,8 @@ const bagCapacity = (effect: string) => Number(effect.match(/総重量(\d+)/)?.[
 export interface Belongings {
   /** 袋に入れずに持つもの（袋そのものも含む） */
   carried: string[];
+  /** 装備しているもの（所持限界に数えない） */
+  equipped: string[];
   bags: { name: string; capacity: number; items: string[] }[];
   totalJ: number;
   carriedWeight: number;
@@ -147,11 +184,34 @@ export const packBelongings = (names: string[]): Belongings => {
   }
   return {
     carried: packed.carried,
+    equipped: [],
     bags: packed.bags.map(({ name, capacity, items }) => ({ name, capacity, items })),
     totalJ: list.reduce((s, n) => s + findItem(n)!.j, 0),
     carriedWeight: packed.carriedWeight,
     dropped,
   };
+};
+
+/** 持ち物から1つ取り出して装備する。袋の中より手に持っているほうから先に取る */
+export const equipItem = (b: Belongings, name: string): Belongings => {
+  const fromCarried = b.carried.indexOf(name);
+  if (fromCarried !== -1) {
+    const carried = b.carried.filter((_, i) => i !== fromCarried);
+    return {
+      ...b,
+      carried,
+      equipped: [...b.equipped, name],
+      carriedWeight: carried.reduce((s, n) => s + findItem(n)!.weight, 0),
+    };
+  }
+  const bagIndex = b.bags.findIndex((bag) => bag.items.includes(name));
+  if (bagIndex === -1) throw new Error(`${name}を持っていません`);
+  const bags = b.bags.map((bag, i) => {
+    if (i !== bagIndex) return bag;
+    const at = bag.items.indexOf(name);
+    return { ...bag, items: bag.items.filter((_, j) => j !== at) };
+  });
+  return { ...b, bags, equipped: [...b.equipped, name] };
 };
 
 /** 同じ名前をまとめて、キャラクターシートのアイテム欄の形にする */
@@ -167,6 +227,8 @@ const toItems = (names: string[], prefix: string): CharacterItem[] => {
 
 export interface LifepathResult {
   character: Omit<CreateCharacterRequest, 'password'>;
+  /** 武器攻撃に使う装備中の武器（武器攻撃を取っていなければ null） */
+  attackWeapon: WeaponChoice | null;
   classes: string[];
   specialties: string[];
   abilities: string[];
@@ -185,8 +247,15 @@ export const buildCharacter = (
   const rng = createRng(hashSeed(`build:${state.seed}#${state.age}:${state.rng}`));
   const classes = decideClasses(state, rng);
   const specialties = decideSpecialties(state, rng);
-  const abilities = decideAbilities(state, classes, specialties, rng);
-  const belongings = packBelongings(state.items);
+  const packed = packBelongings(state.items);
+  const weapon = bestWeapon(
+    [...packed.carried, ...packed.bags.flatMap((b) => b.items)],
+    specialties,
+  );
+  const abilities = decideAbilities(state, classes, specialties, weapon, rng);
+  // 武器攻撃を取ったら、その武器を装備する
+  const attackWeapon = abilities.some((a) => WEAPON_ABILITIES.includes(a.name)) ? weapon : null;
+  const belongings = attackWeapon ? equipItem(packed, attackWeapon.name) : packed;
   const woundPart = classes.includes('wounded') ? state.woundPart : null;
   const experiences = state.experiences
     .map((d) => data.experiences.find((e) => e.d66 === d))
@@ -222,7 +291,11 @@ export const buildCharacter = (
     gaps: [],
     bags,
     items: toItems(belongings.carried, 'lp-item'),
-    equipments: [],
+    equipments: belongings.equipped.map((n, i) => ({
+      id: `lp-equipment-${i + 1}`,
+      ...findItem(n)!,
+      equipedArea: findItem(n)!.area,
+    })),
     staminaBase: 5,
     stamina: 10,
     willPowerBase: 10,
@@ -246,6 +319,7 @@ export const buildCharacter = (
     classes,
     specialties,
     abilities: abilities.map((a) => a.name),
+    attackWeapon,
     belongings,
     experiences,
     woundPart,

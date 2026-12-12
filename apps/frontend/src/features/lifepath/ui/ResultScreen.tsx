@@ -117,6 +117,11 @@ export const ResultScreen = ({
               <p className="font-bold">
                 【{a.name}】<span className="text-xs text-gray-400 font-normal">{a.group}／{a.type}／反動{a.recoil}／{a.specialty}</span>
               </p>
+              {a.name === '武器攻撃' && result.attackWeapon && (
+                <p className="text-xs text-amber-200">
+                  装備：{result.attackWeapon.name}《{result.attackWeapon.specialty}》 判定の目標値 {result.attackWeapon.target}
+                </p>
+              )}
               {abilitySpecialtyName(a.specialty) && (
                 <p className="text-xs text-amber-200">
                   判定の目標値 {specialtyTarget(abilitySpecialtyName(a.specialty)!, character.specialties)}
@@ -134,6 +139,9 @@ export const ResultScreen = ({
             <li key={i.id}>{itemLine(i)}</li>
           ))}
         </ul>
+        {character.equipments.length > 0 && (
+          <p className="text-sm">装備：{character.equipments.map((e) => e.name).join('、')}</p>
+        )}
         {character.bags.map((b) => (
           <div key={b.id} className="text-sm">
             <p className="text-gray-400">{b.name}の中（容量{b.capacity}）</p>

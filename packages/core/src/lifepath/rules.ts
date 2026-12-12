@@ -13,6 +13,8 @@ export const SPECIALTY_COUNT = 6;
 export const abilityCountFor = (classCount: number) => (classCount === 1 ? 4 : 3);
 /** アビリティの指定特技は、悪くてもこの目標値で判定できるものにする（作者指定） */
 export const ABILITY_MAX_TARGET = 7;
+/** 指定特技が「自由」でも、装備中の武器の指定特技で判定するアビリティ（作者指定） */
+export const WEAPON_ABILITIES = ['武器攻撃'];
 /** 所持限界（ルールブック 8.所持限界の決定） */
 export const CARRYING_CAPACITY = 5;
 /** 子ども時代を年ごとに遊ぶのは何歳からか（それより前は記憶に残らない） */

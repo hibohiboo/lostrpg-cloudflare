@@ -37,6 +37,9 @@ for (let i = 0; i < runs; i += 1) {
     const spec = abilitySpecialtyName(a.specialty);
     // 指定特技のあるアビリティだけを数える（「-」「なし」「自由」は除く）
     if (spec) inc('アビリティの指定特技の目標値', `目標値${specialtyTarget(spec, r.specialties)}`);
+    // 武器攻撃は装備中の武器の指定特技で数える
+    if (a.name === '武器攻撃' && r.attackWeapon)
+      inc('アビリティの指定特技の目標値', `目標値${r.attackWeapon.target}`);
   });
   r.experiences.forEach((e) => inc('経験表', e.name));
   const allItems = [...r.belongings.carried, ...r.belongings.bags.flatMap((b) => b.items)];
