@@ -1,6 +1,7 @@
 import {
   abilitySpecialtyName,
   specialtyTarget,
+  usableSpecialties,
   type LifepathResult,
   type LifepathState,
 } from '@lostrpg/core/lifepath/index';
@@ -38,6 +39,8 @@ export const ResultScreen = ({
   const [name, setName] = useState('');
   const [copied, setCopied] = useState(false);
   const { character } = result;
+  // 使用不能の特技（＜キズ＞とその周囲）は、代用判定のもとにできない
+  const usable = usableSpecialties(character.specialties, character.damagedSpecialties);
   const classNames = character.classes.map((c) => c.name).join('／');
   const url = `${window.location.origin}/lifepath${toSearch({ age: state.age, seed: state.seed, choices: state.choices })}`;
 
@@ -136,7 +139,7 @@ export const ResultScreen = ({
               )}
               {abilitySpecialtyName(a.specialty) && (
                 <p className="text-xs text-amber-200">
-                  判定の目標値 {specialtyTarget(abilitySpecialtyName(a.specialty)!, character.specialties)}
+                  判定の目標値 {specialtyTarget(abilitySpecialtyName(a.specialty)!, usable)}
                 </p>
               )}
               <p className="text-gray-300">{a.effect}</p>

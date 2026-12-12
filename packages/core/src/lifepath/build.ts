@@ -15,6 +15,7 @@ import {
   CARRYING_CAPACITY,
   ITEM_BUDGET_J,
   SECOND_CLASS_MIN_POINTS,
+  MAX_DAMAGED_SPECIALTIES,
   SPECIALTY_COUNT,
   YEARS_SINCE_COLLAPSE,
   ABILITY_MAX_TARGET,
@@ -52,8 +53,21 @@ export const decideClasses = (state: LifepathState, rng: Rng): string[] => {
   return [first];
 };
 
-export const decideSpecialties = (state: LifepathState, rng: Rng) =>
-  rank(rng, allSpecialties, state.specialtyPoints).slice(0, SPECIALTY_COUNT);
+/**
+ * 点数の高い6つ。使用不能の特技（＜キズ＞とその周囲）は1つまで
+ * （作者指定：1つなら工夫で何とかなるが、2つ以上はおかしい）
+ */
+export const decideSpecialties = (state: LifepathState, rng: Rng, damaged: readonly string[] = []) =>
+  rank(rng, allSpecialties, state.specialtyPoints).reduce<string[]>((acc, name) => {
+    if (acc.length >= SPECIALTY_COUNT) return acc;
+    const damagedOwned = acc.filter((x) => damaged.includes(x)).length;
+    if (damaged.includes(name) && damagedOwned >= MAX_DAMAGED_SPECIALTIES) return acc;
+    return [...acc, name];
+  }, []);
+
+/** 判定に使える特技（使用不能の特技は、代用判定のもとにもできない） */
+export const usableSpecialties = (specialties: readonly string[], damaged: readonly string[]) =>
+  specialties.filter((x) => !damaged.includes(x));
 
 export interface WeaponChoice {
   name: string;
@@ -349,14 +363,17 @@ export const buildCharacter = (
   if (state.pending) throw new Error('まだ人生の途中です');
   const rng = createRng(hashSeed(`build:${state.seed}#${state.age}:${state.rng}`));
   const classes = decideClasses(state, rng);
-  const specialties = decideSpecialties(state, rng);
-  const packed = settleAndPack(state, specialties);
+  const woundPart = classes.includes('wounded') ? state.woundPart : null;
+  // ＜キズ＞の身体部位と、その周囲8マスの特技は使用不能（ルールブック：部位ダメージ）
+  const damaged = woundPart ? damagedWithSurroundings(woundPart) : [];
+  const specialties = decideSpecialties(state, rng, damaged);
+  const usable = usableSpecialties(specialties, damaged);
+  const packed = settleAndPack(state, usable);
   // 武器は装備している（いちばん使える）もの
-  const weapon = bestWeapon(packed.equipped, specialties);
-  const abilities = decideAbilities(state, classes, specialties, weapon, rng);
+  const weapon = bestWeapon(packed.equipped, usable);
+  const abilities = decideAbilities(state, classes, usable, weapon, rng);
   const attackWeapon = abilities.some((a) => WEAPON_ABILITIES.includes(a.name)) ? weapon : null;
   const belongings = packed;
-  const woundPart = classes.includes('wounded') ? state.woundPart : null;
   const experiences = state.experiences
     .map((d) => data.experiences.find((e) => e.d66 === d))
     .filter((e): e is ExperienceEntry => !!e);
@@ -407,8 +424,7 @@ export const buildCharacter = (
     willPower: 10,
     statusAilments: [],
     carryingCapacity: CARRYING_CAPACITY,
-    // ＜キズ＞の身体部位と、その周囲8マスの特技は使用不能（ルールブック：部位ダメージ）
-    damagedSpecialties: woundPart ? damagedWithSurroundings(woundPart) : [],
+    damagedSpecialties: damaged,
     summary,
     freeWriting,
     quote: '',

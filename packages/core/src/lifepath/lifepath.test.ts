@@ -9,6 +9,7 @@ import {
   buildCharacter,
   packBelongings,
   settleBudget,
+  usableSpecialties,
 } from './build';
 import {
   abilityGroupOf,
@@ -174,21 +175,25 @@ describe('できあがるキャラクターがルールを守る', () => {
     // 各クラスから1つ以上（そのクラスに、取れるアビリティがあれば）
     const weapon = bestWeapon(
       allBelongings(r.belongings),
-      r.specialties,
+      usableSpecialties(r.specialties, character.damagedSpecialties),
     );
     ids.forEach((id) => {
       const group = abilityGroupOf(id)!.list;
-      if (group.some((x) => abilityReachable(x, r.specialties, weapon)))
+      if (group.some((x) => abilityReachable(x, usableSpecialties(r.specialties, character.damagedSpecialties), weapon)))
         expect(r.abilities.some((a) => group.some((x) => x.name === a)), id).toBe(true);
     });
     // 武器が前提のアビリティを取ったなら、武器を装備している
     if (r.abilities.some((a) => WEAPON_REQUIRED_ABILITIES.includes(a)))
       expect(character.equipments.some((e) => e.trait.includes('武器'))).toBe(true);
-    // アビリティの指定特技は、悪くても目標値7で判定できる
+    // キズモノでも、使用不能の特技（＜キズ＞とその周囲）は1つまでしか持たない
+    const damaged = character.damagedSpecialties;
+    expect(r.specialties.filter((x) => damaged.includes(x)).length).toBeLessThanOrEqual(1);
+    const usable = usableSpecialties(r.specialties, damaged);
+    // アビリティの指定特技は、使える特技から数えて、悪くても目標値7で判定できる
     character.abilities.forEach((a) => {
       const spec = abilitySpecialtyName(a.specialty);
       if (spec)
-        expect(specialtyTarget(spec, r.specialties), `${a.name}${a.specialty}`).toBeLessThanOrEqual(
+        expect(specialtyTarget(spec, usable), `${a.name}${a.specialty}`).toBeLessThanOrEqual(
           ABILITY_MAX_TARGET,
         );
     });
@@ -198,7 +203,7 @@ describe('できあがるキャラクターがルールを守る', () => {
       const w = r.attackWeapon!;
       expect(findItem(w.name)!.trait).toContain('武器');
       expect(findItem(w.name)!.specialty).toContain(`《${w.specialty}》`);
-      expect(specialtyTarget(w.specialty, r.specialties)).toBe(w.target);
+      expect(specialtyTarget(w.specialty, usable)).toBe(w.target);
       expect(w.target).toBeLessThanOrEqual(ABILITY_MAX_TARGET);
       expect(character.equipments.map((e) => e.name)).toContain(w.name);
     } else {
