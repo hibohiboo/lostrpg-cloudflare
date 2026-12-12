@@ -18,6 +18,7 @@ import {
   YEARS_SINCE_COLLAPSE,
   ABILITY_MAX_TARGET,
   WEAPON_ABILITIES,
+  WEAPON_REQUIRED_ABILITIES,
   abilityCountFor,
   classAgeAllowed,
   classesCompatible,
@@ -78,6 +79,29 @@ export const bestWeapon = (
     )
     .reduce<WeaponChoice | null>((best, w) => (!best || w.target < best.target ? w : best), null);
 
+/**
+ * アビリティの判定の目標値。指定特技がない（「-」「なし」「自由」）なら null。
+ * 武器が前提のアビリティは、武器がなければ取れない（Infinity）。
+ * 武器攻撃は「装備中の武器の指定特技」で判定するので、持っている武器で数える。
+ */
+export const abilityTarget = (
+  a: { name: string; specialty: string },
+  specialties: readonly string[],
+  weapon: WeaponChoice | null,
+) => {
+  if (WEAPON_REQUIRED_ABILITIES.includes(a.name) && !weapon) return Infinity;
+  if (WEAPON_ABILITIES.includes(a.name)) return weapon ? weapon.target : Infinity;
+  const spec = abilitySpecialtyName(a.specialty);
+  return spec ? specialtyTarget(spec, specialties) : null;
+};
+
+/** 取れるアビリティか：悪くても目標値7で判定できる（武器が前提なら武器を持っている） */
+export const abilityReachable = (
+  a: { name: string; specialty: string },
+  specialties: readonly string[],
+  weapon: WeaponChoice | null,
+) => (abilityTarget(a, specialties, weapon) ?? 0) <= ABILITY_MAX_TARGET;
+
 export const decideAbilities = (
   state: LifepathState,
   classes: string[],
@@ -86,18 +110,9 @@ export const decideAbilities = (
   rng: Rng,
 ) => {
   const count = abilityCountFor(classes.length);
-  /**
-   * 指定特技の目標値。指定特技がない（「-」「なし」「自由」）なら null。
-   * 武器攻撃は「装備中の武器の指定特技」で判定するので、持っている武器で数える。武器がなければ取れない（Infinity）
-   */
-  const targetOf = (a: { name: string; specialty: string }) => {
-    if (WEAPON_ABILITIES.includes(a.name)) return weapon ? weapon.target : Infinity;
-    const spec = abilitySpecialtyName(a.specialty);
-    return spec ? specialtyTarget(spec, specialties) : null;
-  };
   // 指定特技はなるべく習得しているものを。悪くても目標値7（2マス以内）で判定できるものを選ぶ
   const fit = (a: { name: string; specialty: string }) => {
-    const t = targetOf(a);
+    const t = abilityTarget(a, specialties, weapon);
     if (t === null) return 2;
     if (t === 5) return 4;
     if (t === 6) return 1;
@@ -105,20 +120,18 @@ export const decideAbilities = (
   };
   const weight = (a: { name: string; specialty: string }) =>
     fit(a) * (1 + (state.abilityPoints[a.name] ?? 0) * 2);
-  const reachable = (a: { name: string; specialty: string }) =>
-    (targetOf(a) ?? 0) <= ABILITY_MAX_TARGET;
   type AbilityData = NonNullable<ReturnType<typeof abilityGroupOf>>['list'][number];
   const chosen: AbilityData[] = [];
   const take = (groupIds: string[]) => {
-    const pool = groupIds
+    const ok = groupIds
       .flatMap((id) => abilityGroupOf(id)?.list ?? [])
-      .filter((a) => !chosen.some((c) => c.name === a.name));
-    if (pool.length === 0) return;
-    const ok = pool.filter(reachable);
-    chosen.push(weightedPick(rng, ok.length > 0 ? ok : pool, weight));
+      .filter((a) => !chosen.some((c) => c.name === a.name))
+      .filter((a) => abilityReachable(a, specialties, weapon));
+    if (ok.length > 0) chosen.push(weightedPick(rng, ok, weight));
   };
-  // クラスごとに1つは、そのクラスのアビリティを取る
+  // 取れるものがあれば、クラスごとに1つはそのクラスのアビリティを取る
   classes.forEach((id) => take([id]));
+  // 残りは汎用と取得クラスから（汎用には指定特技のないアビリティが多いので尽きない）
   while (chosen.length < count) take(['general', ...classes]);
   return chosen;
 };
@@ -250,9 +263,10 @@ export const buildCharacter = (
     specialties,
   );
   const abilities = decideAbilities(state, classes, specialties, weapon, rng);
-  // 武器攻撃を取ったら、その武器を装備する
+  // 武器が前提のアビリティを取ったら、その武器を装備する
+  const needsWeapon = abilities.some((a) => WEAPON_REQUIRED_ABILITIES.includes(a.name));
   const attackWeapon = abilities.some((a) => WEAPON_ABILITIES.includes(a.name)) ? weapon : null;
-  const belongings = attackWeapon ? equipItem(packed, attackWeapon.name) : packed;
+  const belongings = needsWeapon && weapon ? equipItem(packed, weapon.name) : packed;
   const woundPart = classes.includes('wounded') ? state.woundPart : null;
   const experiences = state.experiences
     .map((d) => data.experiences.find((e) => e.d66 === d))

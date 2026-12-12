@@ -11,6 +11,7 @@ import {
   MAX_AGE,
   specialtyTarget,
 } from '../src/lifepath';
+import { findItem } from '../src/lifepath/catalog';
 
 const runs = Number(process.argv[2] ?? 1000);
 const fixedAge = process.argv[3] !== undefined ? Number(process.argv[3]) : null;
@@ -44,6 +45,16 @@ for (let i = 0; i < runs; i += 1) {
   r.experiences.forEach((e) => inc('経験表', e.name));
   const allItems = [...r.belongings.carried, ...r.belongings.bags.flatMap((b) => b.items)];
   new Set(allItems).forEach((n) => inc('持ち物（持っている人）', n));
+  // 一度でも手に入れた武器（持ち替えで手放したものも含む）
+  const gotten = new Set(
+    state.log.flatMap((l) => l.notes).flatMap((n) => n.match(/^(.+)を手に入れた。$/)?.[1] ?? []),
+  );
+  gotten.forEach((n) => {
+    if (findItem(n)?.trait.includes('武器')) inc('武器（一度でも手に入れた）', n);
+  });
+  new Set(allItems).forEach((n) => {
+    if (findItem(n)?.trait.includes('武器')) inc('武器（最後に持っている）', n);
+  });
   inc('リュック', r.belongings.bags.some((b) => b.name === 'リュックサック') ? 'あり' : 'なし');
   inc('キズモノ', r.classes.includes('wounded') ? 'あり' : 'なし');
   inc('傷を負った', state.woundPart ? 'あり' : 'なし');

@@ -15,6 +15,20 @@ export const abilityCountFor = (classCount: number) => (classCount === 1 ? 4 : 3
 export const ABILITY_MAX_TARGET = 7;
 /** 指定特技が「自由」でも、装備中の武器の指定特技で判定するアビリティ（作者指定） */
 export const WEAPON_ABILITIES = ['武器攻撃'];
+/** 装備している武器が前提のアビリティ。武器を持っていなければ取らない（作者指定） */
+export const WEAPON_REQUIRED_ABILITIES = [
+  '武器攻撃',
+  '渾身撃',
+  'なぎ払い',
+  '一刀流',
+  '愛刀',
+  '限界突破',
+  '改造',
+  '修理',
+  '乱舞',
+];
+/** より攻撃力の高い武器を手に入れたら手放す武器（作者指定：棍棒は手に入りやすいが、最後はバールやナタに持ち替える） */
+export const REPLACEABLE_WEAPONS = ['棍棒'];
 /** 所持限界（ルールブック 8.所持限界の決定） */
 export const CARRYING_CAPACITY = 5;
 /** 子ども時代を年ごとに遊ぶのは何歳からか（それより前は記憶に残らない） */

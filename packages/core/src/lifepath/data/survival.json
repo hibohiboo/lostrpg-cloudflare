@@ -256,7 +256,7 @@
     "options": [
       {
         "label": "狭いところに潜り込んだ",
-        "text": "棚の下がいちばん安心できた。",
+        "text": "棚の下がいちばん安心できた。拾った棒をいつも抱えて眠った。",
         "gain": {
           "specialties": {
             "しゃがむ": 1,
@@ -264,7 +264,10 @@
           },
           "classes": {
             "little": 1
-          }
+          },
+          "items": [
+            "棍棒"
+          ]
         }
       },
       {
@@ -687,6 +690,18 @@
             "23"
           ]
         }
+      },
+      {
+        "label": "棒きれを振り回した",
+        "text": "小さな手で振り回した棒に驚いて、獣は逃げていった。その棒は今も持っている。",
+        "gain": {
+          "items": [
+            "棍棒"
+          ],
+          "specialties": {
+            "振る": 1
+          }
+        }
       }
     ]
   },
@@ -952,7 +967,8 @@
           }
         }
       }
-    ]
+    ],
+    "weight": 1.5
   },
   {
     "id": "shelter-homecenter",
@@ -1088,7 +1104,7 @@
     "title": "博物館",
     "minAge": 10,
     "maxAge": 23,
-    "weight": 0.1,
+    "weight": 0.15,
     "text": "雨宿りに入った博物館。割れた展示ケースの奥に、一振りの刀が残っていた。",
     "options": [
       {
@@ -1139,7 +1155,7 @@
     "title": "趣味人の家",
     "minAge": 10,
     "maxAge": 23,
-    "weight": 0.1,
+    "weight": 0.15,
     "text": "古い屋敷の床の間に、刀掛けと一振りの刀があった。持ち主は相当な趣味人だったらしい。",
     "options": [
       {
@@ -1200,7 +1216,7 @@
     "title": "刃物の町",
     "minAge": 10,
     "maxAge": 23,
-    "weight": 0.1,
+    "weight": 0.15,
     "text": "かつて刃物で有名だった町に辿り着いた。工房の並ぶ通りには、まだ品物が残っている。",
     "options": [
       {
@@ -1248,5 +1264,207 @@
         }
       }
     ]
+  },
+  {
+    "id": "food-warehouse",
+    "category": "food",
+    "title": "閉ざされた倉庫",
+    "minAge": 8,
+    "maxAge": 23,
+    "text": "シャッターの下りた倉庫を見つけた。中には食料が残っているかもしれない。",
+    "options": [
+      {
+        "label": "バールでこじ開ける",
+        "text": "近くの車からバールを外し、シャッターをこじ開けた。中には乾物が残っていた。",
+        "gain": {
+          "specialties": {
+            "機械": 1
+          },
+          "items": [
+            "バール",
+            "ジャーキー",
+            "ジャーキー"
+          ],
+          "classes": {
+            "worker": 1
+          }
+        }
+      },
+      {
+        "label": "窓を割って入る",
+        "check": {
+          "specialties": [
+            "殴る",
+            "跳ぶ"
+          ],
+          "target": 8,
+          "success": {
+            "text": "窓から潜り込み、食料を運び出した。",
+            "gain": {
+              "items": [
+                "ジャーキー",
+                "ジャーキー"
+              ],
+              "classes": {
+                "little": 1
+              }
+            }
+          },
+          "failure": {
+            "text": "割れたガラスで深く切った。",
+            "gain": {
+              "wound": true
+            }
+          }
+        }
+      },
+      {
+        "label": "開けられる者を待つ",
+        "text": "結局、誰も来なかった。",
+        "gain": {
+          "specialties": {
+            "待つ": 1
+          },
+          "experiences": [
+            "25"
+          ]
+        }
+      }
+    ],
+    "weight": 2.5
+  },
+  {
+    "id": "shelter-overgrown",
+    "category": "shelter",
+    "title": "森に呑まれた道",
+    "minAge": 8,
+    "maxAge": 23,
+    "text": "住んでいた町への道は、藪と蔓に覆われていた。",
+    "options": [
+      {
+        "label": "ナタで切り開く",
+        "text": "農家の納屋でナタを見つけ、何日もかけて道を切り開いた。",
+        "gain": {
+          "specialties": {
+            "斬る": 1
+          },
+          "items": [
+            "ナタ"
+          ],
+          "classes": {
+            "hunter": 1
+          }
+        }
+      },
+      {
+        "label": "回り道を探す",
+        "text": "地図を頭に描きながら、遠回りした。",
+        "gain": {
+          "specialties": {
+            "地理": 1,
+            "歩く": 1
+          },
+          "classes": {
+            "scout": 1
+          }
+        }
+      },
+      {
+        "label": "木に登って見渡す",
+        "check": {
+          "specialties": [
+            "バランス",
+            "掴む"
+          ],
+          "target": 7,
+          "success": {
+            "text": "遠くに煙が見えた。誰かが生きている。",
+            "gain": {
+              "specialties": {
+                "見つける": 1
+              }
+            }
+          },
+          "failure": {
+            "text": "枝から落ちた。",
+            "gain": {
+              "specialties": {
+                "落ちる": 1
+              }
+            }
+          }
+        }
+      }
+    ],
+    "weight": 2.5
+  },
+  {
+    "id": "companion-breaker",
+    "category": "companion",
+    "title": "壊し屋",
+    "minAge": 9,
+    "maxAge": 23,
+    "text": "扉でも壁でも壊して物資を集める、「壊し屋」と呼ばれる年上の子に出会った。",
+    "options": [
+      {
+        "label": "道具の使い方を教わる",
+        "text": "バールの使い方と、壊していいものの見分け方を教わった。",
+        "gain": {
+          "specialties": {
+            "機械": 1,
+            "鑑定": 1
+          },
+          "items": [
+            "バール"
+          ],
+          "classes": {
+            "worker": 1
+          },
+          "experiences": [
+            "46"
+          ]
+        }
+      },
+      {
+        "label": "一緒に物資を集める",
+        "check": {
+          "specialties": [
+            "探索",
+            "掴む"
+          ],
+          "target": 7,
+          "success": {
+            "text": "分け前としてナタをもらった。",
+            "gain": {
+              "items": [
+                "ナタ"
+              ],
+              "classes": {
+                "scout": 1
+              }
+            }
+          },
+          "failure": {
+            "text": "崩れた壁の下敷きになりかけた。",
+            "gain": {
+              "wound": true
+            }
+          }
+        }
+      },
+      {
+        "label": "やり方が気に入らず別れる",
+        "text": "壊すことでしか生きられないのは、嫌だった。",
+        "gain": {
+          "specialties": {
+            "考える": 1
+          },
+          "classes": {
+            "hope": 1
+          }
+        }
+      }
+    ],
+    "weight": 2.5
   }
 ]

@@ -56,3 +56,10 @@ export const specialtyTarget = (
 /** 武器の指定特技（「《斬る》《刺す》」→ ['斬る', '刺す']） */
 export const weaponSpecialties = (specialty: string) =>
   specialty.split(/[《》]/).filter((x) => isSpecialty(x));
+
+/** 武器の攻撃力（効果の「攻撃力N」）。武器でなければ null */
+export const weaponAttack = (name: string) => {
+  const item = findItem(name);
+  if (!item || !item.trait.includes('武器')) return null;
+  return Number(item.effect.match(/攻撃力(\d+)/)?.[1] ?? 0);
+};

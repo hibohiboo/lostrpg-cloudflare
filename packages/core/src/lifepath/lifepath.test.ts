@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { classList } from '../game-data/character';
 import { items } from '../game-data/item';
-import { bestWeapon, buildCharacter } from './build';
+import { abilityReachable, bestWeapon, buildCharacter } from './build';
 import {
   abilityGroupOf,
   findAbility,
@@ -18,6 +18,7 @@ import {
   CARRYING_CAPACITY,
   SPECIALTY_COUNT,
   ABILITY_MAX_TARGET,
+  WEAPON_REQUIRED_ABILITIES,
   abilityCountFor,
 } from './rules';
 import type { Gain, LifeOption } from './types';
@@ -150,10 +151,19 @@ describe('できあがるキャラクターがルールを守る', () => {
     expect(new Set(r.abilities).size).toBe(r.abilities.length);
     const allowed = ['general', ...ids].flatMap((g) => abilityGroupOf(g)!.list.map((a) => a.name));
     r.abilities.forEach((a) => expect(allowed).toContain(a));
-    // 各クラスから1つ以上
-    ids.forEach((id) =>
-      expect(r.abilities.some((a) => abilityGroupOf(id)!.list.some((x) => x.name === a))).toBe(true),
+    // 各クラスから1つ以上（そのクラスに、取れるアビリティがあれば）
+    const weapon = bestWeapon(
+      [...r.belongings.carried, ...r.belongings.equipped, ...r.belongings.bags.flatMap((b) => b.items)],
+      r.specialties,
     );
+    ids.forEach((id) => {
+      const group = abilityGroupOf(id)!.list;
+      if (group.some((x) => abilityReachable(x, r.specialties, weapon)))
+        expect(r.abilities.some((a) => group.some((x) => x.name === a)), id).toBe(true);
+    });
+    // 武器が前提のアビリティを取ったなら、武器を装備している
+    if (r.abilities.some((a) => WEAPON_REQUIRED_ABILITIES.includes(a)))
+      expect(character.equipments.some((e) => e.trait.includes('武器'))).toBe(true);
     // アビリティの指定特技は、悪くても目標値7で判定できる
     character.abilities.forEach((a) => {
       const spec = abilitySpecialtyName(a.specialty);

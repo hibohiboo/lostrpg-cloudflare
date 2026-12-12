@@ -1,5 +1,5 @@
 import { damageTableRows } from '../game-data/speciality';
-import { findItem, weaponSpecialties } from './catalog';
+import { findItem, weaponAttack, weaponSpecialties } from './catalog';
 import { lifepathData, type LifepathData } from './data';
 import { createRng, hashSeed, shuffle, weightedPick, type Rng } from './rng';
 import {
@@ -7,6 +7,7 @@ import {
   ITEM_BUDGET_J,
   MAX_AGE,
   MIN_AGE,
+  REPLACEABLE_WEAPONS,
   WEAPON_SPECIALTY_POINTS,
   WOUND_CLASS_POINTS,
   YEARS_SINCE_COLLAPSE,
@@ -247,13 +248,31 @@ const applyGain = (ctx: Ctx, gain: Gain | undefined, notes: string[]) => {
     const item = findItem(name);
     if (!item) throw new Error(`アイテム「${name}」がありません`);
     const isBag = item.trait.includes('袋');
+    const betterWeaponHeld =
+      REPLACEABLE_WEAPONS.includes(name) &&
+      state.items.some((held) => held === name || (weaponAttack(held) ?? -1) > (weaponAttack(name) ?? 0));
     if (isBag && state.items.includes(name)) {
       notes.push(`${name}はもう持っているので、仲間に譲った。`);
+    } else if (betterWeaponHeld) {
+      notes.push(`もっといい武器があるので、${name}は置いていった。`);
     } else if (spentJ(state.items) + item.j > ITEM_BUDGET_J) {
       notes.push(`${name}は持ちきれず、手放した。`);
     } else {
       state.items.push(name);
       notes.push(`${name}を手に入れた。`);
+      // 攻撃力の高い武器に持ち替えたら、棍棒は手放す
+      const attack = weaponAttack(name);
+      const replaced = state.items.filter(
+        (held) =>
+          REPLACEABLE_WEAPONS.includes(held) &&
+          held !== name &&
+          attack !== null &&
+          attack > (weaponAttack(held) ?? 0),
+      );
+      if (replaced.length > 0) {
+        state.items = state.items.filter((held) => !replaced.includes(held));
+        notes.push(`${name}に持ち替えて、${replaced.join('、')}は手放した。`);
+      }
       // 武器を手に入れたら、使ううちにその指定特技に慣れる
       if (item.trait.includes('武器'))
         state.specialtyPoints = add(
