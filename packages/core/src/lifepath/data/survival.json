@@ -1466,5 +1466,166 @@
       }
     ],
     "weight": 2.5
+  },
+  {
+    "id": "danger-craft",
+    "category": "danger",
+    "title": "手製の武器",
+    "minAge": 8,
+    "maxAge": 23,
+    "weight": 1.5,
+    "text": "拾える武器には限りがある。ないなら、作るしかない。",
+    "options": [
+      {
+        "label": "廃材の木を削って杭にする",
+        "check": {
+          "specialties": [
+            "作る",
+            "機械"
+          ],
+          "target": 7,
+          "success": {
+            "text": "先を焼いて固めた、頑丈な杭ができた。",
+            "gain": {
+              "specialties": {
+                "作る": 1
+              },
+              "items": [
+                "杭"
+              ],
+              "classes": {
+                "worker": 2
+              }
+            }
+          },
+          "failure": {
+            "text": "削りすぎて折れた。残った棒は棍棒になった。",
+            "gain": {
+              "items": [
+                "棍棒"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "label": "ゴムと革でスリングを作る",
+        "check": {
+          "specialties": [
+            "作る",
+            "投げる"
+          ],
+          "target": 6,
+          "success": {
+            "text": "小石が驚くほど遠くまで飛んだ。",
+            "gain": {
+              "items": [
+                "スリング"
+              ],
+              "classes": {
+                "worker": 1,
+                "hunter": 1
+              }
+            }
+          },
+          "failure": {
+            "text": "ゴムがすぐに切れてしまった。",
+            "gain": {
+              "specialties": {
+                "作る": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "label": "棍棒に釘を打ちつける",
+        "text": "不格好だが、ただの棒よりずっと頼りになる。",
+        "gain": {
+          "specialties": {
+            "作る": 1
+          },
+          "items": [
+            "棍棒"
+          ],
+          "classes": {
+            "worker": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "shelter-workshop",
+    "category": "shelter",
+    "title": "廃工場",
+    "minAge": 10,
+    "maxAge": 23,
+    "weight": 1.5,
+    "text": "機械の止まった町工場に、工具と鉄材が残っていた。",
+    "options": [
+      {
+        "label": "鉄板を打ち出して手斧を作る",
+        "check": {
+          "specialties": [
+            "作る",
+            "機械"
+          ],
+          "target": 8,
+          "success": {
+            "text": "何日もかけて、薪も骨も断てる手斧を作り上げた。",
+            "gain": {
+              "specialties": {
+                "機械": 1
+              },
+              "items": [
+                "手斧"
+              ],
+              "classes": {
+                "worker": 3
+              }
+            }
+          },
+          "failure": {
+            "text": "火花で手を焼いた。それでも鉄の扱いは覚えた。",
+            "gain": {
+              "specialties": {
+                "作る": 1,
+                "耐える": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "label": "工具を持ち出す",
+        "text": "バールと、使えそうな工具を袋に詰めた。",
+        "gain": {
+          "items": [
+            "バール"
+          ],
+          "specialties": {
+            "鑑定": 1
+          },
+          "classes": {
+            "worker": 1
+          }
+        }
+      },
+      {
+        "label": "機械を直してみる",
+        "text": "止まっていた機械が一度だけ動いた。",
+        "gain": {
+          "specialties": {
+            "機械": 1,
+            "閃く": 1
+          },
+          "classes": {
+            "worker": 1,
+            "professor": 1
+          }
+        }
+      }
+    ]
   }
 ]
