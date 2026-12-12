@@ -1,0 +1,180 @@
+import { formatOneIn, type LifepathResult, type LifepathState } from '@lostrpg/core/lifepath/index';
+import { useState } from 'react';
+import { useNavigate } from 'react-router';
+import { SpecialtiesTable } from '@lostrpg/frontend/shared/ui';
+import { LIFEPATH_CHARACTER_KEY, toSearch } from '../lib/share';
+
+const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
+  <section className="rounded-2xl bg-white/5 border border-white/10 p-4 space-y-2">
+    <h3 className="font-bold text-emerald-300">{title}</h3>
+    {children}
+  </section>
+);
+
+const itemLine = (i: { name: string; number: number; j: number; weight: number }) => {
+  const count = i.number > 1 ? ` ×${i.number}` : '';
+  return `${i.name}${count}（${i.j}J・重量${i.weight}）`;
+};
+
+export const ResultScreen = ({
+  state,
+  result,
+  onRestart,
+}: {
+  state: LifepathState;
+  result: LifepathResult;
+  onRestart: () => void;
+}) => {
+  const navigate = useNavigate();
+  const [name, setName] = useState('');
+  const [copied, setCopied] = useState(false);
+  const { character } = result;
+  const classNames = character.classes.map((c) => c.name).join('／');
+  const rarity = formatOneIn(result.lifeLog10);
+  const url = `${window.location.origin}/lifepath${toSearch({ age: state.age, seed: state.seed, choices: state.choices })}`;
+
+  const shareText = [
+    'LOST RPG ライフパス',
+    `${name || '名もなき子'}（${state.age}歳）${classNames}`,
+    result.summary,
+    `この人生は${rarity}`,
+    url,
+  ].join('\n');
+
+  const share = async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({ text: shareText });
+        return;
+      } catch {
+        // キャンセルされたらコピーにする
+      }
+    }
+    await navigator.clipboard.writeText(shareText);
+    setCopied(true);
+  };
+
+  const register = () => {
+    sessionStorage.setItem(LIFEPATH_CHARACTER_KEY, JSON.stringify({ ...character, name }));
+    navigate('/character/create?from=lifepath');
+  };
+
+  return (
+    <div className="space-y-4">
+      {/* シェア用の結果カード */}
+      <div className="rounded-2xl p-5 bg-gradient-to-br from-emerald-900 via-slate-900 to-black border border-emerald-400/40 shadow-xl space-y-3">
+        <p className="text-xs tracking-widest text-emerald-300">LOST RPG ライフパス</p>
+        <input
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="名前を入力"
+          className="w-full bg-transparent border-b border-white/30 text-2xl font-bold font-serif focus:outline-none"
+        />
+        <p className="text-sm text-gray-300">
+          {state.age}歳{result.collapseAge >= 0 ? `（崩壊のとき${result.collapseAge}歳）` : '（崩壊のあとに生まれた）'}
+        </p>
+        <div className="flex flex-wrap gap-2">
+          {character.classes.map((c) => (
+            <span key={c.id} className="rounded-full bg-emerald-400 text-black px-3 py-1 text-sm font-bold">
+              {c.name}
+            </span>
+          ))}
+        </div>
+        <p className="text-sm leading-relaxed">{result.summary}</p>
+        <p className="text-amber-300 font-bold">この人生は {rarity}</p>
+        <p className="text-xs text-gray-400">生まれだけなら {result.birthOneIn.toLocaleString()}人に1人</p>
+      </div>
+
+      <div className="grid grid-cols-2 gap-2">
+        <button type="button" onClick={share} className="rounded-xl bg-amber-400 text-black font-bold py-3">
+          {copied ? 'コピーしました' : 'シェア'}
+        </button>
+        <button type="button" onClick={register} className="rounded-xl bg-emerald-500 text-black font-bold py-3">
+          キャラシートにする
+        </button>
+      </div>
+
+      <Section title="特技">
+        <p className="text-sm">{result.specialties.map((s) => `《${s}》`).join('')}</p>
+        <div className="overflow-x-auto bg-white rounded">
+          <SpecialtiesTable
+            gaps={[]}
+            specialties={character.specialties}
+            damagedSpecialties={character.damagedSpecialties}
+            readOnly
+          />
+        </div>
+        {result.woundPart && (
+          <p className="text-sm text-rose-300">キズモノ：《{result.woundPart}》に部位ダメージ（＜キズ＞）</p>
+        )}
+      </Section>
+
+      <Section title="アビリティ">
+        <ul className="space-y-2">
+          {character.abilities.map((a) => (
+            <li key={a.id} className="text-sm">
+              <p className="font-bold">
+                【{a.name}】<span className="text-xs text-gray-400 font-normal">{a.group}／{a.type}／反動{a.recoil}／{a.specialty}</span>
+              </p>
+              <p className="text-gray-300">{a.effect}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section title={`持ち物（${result.belongings.totalJ}J分）`}>
+        <ul className="text-sm space-y-1">
+          {character.items.map((i) => (
+            <li key={i.id}>{itemLine(i)}</li>
+          ))}
+        </ul>
+        {character.bags.map((b) => (
+          <div key={b.id} className="text-sm">
+            <p className="text-gray-400">{b.name}の中（容量{b.capacity}）</p>
+            <ul className="pl-4">
+              {b.items.map((i) => (
+                <li key={i.id}>{itemLine(i)}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        {result.belongings.dropped.length > 0 && (
+          <p className="text-xs text-gray-400">持ちきれず手放した：{result.belongings.dropped.join('、')}</p>
+        )}
+      </Section>
+
+      {result.experiences.length > 0 && (
+        <Section title="経験">
+          <ul className="space-y-1 text-sm">
+            {result.experiences.map((e) => (
+              <li key={e.d66}>
+                <span className="font-bold">{e.name}</span>
+                <span className="text-gray-300"> ― {e.text}</span>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+
+      <Section title="来歴">
+        <ol className="space-y-2 text-sm">
+          {state.log.map((l, i) => (
+            <li key={i}>
+              <p className="text-gray-400 text-xs">{l.title}</p>
+              <p>
+                {l.choice !== '次へ' && <span className="font-bold">{l.choice}</span>}
+                {l.text && <span className="text-gray-300"> {l.text}</span>}
+              </p>
+              {l.notes.length > 0 && <p className="text-amber-200 text-xs">{l.notes.join(' ')}</p>}
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <button type="button" onClick={onRestart} className="w-full rounded-xl border border-white/30 py-3">
+        別の人生をはじめる
+      </button>
+      <p className="text-xs text-gray-500 text-center">シード：{state.seed}</p>
+    </div>
+  );
+};

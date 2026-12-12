@@ -1,0 +1,192 @@
+import { describe, expect, it } from 'vitest';
+import { classList } from '../game-data/character';
+import { items } from '../game-data/item';
+import { buildCharacter } from './build';
+import {
+  abilityGroupOf,
+  findAbility,
+  findItem,
+  isSpecialty,
+} from './catalog';
+import { lifepathData } from './data';
+import { autoPlay, replayLifepath, startLifepath } from './engine';
+import {
+  ITEM_BUDGET_J,
+  MAX_AGE,
+  CARRYING_CAPACITY,
+  SPECIALTY_COUNT,
+  abilityCountFor,
+} from './rules';
+import type { Gain, LifeOption } from './types';
+
+const ages = Array.from({ length: MAX_AGE + 1 }, (_, i) => i);
+const seeds = Array.from({ length: 30 }, (_, i) => `test-${i}`);
+
+const allGains = (): { where: string; gain: Gain }[] => {
+  const out: { where: string; gain: Gain }[] = [];
+  const fromOption = (where: string, o: LifeOption) => {
+    if (o.gain) out.push({ where, gain: o.gain });
+    if (o.check) {
+      if (o.check.success.gain) out.push({ where: `${where}/成功`, gain: o.check.success.gain });
+      if (o.check.failure.gain) out.push({ where: `${where}/失敗`, gain: o.check.failure.gain });
+    }
+  };
+  [...lifepathData.birth, ...lifepathData.newborn].forEach((t) =>
+    t.entries.forEach((e) => {
+      if (e.gain) out.push({ where: `${t.id}/${e.id}`, gain: e.gain });
+    }),
+  );
+  lifepathData.goals.forEach((g) => fromOption(`goal/${g.id}`, g));
+  [
+    ...lifepathData.fragments,
+    ...lifepathData.crash,
+    ...lifepathData.survival,
+    ...lifepathData.arrival,
+    ...lifepathData.newbornYears,
+  ].forEach((e) => e.options.forEach((o, i) => fromOption(`${e.id}/${i}`, o)));
+  return out;
+};
+
+const allChecks = () => {
+  const out: { where: string; specialties: string[] }[] = [];
+  const opts: [string, LifeOption][] = [
+    ...lifepathData.goals.map((g) => [`goal/${g.id}`, g] as [string, LifeOption]),
+    ...[
+      ...lifepathData.fragments,
+      ...lifepathData.crash,
+      ...lifepathData.survival,
+      ...lifepathData.arrival,
+      ...lifepathData.newbornYears,
+    ].flatMap((e) => e.options.map((o, i) => [`${e.id}/${i}`, o] as [string, LifeOption])),
+  ];
+  opts.forEach(([where, o]) => {
+    if (o.check) out.push({ where, specialties: o.check.specialties });
+  });
+  return out;
+};
+
+describe('データの参照（公式データにない名前を使わない）', () => {
+  const gains = allGains();
+  it.each(gains)('$where の特技・クラス・アビリティ・アイテム・経験表が存在する', ({ gain }) => {
+    Object.keys(gain.specialties ?? {}).forEach((s) => expect(isSpecialty(s), s).toBe(true));
+    Object.keys(gain.classes ?? {}).forEach((c) =>
+      expect(classList.some((x) => x.id === c), c).toBe(true),
+    );
+    Object.keys(gain.abilities ?? {}).forEach((a) => expect(findAbility(a), a).toBeDefined());
+    (gain.items ?? []).forEach((i) => expect(findItem(i), i).toBeDefined());
+    (gain.experiences ?? []).forEach((d) =>
+      expect(lifepathData.experiences.some((e) => e.d66 === d), d).toBe(true),
+    );
+  });
+  it.each(allChecks())('$where の判定の指定特技が存在する', ({ specialties }) => {
+    specialties.forEach((s) => expect(isSpecialty(s), s).toBe(true));
+  });
+  it('イベントIDが重複しない', () => {
+    const ids = [
+      ...lifepathData.fragments,
+      ...lifepathData.crash,
+      ...lifepathData.survival,
+      ...lifepathData.arrival,
+      ...lifepathData.newbornYears,
+    ].map((e) => e.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+});
+
+describe('どの年齢でもイベントが尽きない', () => {
+  const inAge = (r: { minAge?: number; maxAge?: number }, a: number) =>
+    (r.minAge ?? 0) <= a && a <= (r.maxAge ?? 99);
+  it.each(['food', 'shelter', 'companion', 'danger'])('サバイバル %s は0〜22歳のどこでも起きる', (cat) => {
+    for (let a = 0; a <= 22; a += 1)
+      expect(lifepathData.survival.some((e) => e.category === cat && inAge(e, a)), `${a}歳`).toBe(true);
+  });
+  it('崩壊は0〜19歳のどこでも起きる', () => {
+    for (let a = 0; a <= 19; a += 1) expect(lifepathData.crash.some((e) => inAge(e, a)), `${a}歳`).toBe(true);
+  });
+  it('キャンプへの到着は4〜23歳のどこでも起きる', () => {
+    for (let a = 4; a <= 23; a += 1) expect(lifepathData.arrival.some((e) => inAge(e, a)), `${a}歳`).toBe(true);
+  });
+  it('今年の目標は3〜18歳のどこでも3つ以上ある', () => {
+    for (let a = 3; a <= 18; a += 1)
+      expect(lifepathData.goals.filter((g) => inAge(g, a)).length, `${a}歳`).toBeGreaterThanOrEqual(3);
+  });
+});
+
+describe('できあがるキャラクターがルールを守る', () => {
+  const cases = ages.flatMap((age) => seeds.map((seed) => ({ age, seed })));
+  it.each(cases)('$age 歳 / $seed', ({ age, seed }) => {
+    const r = buildCharacter(autoPlay(age, seed));
+    const ids = r.classes;
+    // クラスは1か2
+    expect(ids.length).toBeGreaterThanOrEqual(1);
+    expect(ids.length).toBeLessThanOrEqual(2);
+    expect(new Set(ids).size).toBe(ids.length);
+    // 5歳未満はニューエイジ固定
+    if (age < 5) expect(ids).toEqual(['newage']);
+    // 年齢制限：オトナは20歳以上、ニューエイジは10歳以下
+    if (ids.includes('adult')) expect(age).toBeGreaterThanOrEqual(20);
+    if (ids.includes('newage')) expect(age).toBeLessThanOrEqual(10);
+    // ビッグとチビは同時に取れない
+    expect(ids.includes('big') && ids.includes('little')).toBe(false);
+    // 特技は6つ、重複なし、実在
+    expect(r.specialties).toHaveLength(SPECIALTY_COUNT);
+    expect(new Set(r.specialties).size).toBe(SPECIALTY_COUNT);
+    r.specialties.forEach((s) => expect(isSpecialty(s)).toBe(true));
+    // アビリティはクラス1なら4、クラス2なら3。重複なし。汎用か取得クラスのもの
+    expect(r.abilities).toHaveLength(abilityCountFor(ids.length));
+    expect(new Set(r.abilities).size).toBe(r.abilities.length);
+    const allowed = ['general', ...ids].flatMap((g) => abilityGroupOf(g)!.list.map((a) => a.name));
+    r.abilities.forEach((a) => expect(allowed).toContain(a));
+    // 各クラスから1つ以上
+    ids.forEach((id) =>
+      expect(r.abilities.some((a) => abilityGroupOf(id)!.list.some((x) => x.name === a))).toBe(true),
+    );
+    // 持ち物は15J以内、所持限界を超えない、袋の容量を超えない
+    expect(r.belongings.totalJ).toBeLessThanOrEqual(ITEM_BUDGET_J);
+    expect(r.belongings.carriedWeight).toBeLessThanOrEqual(CARRYING_CAPACITY);
+    r.belongings.bags.forEach((b) =>
+      expect(b.items.reduce((s, n) => s + findItem(n)!.weight, 0)).toBeLessThanOrEqual(b.capacity),
+    );
+    // キズモノなら部位ダメージが1つ。キズモノでなければなし
+    if (ids.includes('wounded')) expect(r.character.damagedSpecialties).toHaveLength(1);
+    else expect(r.character.damagedSpecialties).toHaveLength(0);
+  });
+});
+
+describe('シード固定で再現できる', () => {
+  it('同じシード・年齢・選択なら同じ人生になる', () => {
+    [0, 3, 7, 12, 24].forEach((age) => {
+      const a = autoPlay(age, 'same');
+      const b = replayLifepath(age, 'same', a.choices);
+      expect(b).toEqual(a);
+      expect(buildCharacter(b)).toEqual(buildCharacter(a));
+    });
+  });
+  it('シードが違えば違う人生になる', () => {
+    const results = new Set(seeds.map((s) => JSON.stringify(buildCharacter(autoPlay(15, s)).character)));
+    expect(results.size).toBeGreaterThan(seeds.length / 2);
+  });
+  it('進めても元の状態は変わらない', () => {
+    const s = startLifepath({ age: 12, seed: 'immut' });
+    const copy = structuredClone(s);
+    replayLifepath(12, 'immut', [0, 0, 0]);
+    expect(s).toEqual(copy);
+  });
+});
+
+describe('年齢が低いほど短い', () => {
+  it('場面の数は年齢とともに増えるか同じ', () => {
+    const counts = ages.map((age) => startLifepath({ age, seed: 'len' }).scenes.length);
+    for (let i = 1; i < counts.length; i += 1) expect(counts[i]).toBeGreaterThanOrEqual(counts[i - 1]);
+  });
+  it('年齢の範囲外はエラー', () => {
+    expect(() => startLifepath({ age: -1, seed: 'x' })).toThrow();
+    expect(() => startLifepath({ age: MAX_AGE + 1, seed: 'x' })).toThrow();
+  });
+});
+
+describe('持ち物', () => {
+  it('袋のデータから容量が読める', () => {
+    expect(items.find((i) => i.name === 'リュックサック')?.effect).toContain('総重量10');
+  });
+});

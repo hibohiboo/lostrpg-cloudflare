@@ -1,0 +1,224 @@
+[
+  {
+    "id": "first-word",
+    "title": "はじめての言葉",
+    "minAge": 0,
+    "maxAge": 2,
+    "text": "あなたが最初に口にした言葉は――",
+    "options": [
+      {
+        "label": "育ててくれた人の名前",
+        "gain": {
+          "specialties": {
+            "伝える": 1
+          }
+        }
+      },
+      {
+        "label": "「ごはん」",
+        "gain": {
+          "specialties": {
+            "料理": 1,
+            "消化器": 1
+          }
+        }
+      },
+      {
+        "label": "歌のような何か",
+        "gain": {
+          "specialties": {
+            "歌う": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "power",
+    "title": "ふしぎな力",
+    "minAge": 0,
+    "maxAge": 4,
+    "text": "崩壊のあとに生まれた子には、ときどき不思議な力が宿る。あなたの場合は――",
+    "options": [
+      {
+        "label": "触れると傷が治る",
+        "gain": {
+          "abilities": {
+            "治癒": 3
+          },
+          "specialties": {
+            "手当": 1
+          }
+        }
+      },
+      {
+        "label": "手のひらに火がともる",
+        "gain": {
+          "abilities": {
+            "火炎弾": 3
+          },
+          "specialties": {
+            "投げる": 1
+          }
+        }
+      },
+      {
+        "label": "物がひとりでに浮く",
+        "gain": {
+          "abilities": {
+            "念動力": 3
+          },
+          "specialties": {
+            "逸らす": 1
+          }
+        }
+      },
+      {
+        "label": "電気がはじける",
+        "gain": {
+          "abilities": {
+            "発電": 3
+          },
+          "specialties": {
+            "機械": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "adventurers",
+    "title": "冒険者たちの帰還",
+    "minAge": 1,
+    "maxAge": 4,
+    "text": "フィールドから冒険者たちが帰ってきた。",
+    "options": [
+      {
+        "label": "荷物をのぞきこむ",
+        "text": "冒険者のひとりが、使わなくなったリュックをくれた。",
+        "gain": {
+          "specialties": {
+            "探索": 1
+          },
+          "items": [
+            "リュックサック"
+          ]
+        }
+      },
+      {
+        "label": "迎えに走る",
+        "gain": {
+          "specialties": {
+            "走る": 1
+          }
+        }
+      },
+      {
+        "label": "冒険の話をせがむ",
+        "gain": {
+          "specialties": {
+            "聴く": 1,
+            "雑学": 1
+          },
+          "experiences": [
+            "34"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "night-forest",
+    "title": "夜の森",
+    "minAge": 2,
+    "maxAge": 4,
+    "text": "キャンプの外の森から、何かの鳴き声がする。",
+    "options": [
+      {
+        "label": "泣かずに待つ",
+        "gain": {
+          "specialties": {
+            "待つ": 1,
+            "動かない": 1
+          }
+        }
+      },
+      {
+        "label": "星を数える",
+        "gain": {
+          "specialties": {
+            "予感": 1
+          }
+        }
+      },
+      {
+        "label": "こっそり抜け出す",
+        "check": {
+          "specialties": [
+            "隠れる",
+            "歩く"
+          ],
+          "target": 7,
+          "success": {
+            "text": "誰にも見つからずに森を歩き、きれいな石を拾って戻った。",
+            "gain": {
+              "specialties": {
+                "隠れる": 1
+              },
+              "abilities": {
+                "瞬間移動": 1
+              }
+            }
+          },
+          "failure": {
+            "text": "見つかってこっぴどく叱られた。",
+            "gain": {
+              "specialties": {
+                "耐える": 1
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "camp-help",
+    "title": "キャンプの手伝い",
+    "minAge": 2,
+    "maxAge": 4,
+    "text": "小さな手でも、できることはある。",
+    "options": [
+      {
+        "label": "水くみ",
+        "gain": {
+          "specialties": {
+            "歩く": 1,
+            "掴む": 1
+          },
+          "items": [
+            "リュックサック"
+          ]
+        },
+        "text": "水くみ用にと、小さなリュックを作ってもらった。"
+      },
+      {
+        "label": "料理の手伝い",
+        "gain": {
+          "specialties": {
+            "料理": 1
+          }
+        }
+      },
+      {
+        "label": "見張りの真似",
+        "gain": {
+          "specialties": {
+            "聴く": 1,
+            "見つける": 1
+          }
+        }
+      }
+    ]
+  }
+]

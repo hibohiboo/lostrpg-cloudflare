@@ -1,0 +1,44 @@
+/** ライフパスの数値のきまり。ルールブックと作者の指定による */
+
+/** 崩壊は何年前か */
+export const YEARS_SINCE_COLLAPSE = 5;
+/** 選べる年齢（作者指定：最大24。ルールブックの上限は25） */
+export const MIN_AGE = 0;
+export const MAX_AGE = 24;
+/** 持ち物の予算（作者指定：15J以内。ルールブックFAQの「リュックを売って15J」に相当） */
+export const ITEM_BUDGET_J = 15;
+/** 特技の数（ルールブック 2.特技の決定） */
+export const SPECIALTY_COUNT = 6;
+/** アビリティの数（クラス1なら4、クラス2なら3。ルールブック 1.クラスの決定） */
+export const abilityCountFor = (classCount: number) => (classCount === 1 ? 4 : 3);
+/** 所持限界（ルールブック 8.所持限界の決定） */
+export const CARRYING_CAPACITY = 5;
+/** 子ども時代を年ごとに遊ぶのは何歳からか（それより前は記憶に残らない） */
+export const CHILDHOOD_START_AGE = 3;
+/** 2つめのクラスを取る条件（仮）：1つめの適性の半分以上、かつこの点数以上 */
+export const SECOND_CLASS_MIN_POINTS = 2;
+
+/** クラスの年齢制限（ルールブック 1.クラスの決定） */
+export const classAgeAllowed = (classId: string, age: number) => {
+  if (classId === 'adult') return age >= 20;
+  if (classId === 'newage') return age <= 10;
+  return true;
+};
+
+/** 同時に選べないクラス（ルールブック：ビッグとチビ） */
+export const classesCompatible = (a: string, b: string) =>
+  !((a === 'big' && b === 'little') || (a === 'little' && b === 'big'));
+
+/** 崩壊後に生まれた子（作者指定：5歳未満はニューエイジ固定） */
+export const isBornAfterCollapse = (age: number) => age < YEARS_SINCE_COLLAPSE;
+
+/** 年齢帯 */
+export const ageBand = (age: number) => {
+  if (age < 5) return 'newborn' as const;
+  if (age < 10) return 'fragment' as const;
+  if (age < 15) return 'child' as const;
+  return 'youth' as const;
+};
+
+/** 消えない傷を負ったときのキズモノの適性（仮） */
+export const WOUND_CLASS_POINTS = 2;

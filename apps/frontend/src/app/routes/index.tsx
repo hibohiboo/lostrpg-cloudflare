@@ -41,6 +41,7 @@ import {
   createEnemyCreateLoader,
   createEnemyLoader,
 } from '@lostrpg/frontend/page/enemy/loader';
+import { LifepathPage } from '@lostrpg/frontend/page/lifepath';
 import {
   MotherlessCharacterCreatePage,
   MotherlessCharacterDetailPage,
@@ -218,6 +219,11 @@ export const createRouter = ({ dispatch }: { dispatch: AppDispatch }) =>
               ],
             },
           ],
+        },
+        {
+          // ライフパス式キャラメイク。入口（トップページからのリンク）は別途決める。直接URLでのみアクセス可能。
+          path: '/lifepath',
+          element: <LifepathPage />,
         },
         {
           // 試作中のためトップページ・ナビからはリンクしない。直接URLでのみアクセス可能。

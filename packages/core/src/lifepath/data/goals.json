@@ -1,0 +1,684 @@
+[
+  {
+    "id": "run",
+    "label": "外で走り回る",
+    "minAge": 3,
+    "maxAge": 9,
+    "gain": {
+      "specialties": {
+        "走る": 1,
+        "跳ぶ": 1
+      }
+    },
+    "check": {
+      "specialties": [
+        "走る",
+        "跳ぶ"
+      ],
+      "target": 7,
+      "success": {
+        "text": "公園の端から端まで、誰よりも速く駆け抜けた。",
+        "gain": {
+          "specialties": {
+            "走る": 1
+          },
+          "classes": {
+            "fighter": 1
+          }
+        }
+      },
+      "failure": {
+        "text": "転んで膝をすりむいた。泣かずに立ち上がった。",
+        "gain": {
+          "specialties": {
+            "耐える": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "climb",
+    "label": "木登りをする",
+    "minAge": 4,
+    "maxAge": 11,
+    "gain": {
+      "specialties": {
+        "掴む": 1,
+        "バランス": 1
+      }
+    },
+    "check": {
+      "specialties": [
+        "掴む",
+        "バランス"
+      ],
+      "target": 7,
+      "success": {
+        "text": "てっぺんから見た街はおもちゃみたいだった。",
+        "gain": {
+          "classes": {
+            "little": 1,
+            "scout": 1
+          }
+        }
+      },
+      "failure": {
+        "text": "枝が折れて落ちた。受け身だけはうまくなった。",
+        "gain": {
+          "specialties": {
+            "落ちる": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "book",
+    "label": "図鑑や本を読む",
+    "minAge": 3,
+    "maxAge": 12,
+    "gain": {
+      "specialties": {
+        "雑学": 1,
+        "考える": 1
+      }
+    },
+    "check": {
+      "specialties": [
+        "雑学",
+        "考える"
+      ],
+      "target": 7,
+      "success": {
+        "text": "食べられる草とキノコの図鑑を丸暗記した。",
+        "gain": {
+          "specialties": {
+            "鑑定": 1
+          },
+          "classes": {
+            "professor": 1
+          }
+        }
+      },
+      "failure": {
+        "text": "途中で眠ってしまった。それでも本は好きだった。",
+        "gain": {}
+      }
+    }
+  },
+  {
+    "id": "craft",
+    "label": "工作をする",
+    "minAge": 3,
+    "maxAge": 12,
+    "gain": {
+      "specialties": {
+        "作る": 1,
+        "機械": 1
+      }
+    },
+    "check": {
+      "specialties": [
+        "作る",
+        "機械"
+      ],
+      "target": 7,
+      "success": {
+        "text": "段ボールで動くロボットを作り、表彰された。",
+        "gain": {
+          "classes": {
+            "worker": 1
+          }
+        }
+      },
+      "failure": {
+        "text": "接着剤で指がくっついた。",
+        "gain": {}
+      }
+    }
+  },
+  {
+    "id": "cook",
+    "label": "家の手伝いをする",
+    "minAge": 5,
+    "maxAge": 19,
+    "gain": {
+      "specialties": {
+        "料理": 1,
+        "手当": 1
+      }
+    },
+    "check": {
+      "specialties": [
+        "料理"
+      ],
+      "target": 7,
+      "success": {
+        "text": "自分ひとりで夕飯を作れるようになった。",
+        "gain": {
+          "specialties": {
+            "料理": 1
+          },
+          "classes": {
+            "mama": 1
+          }
+        }
+      },
+      "failure": {
+        "text": "鍋を焦がした。家族は笑って食べてくれた。",
+        "gain": {}
+      }
+    }
+  },
+  {
+    "id": "sibling",
+    "label": "年下の子の面倒をみる",
+    "minAge": 6,
+    "maxAge": 19,
+    "gain": {
+      "specialties": {
+        "伝える": 1,
+        "止める": 1
+      }
+    },
+    "check": {
+      "specialties": [
+        "伝える",
+        "止める"
+      ],
+      "target": 7,
+      "success": {
+        "text": "年下の子たちに「おかん」と呼ばれるようになった。",
+        "gain": {
+          "classes": {
+            "mama": 1
+          }
+        }
+      },
+      "failure": {
+        "text": "ケンカの仲裁に失敗して、自分も泣いた。",
+        "gain": {
+          "specialties": {
+            "叫ぶ": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "friend",
+    "label": "友だちをつくる",
+    "minAge": 4,
+    "maxAge": 19,
+    "gain": {
+      "specialties": {
+        "口": 1,
+        "伝える": 1
+      }
+    },
+    "check": {
+      "specialties": [
+        "伝える",
+        "口"
+      ],
+      "target": 7,
+      "success": {
+        "text": "クラスの誰とでも話せるようになった。",
+        "gain": {
+          "classes": {
+            "hope": 1
+          }
+        }
+      },
+      "failure": {
+        "text": "うまく話しかけられなかった。でも、ひとりだけ話せる子ができた。",
+        "gain": {
+          "experiences": [
+            "12"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "sports",
+    "label": "スポーツクラブに入る",
+    "minAge": 6,
+    "maxAge": 19,
+    "gain": {
+      "specialties": {
+        "蹴る": 1,
+        "受ける": 1
+      }
+    },
+    "check": {
+      "specialties": [
+        "蹴る",
+        "受ける",
+        "走る"
+      ],
+      "target": 8,
+      "success": {
+        "text": "大会でレギュラーになった。体もひと回り大きくなった。",
+        "gain": {
+          "specialties": {
+            "利き脚": 1
+          },
+          "classes": {
+            "fighter": 1,
+            "big": 1
+          }
+        }
+      },
+      "failure": {
+        "text": "ずっと補欠だった。ベンチから試合を見る目は育った。",
+        "gain": {
+          "specialties": {
+            "見つける": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "martial",
+    "label": "武道を習う",
+    "minAge": 6,
+    "maxAge": 19,
+    "gain": {
+      "specialties": {
+        "殴る": 1,
+        "かわす": 1
+      }
+    },
+    "check": {
+      "specialties": [
+        "殴る",
+        "かわす",
+        "心臓"
+      ],
+      "target": 8,
+      "success": {
+        "text": "黒帯をもらった。先生の教えは今も覚えている。",
+        "gain": {
+          "classes": {
+            "fighter": 2
+          },
+          "experiences": [
+            "46"
+          ]
+        }
+      },
+      "failure": {
+        "text": "稽古はつらかったが、我慢強くはなった。",
+        "gain": {
+          "specialties": {
+            "耐える": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "game",
+    "label": "ゲームに夢中になる",
+    "minAge": 6,
+    "maxAge": 19,
+    "gain": {
+      "specialties": {
+        "反応": 1,
+        "操作": 1
+      }
+    },
+    "check": {
+      "specialties": [
+        "反応",
+        "閃く"
+      ],
+      "target": 7,
+      "success": {
+        "text": "誰にも解けなかった謎を解いた。",
+        "gain": {
+          "specialties": {
+            "閃く": 1
+          },
+          "classes": {
+            "little": 1
+          }
+        }
+      },
+      "failure": {
+        "text": "夜更かしして怒られた。",
+        "gain": {}
+      }
+    }
+  },
+  {
+    "id": "fishing",
+    "label": "釣りや虫捕りに行く",
+    "minAge": 5,
+    "maxAge": 15,
+    "gain": {
+      "specialties": {
+        "待つ": 1,
+        "捕らえる": 1
+      }
+    },
+    "check": {
+      "specialties": [
+        "待つ",
+        "罠"
+      ],
+      "target": 7,
+      "success": {
+        "text": "仕掛けで大物を捕まえた。",
+        "gain": {
+          "specialties": {
+            "罠": 1
+          },
+          "classes": {
+            "hunter": 2
+          }
+        }
+      },
+      "failure": {
+        "text": "一匹も捕れなかった。日が暮れるまで粘った。",
+        "gain": {
+          "specialties": {
+            "待つ": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "base",
+    "label": "秘密基地をつくる",
+    "minAge": 6,
+    "maxAge": 13,
+    "gain": {
+      "specialties": {
+        "隠れる": 1,
+        "作る": 1
+      }
+    },
+    "check": {
+      "specialties": [
+        "隠れる",
+        "地理"
+      ],
+      "target": 7,
+      "success": {
+        "text": "大人に見つからない最高の基地ができた。",
+        "gain": {
+          "specialties": {
+            "地理": 1
+          },
+          "classes": {
+            "scout": 1,
+            "worker": 1
+          }
+        }
+      },
+      "failure": {
+        "text": "大雨で基地が流された。",
+        "gain": {
+          "experiences": [
+            "24"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "study",
+    "label": "勉強をがんばる",
+    "minAge": 7,
+    "maxAge": 19,
+    "gain": {
+      "specialties": {
+        "科学": 1,
+        "考える": 1
+      }
+    },
+    "check": {
+      "specialties": [
+        "科学",
+        "考える",
+        "脳"
+      ],
+      "target": 8,
+      "success": {
+        "text": "成績は学年で一番だった。",
+        "gain": {
+          "specialties": {
+            "脳": 1
+          },
+          "classes": {
+            "professor": 2
+          }
+        }
+      },
+      "failure": {
+        "text": "テストの点は振るわなかったが、調べ方は覚えた。",
+        "gain": {
+          "specialties": {
+            "雑学": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "music",
+    "label": "歌や楽器を習う",
+    "minAge": 5,
+    "maxAge": 19,
+    "gain": {
+      "specialties": {
+        "歌う": 1,
+        "聴く": 1
+      }
+    },
+    "check": {
+      "specialties": [
+        "歌う",
+        "聴く"
+      ],
+      "target": 7,
+      "success": {
+        "text": "発表会で拍手をもらった。あの音は今も耳に残っている。",
+        "gain": {
+          "classes": {
+            "hope": 2
+          },
+          "experiences": [
+            "34"
+          ]
+        }
+      },
+      "failure": {
+        "text": "音を外してばかりだった。それでも歌うのは好きだった。",
+        "gain": {}
+      }
+    }
+  },
+  {
+    "id": "bike",
+    "label": "自転車で遠くまで行く",
+    "minAge": 8,
+    "maxAge": 19,
+    "gain": {
+      "specialties": {
+        "地理": 1,
+        "歩く": 1
+      }
+    },
+    "check": {
+      "specialties": [
+        "地理",
+        "利き脚"
+      ],
+      "target": 7,
+      "success": {
+        "text": "隣の県まで走った。地図は頭の中に入っている。",
+        "gain": {
+          "classes": {
+            "scout": 2
+          }
+        }
+      },
+      "failure": {
+        "text": "迷子になって、知らない町で夜を明かした。",
+        "gain": {
+          "specialties": {
+            "休む": 1
+          },
+          "experiences": [
+            "45"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "outdoor",
+    "label": "家族とキャンプに行く",
+    "minAge": 4,
+    "maxAge": 16,
+    "gain": {
+      "specialties": {
+        "休む": 1,
+        "料理": 1
+      }
+    },
+    "check": {
+      "specialties": [
+        "休む",
+        "料理"
+      ],
+      "target": 7,
+      "success": {
+        "text": "火の起こし方を教わった。火付け道具は今も持っている。",
+        "gain": {
+          "items": [
+            "火付け道具"
+          ],
+          "classes": {
+            "hunter": 1
+          }
+        }
+      },
+      "failure": {
+        "text": "雨でずぶぬれになった。それもいい思い出だ。",
+        "gain": {}
+      }
+    }
+  },
+  {
+    "id": "job",
+    "label": "アルバイトをする",
+    "minAge": 15,
+    "maxAge": 19,
+    "gain": {
+      "specialties": {
+        "休まない": 1,
+        "鑑定": 1
+      }
+    },
+    "check": {
+      "specialties": [
+        "休まない",
+        "伝える"
+      ],
+      "target": 7,
+      "success": {
+        "text": "店長に頼りにされるようになった。大人の世界を少しだけ知った。",
+        "gain": {
+          "classes": {
+            "adult": 2
+          }
+        }
+      },
+      "failure": {
+        "text": "すぐに辞めてしまった。",
+        "gain": {}
+      }
+    }
+  },
+  {
+    "id": "love",
+    "label": "恋をする",
+    "minAge": 11,
+    "maxAge": 19,
+    "gain": {
+      "specialties": {
+        "心臓": 1,
+        "口": 1
+      }
+    },
+    "check": {
+      "specialties": [
+        "伝える",
+        "心臓"
+      ],
+      "target": 8,
+      "success": {
+        "text": "想いを伝えることができた。",
+        "gain": {
+          "classes": {
+            "hope": 1
+          },
+          "experiences": [
+            "33"
+          ]
+        }
+      },
+      "failure": {
+        "text": "結局、何も言えなかった。",
+        "gain": {
+          "experiences": [
+            "33"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "license",
+    "label": "資格の勉強をする",
+    "minAge": 16,
+    "maxAge": 19,
+    "gain": {
+      "specialties": {
+        "機械": 1,
+        "操作": 1
+      }
+    },
+    "check": {
+      "specialties": [
+        "機械",
+        "操作"
+      ],
+      "target": 8,
+      "success": {
+        "text": "免許を取った。車も機械も動かせる。",
+        "gain": {
+          "classes": {
+            "adult": 1,
+            "worker": 1
+          }
+        }
+      },
+      "failure": {
+        "text": "試験には落ちたが、教本は読み込んだ。",
+        "gain": {
+          "specialties": {
+            "雑学": 1
+          }
+        }
+      }
+    }
+  }
+]

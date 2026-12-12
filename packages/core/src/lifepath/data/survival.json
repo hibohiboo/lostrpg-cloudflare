@@ -1,0 +1,899 @@
+[
+  {
+    "id": "food-young",
+    "category": "food",
+    "title": "わけてもらった食べもの",
+    "minAge": 0,
+    "maxAge": 7,
+    "text": "お腹を空かせたあなたに、年上の子が乾いたパンを差し出した。",
+    "options": [
+      {
+        "label": "夢中で食べた",
+        "text": "あの味は一生忘れない。",
+        "gain": {
+          "specialties": {
+            "消化器": 1
+          },
+          "experiences": [
+            "25"
+          ]
+        }
+      },
+      {
+        "label": "「ありがとう」と言った",
+        "text": "その子は少しだけ笑った。",
+        "gain": {
+          "specialties": {
+            "伝える": 1
+          },
+          "classes": {
+            "hope": 1
+          }
+        }
+      },
+      {
+        "label": "もっと小さな子に半分あげた",
+        "text": "あなたの分は減ったけれど、胸はあたたかかった。",
+        "gain": {
+          "specialties": {
+            "手当": 1
+          },
+          "classes": {
+            "mama": 1
+          },
+          "experiences": [
+            "56"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "food-forage",
+    "category": "food",
+    "title": "食料さがし",
+    "minAge": 6,
+    "maxAge": 23,
+    "text": "配給はもうない。食べものは自分で見つけるしかない。",
+    "options": [
+      {
+        "label": "野草を摘む",
+        "check": {
+          "specialties": [
+            "鑑定",
+            "雑学"
+          ],
+          "target": 7,
+          "success": {
+            "text": "薬になる葉を見分けられた。",
+            "gain": {
+              "specialties": {
+                "鑑定": 1
+              },
+              "items": [
+                "コカの葉"
+              ],
+              "classes": {
+                "professor": 1
+              }
+            }
+          },
+          "failure": {
+            "text": "腹をこわした。何の葉だったのかはわからない。",
+            "gain": {
+              "specialties": {
+                "消化器": 1
+              },
+              "items": [
+                "なぞの葉"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "label": "罠を仕掛ける",
+        "check": {
+          "specialties": [
+            "罠",
+            "仕掛ける"
+          ],
+          "target": 8,
+          "success": {
+            "text": "ウサギがかかった。",
+            "gain": {
+              "specialties": {
+                "罠": 1
+              },
+              "items": [
+                "生肉"
+              ],
+              "classes": {
+                "hunter": 2
+              }
+            }
+          },
+          "failure": {
+            "text": "何もかからないまま三日が過ぎた。",
+            "gain": {
+              "specialties": {
+                "待つ": 1
+              },
+              "experiences": [
+                "25"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "label": "廃墟のスーパーを漁る",
+        "check": {
+          "specialties": [
+            "探索",
+            "見つける"
+          ],
+          "target": 7,
+          "success": {
+            "text": "棚の奥にジャーキーが残っていた。",
+            "gain": {
+              "specialties": {
+                "探索": 1
+              },
+              "items": [
+                "ジャーキー",
+                "ジャーキー"
+              ],
+              "classes": {
+                "scout": 1
+              }
+            }
+          },
+          "failure": {
+            "text": "とっくに漁り尽くされていた。",
+            "gain": {
+              "experiences": [
+                "25"
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "food-hunt",
+    "category": "food",
+    "title": "狩り",
+    "minAge": 9,
+    "maxAge": 23,
+    "text": "茂みの向こうに、角の生えたウサギが見えた。変異した獣でも、肉は肉だ。",
+    "options": [
+      {
+        "label": "石を投げて仕留める",
+        "check": {
+          "specialties": [
+            "投げる",
+            "利き腕"
+          ],
+          "target": 8,
+          "success": {
+            "text": "一投で仕留めた。毛皮も剥いだ。",
+            "gain": {
+              "specialties": {
+                "投げる": 1
+              },
+              "items": [
+                "毛皮"
+              ],
+              "classes": {
+                "hunter": 2
+              }
+            }
+          },
+          "failure": {
+            "text": "逃げられた。",
+            "gain": {
+              "specialties": {
+                "利き腕": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "label": "追い込んで捕まえる",
+        "check": {
+          "specialties": [
+            "追い込む",
+            "走る"
+          ],
+          "target": 8,
+          "success": {
+            "text": "仲間と挟み撃ちにした。",
+            "gain": {
+              "specialties": {
+                "追い込む": 1
+              },
+              "items": [
+                "生肉"
+              ],
+              "classes": {
+                "hunter": 1,
+                "fighter": 1
+              }
+            }
+          },
+          "failure": {
+            "text": "角で突かれた。",
+            "gain": {
+              "wound": true
+            }
+          }
+        }
+      },
+      {
+        "label": "見送る",
+        "text": "命を奪う覚悟は、まだなかった。",
+        "gain": {
+          "specialties": {
+            "待つ": 1
+          },
+          "classes": {
+            "hope": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "shelter-young",
+    "category": "shelter",
+    "title": "眠る場所",
+    "minAge": 0,
+    "maxAge": 7,
+    "text": "夜は寒く、暗い。どこで眠ればいいのか、あなたにはわからなかった。",
+    "options": [
+      {
+        "label": "狭いところに潜り込んだ",
+        "text": "棚の下がいちばん安心できた。",
+        "gain": {
+          "specialties": {
+            "しゃがむ": 1,
+            "隠れる": 1
+          },
+          "classes": {
+            "little": 1
+          }
+        }
+      },
+      {
+        "label": "年上の子にくっついて眠った",
+        "text": "その子の寝息を聞きながら眠った。",
+        "gain": {
+          "specialties": {
+            "休む": 1
+          },
+          "experiences": [
+            "23"
+          ]
+        }
+      },
+      {
+        "label": "一晩じゅう泣いていた",
+        "text": "誰も来なかった。",
+        "gain": {
+          "specialties": {
+            "叫ぶ": 1
+          },
+          "experiences": [
+            "45"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "shelter-ruins",
+    "category": "shelter",
+    "title": "廃ビルの夜",
+    "minAge": 6,
+    "maxAge": 23,
+    "text": "日が暮れる。森に呑まれかけたビルで夜を明かすことにした。",
+    "options": [
+      {
+        "label": "屋上に陣取る",
+        "check": {
+          "specialties": [
+            "バランス",
+            "見つける"
+          ],
+          "target": 7,
+          "success": {
+            "text": "遠くまで見渡せた。危険が近づけばすぐにわかる。",
+            "gain": {
+              "specialties": {
+                "見つける": 1
+              },
+              "classes": {
+                "scout": 1
+              }
+            }
+          },
+          "failure": {
+            "text": "足を滑らせかけた。",
+            "gain": {
+              "specialties": {
+                "バランス": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "label": "地下に潜る",
+        "check": {
+          "specialties": [
+            "見つける",
+            "感覚器"
+          ],
+          "target": 8,
+          "success": {
+            "text": "倉庫で懐中電灯を見つけた。",
+            "gain": {
+              "items": [
+                "ライト"
+              ],
+              "specialties": {
+                "探索": 1
+              }
+            }
+          },
+          "failure": {
+            "text": "暗がりで何かに噛まれた。",
+            "gain": {
+              "wound": true,
+              "experiences": [
+                "35"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "label": "入口にバリケードを築く",
+        "text": "ロープと家具で入口をふさいだ。",
+        "gain": {
+          "specialties": {
+            "作る": 1,
+            "塞ぐ": 1
+          },
+          "items": [
+            "ロープ"
+          ],
+          "classes": {
+            "worker": 1,
+            "big": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "shelter-house",
+    "category": "shelter",
+    "title": "無人の家",
+    "minAge": 8,
+    "maxAge": 23,
+    "text": "鍵の開いたままの家を見つけた。持ち主はもういない。",
+    "options": [
+      {
+        "label": "家探しをする",
+        "check": {
+          "specialties": [
+            "探索",
+            "鑑定"
+          ],
+          "target": 6,
+          "success": {
+            "text": "押し入れからリュックサックが出てきた。",
+            "gain": {
+              "specialties": {
+                "探索": 1
+              },
+              "items": [
+                "リュックサック"
+              ]
+            }
+          },
+          "failure": {
+            "text": "見つかったのは古い写真だけだった。",
+            "gain": {
+              "experiences": [
+                "24"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "label": "直して住む",
+        "text": "雨漏りをふさぎ、しばらくここで暮らした。毛布もあった。",
+        "gain": {
+          "specialties": {
+            "作る": 1,
+            "機械": 1
+          },
+          "items": [
+            "毛布"
+          ],
+          "classes": {
+            "worker": 2
+          }
+        }
+      },
+      {
+        "label": "一晩だけ休む",
+        "text": "台所にマッチが残っていた。",
+        "gain": {
+          "specialties": {
+            "休む": 1
+          },
+          "items": [
+            "火付け道具"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "companion-young",
+    "category": "companion",
+    "title": "手をひいてくれた子",
+    "minAge": 0,
+    "maxAge": 7,
+    "text": "ひとりで座り込んでいたあなたに、知らない子が手を差し出した。",
+    "options": [
+      {
+        "label": "ついていった",
+        "text": "その子は、自分の古いリュックをあなたに背負わせてくれた。",
+        "gain": {
+          "specialties": {
+            "歩く": 1
+          },
+          "experiences": [
+            "23"
+          ],
+          "items": [
+            "リュックサック"
+          ]
+        }
+      },
+      {
+        "label": "名前を教えた",
+        "text": "その子はあなたの名前を何度も呼んでくれた。",
+        "gain": {
+          "specialties": {
+            "口": 1
+          },
+          "classes": {
+            "hope": 1
+          }
+        }
+      },
+      {
+        "label": "一緒に歌った",
+        "text": "知っている歌はひとつだけだった。",
+        "gain": {
+          "specialties": {
+            "歌う": 1
+          },
+          "classes": {
+            "hope": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "companion-group",
+    "category": "companion",
+    "title": "子どもたちの群れ",
+    "minAge": 6,
+    "maxAge": 23,
+    "text": "焚き火を囲む子どもたちのグループに出会った。",
+    "options": [
+      {
+        "label": "仲間に入れてもらう",
+        "check": {
+          "specialties": [
+            "伝える",
+            "口"
+          ],
+          "target": 7,
+          "success": {
+            "text": "お下がりのリュックをもらった。ここが居場所になった。",
+            "gain": {
+              "items": [
+                "リュックサック"
+              ],
+              "experiences": [
+                "12"
+              ],
+              "classes": {
+                "hope": 1
+              }
+            }
+          },
+          "failure": {
+            "text": "追い返された。",
+            "gain": {
+              "experiences": [
+                "45"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "label": "見張りを買って出る",
+        "text": "夜通し耳を澄ませた。",
+        "gain": {
+          "specialties": {
+            "聴く": 1,
+            "休まない": 1
+          },
+          "classes": {
+            "scout": 1
+          }
+        }
+      },
+      {
+        "label": "ケンカで認めさせる",
+        "check": {
+          "specialties": [
+            "殴る",
+            "受ける"
+          ],
+          "target": 8,
+          "success": {
+            "text": "リーダーに勝った。",
+            "gain": {
+              "specialties": {
+                "殴る": 1
+              },
+              "classes": {
+                "big": 1,
+                "fighter": 1
+              }
+            }
+          },
+          "failure": {
+            "text": "ひどく殴られた。",
+            "gain": {
+              "wound": true
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "companion-lost",
+    "category": "companion",
+    "title": "はぐれた子",
+    "minAge": 6,
+    "maxAge": 23,
+    "text": "道ばたで小さな子が泣いていた。",
+    "options": [
+      {
+        "label": "連れていく",
+        "text": "その子はあなたから離れなくなった。",
+        "gain": {
+          "specialties": {
+            "歩く": 1
+          },
+          "classes": {
+            "mama": 1
+          },
+          "experiences": [
+            "12"
+          ]
+        }
+      },
+      {
+        "label": "食べものを分ける",
+        "text": "なけなしの食料を分けた。",
+        "gain": {
+          "specialties": {
+            "料理": 1
+          },
+          "classes": {
+            "mama": 1
+          },
+          "experiences": [
+            "56"
+          ]
+        }
+      },
+      {
+        "label": "見なかったことにする",
+        "text": "振り返らなかった。今もときどき夢に見る。",
+        "gain": {
+          "specialties": {
+            "逃げる": 1
+          },
+          "experiences": [
+            "55"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "danger-young",
+    "category": "danger",
+    "title": "変異した獣",
+    "minAge": 0,
+    "maxAge": 7,
+    "text": "大きな獣の影が近づいてくる。",
+    "options": [
+      {
+        "label": "息をひそめた",
+        "text": "獣は通り過ぎていった。",
+        "gain": {
+          "specialties": {
+            "動かない": 1,
+            "隠れる": 1
+          }
+        }
+      },
+      {
+        "label": "大声で泣いた",
+        "check": {
+          "specialties": [
+            "叫ぶ"
+          ],
+          "target": 8,
+          "success": {
+            "text": "声を聞きつけた子どもたちが獣を追い払ってくれた。",
+            "gain": {
+              "experiences": [
+                "23"
+              ]
+            }
+          },
+          "failure": {
+            "text": "獣の爪がかすめた。",
+            "gain": {
+              "wound": true
+            }
+          }
+        }
+      },
+      {
+        "label": "抱えられて逃げた",
+        "text": "あなたを抱えた子は、振り返らずに走った。",
+        "gain": {
+          "specialties": {
+            "受ける": 1
+          },
+          "experiences": [
+            "23"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "danger-beast",
+    "category": "danger",
+    "title": "ツノウサギの群れ",
+    "minAge": 6,
+    "maxAge": 23,
+    "text": "茂みから、角を持つウサギの群れが飛び出してきた。",
+    "options": [
+      {
+        "label": "棒を拾って戦う",
+        "check": {
+          "specialties": [
+            "振る",
+            "殴る"
+          ],
+          "target": 8,
+          "success": {
+            "text": "群れを追い払った。拾った棒は今も手放していない。",
+            "gain": {
+              "specialties": {
+                "振る": 1
+              },
+              "items": [
+                "棍棒"
+              ],
+              "classes": {
+                "fighter": 2
+              }
+            }
+          },
+          "failure": {
+            "text": "角に突かれた。",
+            "gain": {
+              "wound": true
+            }
+          }
+        }
+      },
+      {
+        "label": "逃げる",
+        "check": {
+          "specialties": [
+            "逃げる",
+            "走る"
+          ],
+          "target": 7,
+          "success": {
+            "text": "全力で逃げ切った。",
+            "gain": {
+              "specialties": {
+                "逃げる": 1
+              },
+              "classes": {
+                "scout": 1
+              }
+            }
+          },
+          "failure": {
+            "text": "追いつかれた。",
+            "gain": {
+              "wound": true
+            }
+          }
+        }
+      },
+      {
+        "label": "木の上でやり過ごす",
+        "text": "群れが去るまで木の上で耐えた。",
+        "gain": {
+          "specialties": {
+            "バランス": 1,
+            "待つ": 1
+          },
+          "classes": {
+            "little": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "danger-nushi",
+    "category": "danger",
+    "title": "ヌシの影",
+    "minAge": 10,
+    "maxAge": 23,
+    "text": "森の奥に、ひときわ大きな影がいる。この辺りのヌシだ。",
+    "options": [
+      {
+        "label": "遠くから観察する",
+        "text": "動きの癖を覚えた。",
+        "gain": {
+          "specialties": {
+            "考える": 1,
+            "見つける": 1
+          },
+          "classes": {
+            "professor": 1,
+            "scout": 1
+          }
+        }
+      },
+      {
+        "label": "仲間を逃がすために立ちふさがる",
+        "check": {
+          "specialties": [
+            "塞ぐ",
+            "受ける"
+          ],
+          "target": 9,
+          "success": {
+            "text": "全員が逃げ切った。",
+            "gain": {
+              "specialties": {
+                "塞ぐ": 1
+              },
+              "classes": {
+                "big": 2
+              },
+              "experiences": [
+                "56"
+              ]
+            }
+          },
+          "failure": {
+            "text": "仲間は助かった。あなたは死にかけた。",
+            "gain": {
+              "wound": true,
+              "experiences": [
+                "66"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "label": "隠れてやり過ごす",
+        "text": "ヌシの足音が遠ざかるまで、息を止めていた。",
+        "gain": {
+          "specialties": {
+            "隠れる": 1
+          },
+          "experiences": [
+            "36"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "danger-fever",
+    "category": "danger",
+    "title": "熱病",
+    "minAge": 6,
+    "maxAge": 23,
+    "text": "仲間のあいだで熱病が流行った。",
+    "options": [
+      {
+        "label": "薬を探しに行く",
+        "check": {
+          "specialties": [
+            "鑑定",
+            "探索"
+          ],
+          "target": 8,
+          "success": {
+            "text": "薬局跡で鎮痛剤を見つけた。",
+            "gain": {
+              "items": [
+                "鎮痛剤"
+              ],
+              "classes": {
+                "professor": 1
+              }
+            }
+          },
+          "failure": {
+            "text": "何も見つからなかった。",
+            "gain": {
+              "experiences": [
+                "24"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "label": "看病する",
+        "text": "眠らずに額の布を取り替え続けた。",
+        "gain": {
+          "specialties": {
+            "手当": 1,
+            "休まない": 1
+          },
+          "classes": {
+            "mama": 1
+          }
+        }
+      },
+      {
+        "label": "自分も倒れたが耐えた",
+        "text": "生き延びた。",
+        "gain": {
+          "specialties": {
+            "耐える": 1,
+            "心臓": 1
+          }
+        }
+      }
+    ]
+  }
+]

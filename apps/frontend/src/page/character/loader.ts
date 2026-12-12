@@ -1,6 +1,7 @@
 import { characterApi } from '@lostrpg/frontend/entities/character';
 import { recordApi, setRecord } from '@lostrpg/frontend/entities/record';
 import { resetCharacter, setCharacter } from '@lostrpg/frontend/features/character';
+import { LIFEPATH_CHARACTER_KEY } from '@lostrpg/frontend/features/lifepath';
 import type { LoaderFunctionArgs } from 'react-router';
 
 export const createCharacterLoader =
@@ -23,10 +24,20 @@ export const createCharacterLoader =
     return character;
   };
 // 新規作成ページを開いたとき、前に編集していたデータが残らないようにリセットする
-export const createCharacterCreateLoader = (dispatch: AppDispatch) => () => {
-  dispatch(resetCharacter());
-  return null;
-};
+// ライフパス（/lifepath）から来たときは、その結果を初期値にする
+export const createCharacterCreateLoader =
+  (dispatch: AppDispatch) =>
+  ({ request }: LoaderFunctionArgs) => {
+    dispatch(resetCharacter());
+    if (new URL(request.url).searchParams.get('from') === 'lifepath') {
+      const saved = sessionStorage.getItem(LIFEPATH_CHARACTER_KEY);
+      if (saved) {
+        sessionStorage.removeItem(LIFEPATH_CHARACTER_KEY);
+        dispatch(setCharacter(JSON.parse(saved)));
+      }
+    }
+    return null;
+  };
 
 export const createRecordLoader =
   (dispatch: AppDispatch) =>

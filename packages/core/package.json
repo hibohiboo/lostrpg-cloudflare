@@ -9,7 +9,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "eslint . --fix",
-    "ncu": "ncu -u"
+    "ncu": "ncu -u",
+    "lifepath:balance": "bun scripts/lifepath-balance.ts"
   },
   "dependencies": {
     "@lostrpg/schemas": "workspace:*"

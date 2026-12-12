@@ -1,0 +1,45 @@
+[
+  {
+    "id": "region",
+    "title": "生まれた地域",
+    "entries": [
+      { "id": "metro", "label": "大都市", "text": "人と車とビルの街に生まれた。", "p": 30, "gain": { "specialties": { "地理": 1, "反応": 1 } } },
+      { "id": "city", "label": "地方都市", "text": "駅前に商店街の残る街に生まれた。", "p": 30, "gain": { "specialties": { "歩く": 1, "伝える": 1 } } },
+      { "id": "suburb", "label": "郊外の住宅地", "text": "同じ形の家が並ぶ住宅地に生まれた。", "p": 20, "gain": { "specialties": { "走る": 1, "隠れる": 1 } } },
+      { "id": "farm", "label": "農村", "text": "田んぼと畑に囲まれた村に生まれた。", "p": 10, "gain": { "specialties": { "耐える": 1, "料理": 1 }, "classes": { "hunter": 1 } } },
+      { "id": "coast", "label": "海辺の町", "text": "潮の匂いのする港町に生まれた。", "p": 6, "gain": { "specialties": { "泳ぐ": 2 }, "classes": { "hunter": 1 } } },
+      { "id": "mountain", "label": "山あいの集落", "text": "山に抱かれた小さな集落に生まれた。", "p": 3, "gain": { "specialties": { "追跡": 1, "歩く": 1 }, "classes": { "hunter": 2 } } },
+      { "id": "island", "label": "離島", "text": "船でしか行けない島に生まれた。", "p": 1, "gain": { "specialties": { "泳ぐ": 1, "待つ": 1 }, "experiences": ["22"] } }
+    ]
+  },
+  {
+    "id": "family",
+    "title": "家庭",
+    "entries": [
+      { "id": "dual", "label": "共働きの家", "text": "鍵っ子だった。ひとりで留守番するのには慣れていた。", "p": 30, "gain": { "specialties": { "待つ": 1 } } },
+      { "id": "big", "label": "大家族", "text": "いつも誰かの声がする、にぎやかな家だった。", "p": 15, "gain": { "specialties": { "叫ぶ": 1 }, "classes": { "mama": 1 }, "experiences": ["13"] } },
+      { "id": "single", "label": "ひとり親の家", "text": "親はいつも忙しそうだった。そのぶん、ふたりの時間は大切だった。", "p": 15, "gain": { "specialties": { "料理": 1 }, "classes": { "mama": 1 } } },
+      { "id": "grand", "label": "祖父母と暮らす家", "text": "昔の話をたくさん聞いて育った。", "p": 10, "gain": { "specialties": { "雑学": 1 }, "classes": { "professor": 1 } } },
+      { "id": "shop", "label": "店をやっている家", "text": "店先が遊び場だった。品物の目利きは自然と身についた。", "p": 10, "gain": { "specialties": { "鑑定": 1 }, "classes": { "worker": 1 } } },
+      { "id": "move", "label": "転勤の多い家", "text": "引っ越しばかりで、すぐに新しい土地に馴染む術を覚えた。", "p": 8, "gain": { "specialties": { "地理": 1 }, "classes": { "scout": 1 } } },
+      { "id": "facility", "label": "施設", "text": "たくさんの兄弟のいる施設で育った。", "p": 7, "gain": { "specialties": { "伝える": 1 }, "classes": { "hope": 1 } } },
+      { "id": "lab", "label": "研究者の家", "text": "家にはわけのわからない本と機械が積まれていた。", "p": 3, "gain": { "specialties": { "科学": 1 }, "classes": { "professor": 2 } } },
+      { "id": "sdf", "label": "自衛官の家", "text": "朝はラッパのような目覚ましで起こされた。", "p": 2, "gain": { "specialties": { "休まない": 1 }, "classes": { "fighter": 2 } } }
+    ]
+  },
+  {
+    "id": "talent",
+    "title": "素質",
+    "entries": [
+      { "id": "big", "label": "体が大きい", "text": "クラスでいちばん背が高かった。", "p": 12, "gain": { "specialties": { "受ける": 1 }, "classes": { "big": 3 } } },
+      { "id": "little", "label": "体が小さい", "text": "いつも前から数えたほうが早かった。", "p": 12, "gain": { "specialties": { "隠れる": 1 }, "classes": { "little": 3 } } },
+      { "id": "worker", "label": "手先が器用", "text": "壊れたおもちゃを直すのが好きだった。", "p": 12, "gain": { "specialties": { "作る": 1 }, "classes": { "worker": 3 } } },
+      { "id": "professor", "label": "物知り", "text": "なんでも知りたがった。", "p": 12, "gain": { "specialties": { "雑学": 1 }, "classes": { "professor": 3 } } },
+      { "id": "fighter", "label": "運動神経がいい", "text": "かけっこでは誰にも負けなかった。", "p": 12, "gain": { "specialties": { "走る": 1 }, "classes": { "fighter": 3 } } },
+      { "id": "scout", "label": "目ざとい", "text": "なくし物を見つけるのが得意だった。", "p": 12, "gain": { "specialties": { "見つける": 1 }, "classes": { "scout": 3 } } },
+      { "id": "hunter", "label": "狙いが正確", "text": "石投げで缶を倒すのが上手かった。", "p": 10, "gain": { "specialties": { "投げる": 1 }, "classes": { "hunter": 3 } } },
+      { "id": "mama", "label": "世話好き", "text": "泣いている子を放っておけなかった。", "p": 10, "gain": { "specialties": { "手当": 1 }, "classes": { "mama": 3 } } },
+      { "id": "hope", "label": "まわりを明るくする", "text": "いるだけでその場が明るくなった。", "p": 8, "gain": { "specialties": { "歌う": 1 }, "classes": { "hope": 3 } } }
+    ]
+  }
+]
