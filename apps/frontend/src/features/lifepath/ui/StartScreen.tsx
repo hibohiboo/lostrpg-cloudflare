@@ -4,10 +4,10 @@ import { randomSeed } from '../lib/share';
 
 const bandText: Record<ReturnType<typeof ageBand>, string> = {
   newborn: '崩壊のあとに生まれた。昔の暮らしは、話でしか知らない。',
-  fragment: '崩壊のとき0〜4歳。断片的な記憶しかない。',
-  child: '崩壊のとき5〜9歳。親や先生の顔は覚えている。',
-  youth: '崩壊のとき10〜14歳。読み書きや社会の仕組みを知っている。',
-  elder: '崩壊のとき15歳以上。もう子どもとは言えない年だった。',
+  fragment: '崩壊のとき0〜4歳。覚えているのは、誰かのぬくもりと匂いだけ。',
+  child: '崩壊のとき5〜9歳。呼べば振り向いてくれた顔を、まだ覚えている。',
+  youth: '崩壊のとき10〜14歳。教室のざわめきも、駅の改札も、ちゃんと覚えている。',
+  elder: '崩壊のとき15歳以上。あと少しだけ、子どもでいられるはずだった。',
 };
 
 const collapseText = (age: number) => {
