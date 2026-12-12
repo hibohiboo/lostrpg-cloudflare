@@ -1,4 +1,4 @@
-import { specialties as allSpecialties } from '../game-data/speciality';
+import { specialties as allSpecialties, damagedWithSurroundings } from '../game-data/speciality';
 import {
   abilityGroupOf,
   abilitySpecialtyName,
@@ -407,7 +407,8 @@ export const buildCharacter = (
     willPower: 10,
     statusAilments: [],
     carryingCapacity: CARRYING_CAPACITY,
-    damagedSpecialties: woundPart ? [woundPart] : [],
+    // ＜キズ＞の身体部位と、その周囲8マスの特技は使用不能（ルールブック：部位ダメージ）
+    damagedSpecialties: woundPart ? damagedWithSurroundings(woundPart) : [],
     summary,
     freeWriting,
     quote: '',

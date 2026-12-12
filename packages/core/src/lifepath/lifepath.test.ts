@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { classList } from '../game-data/character';
 import { items } from '../game-data/item';
+import { bodyParts, damagedWithSurroundings } from '../game-data/speciality';
 import {
   abilityReachable,
   allBelongings,
@@ -209,9 +210,11 @@ describe('できあがるキャラクターがルールを守る', () => {
     r.belongings.bags.forEach((b) =>
       expect(b.items.reduce((s, n) => s + findItem(n)!.weight, 0)).toBeLessThanOrEqual(b.capacity),
     );
-    // キズモノなら部位ダメージが1つ。キズモノでなければなし
-    if (ids.includes('wounded')) expect(r.character.damagedSpecialties).toHaveLength(1);
-    else expect(r.character.damagedSpecialties).toHaveLength(0);
+    // キズモノなら部位ダメージが1つ（＜キズ＞）と、その周囲8マスの特技が使用不能。キズモノでなければなし
+    if (ids.includes('wounded')) {
+      expect(r.character.damagedSpecialties.filter((x) => bodyParts.includes(x))).toEqual([r.woundPart]);
+      expect(r.character.damagedSpecialties).toEqual(damagedWithSurroundings(r.woundPart!));
+    } else expect(r.character.damagedSpecialties).toHaveLength(0);
   });
 });
 
@@ -397,5 +400,18 @@ describe('持ち物', () => {
       .forEach(({ age, seed, state }) =>
         expect(replayLifepath(age, seed, state.choices).items).toEqual(state.items),
       );
+  });
+});
+
+describe('部位ダメージ（ルールブック：周囲8マスの特技も使用不能。ギャップは無視）', () => {
+  it('《脳》なら、まわりの8つの特技も使えない', () => {
+    expect(damagedWithSurroundings('脳').sort()).toEqual(
+      ['脳', '雑学', '閃く', '撃つ', '機械', '掴む', '作る', '考える', '投げる'].sort(),
+    );
+  });
+  it('分野の端なら、ある分だけ', () => {
+    expect(damagedWithSurroundings('口').sort()).toEqual(
+      ['口', '料理', '叫ぶ', '刺す', '伝える', '振る', '歌う', '噛む', '締める'].sort(),
+    );
   });
 });
