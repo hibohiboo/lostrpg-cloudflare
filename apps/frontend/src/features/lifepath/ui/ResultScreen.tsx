@@ -8,6 +8,7 @@ import {
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { SpecialtiesTable } from '@lostrpg/frontend/shared/ui';
+import { trackRegister, trackShare } from '../lib/analytics';
 import { LIFEPATH_CHARACTER_KEY, toSearch } from '../lib/share';
 
 const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
@@ -51,6 +52,7 @@ export const ResultScreen = ({
   const tweetUrl = `https://twitter.com/intent/tweet?${new URLSearchParams({ text: tweetText, url }).toString()}`;
 
   const share = async () => {
+    trackShare(state.age);
     if (navigator.share) {
       try {
         await navigator.share({ text: shareText });
@@ -64,6 +66,7 @@ export const ResultScreen = ({
   };
 
   const register = () => {
+    trackRegister(state.age);
     sessionStorage.setItem(LIFEPATH_CHARACTER_KEY, JSON.stringify({ ...character, name }));
     navigate('/character/create?from=lifepath');
   };
