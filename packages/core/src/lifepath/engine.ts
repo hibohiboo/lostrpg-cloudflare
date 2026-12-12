@@ -260,7 +260,7 @@ const makePrompt = (ctx: Ctx, scene: Scene): Prompt => {
   const { data, state } = ctx;
   switch (scene.kind) {
     case 'birth':
-      return drawPrompt(ctx, data.birth, '生まれ', '');
+      return drawPrompt(ctx, data.birth, '生まれ', 'まだ街に明かりが灯っていたころ、あなたは生まれた。');
     case 'newbornBirth':
       return drawPrompt(
         ctx,
