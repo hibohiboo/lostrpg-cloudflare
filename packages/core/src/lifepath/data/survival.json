@@ -5027,5 +5027,1762 @@
         }
       }
     ]
+  },
+  {
+    "id": "t-big",
+    "category": "danger",
+    "title": "崩れた通路",
+    "talents": [
+      "big"
+    ],
+    "weight": 4,
+    "minAge": 4,
+    "text": "地震で傾いたビルの通路が、瓦礫でふさがっていた。向こう側には、閉じ込められた子どもの泣き声がする。小さな子たちが、いっせいにあなたを見上げた。",
+    "options": [
+      {
+        "label": "瓦礫を押しのける",
+        "check": {
+          "specialties": [
+            "受ける",
+            "耐える"
+          ],
+          "target": 7,
+          "success": {
+            "text": "肩で押すと、コンクリートの塊がずるりと動いた。泣いていた子が、あなたの胸に飛び込んできた。",
+            "gain": {
+              "specialties": {
+                "受ける": 1
+              },
+              "classes": {
+                "big": 2
+              },
+              "experiences": [
+                "12"
+              ]
+            }
+          },
+          "failure": {
+            "text": "びくともしなかった。結局、別の道を探すのに丸一日かかった。",
+            "gain": {
+              "specialties": {
+                "耐える": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "label": "みんなの盾になって先に進む",
+        "text": "大きな背中の後ろに、小さな子たちが一列に並んだ。",
+        "gain": {
+          "specialties": {
+            "受ける": 1
+          },
+          "classes": {
+            "big": 1,
+            "mama": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "t-little",
+    "category": "shelter",
+    "title": "狭い通気口",
+    "talents": [
+      "little"
+    ],
+    "weight": 4,
+    "minAge": 4,
+    "text": "倉庫の扉は鎖で閉ざされていた。けれど壁の上のほうに、細い通気口が口を開けている。大人なら肩も入らない。あなたなら、通れるかもしれない。",
+    "options": [
+      {
+        "label": "通気口にもぐり込む",
+        "check": {
+          "specialties": [
+            "隠れる",
+            "しゃがむ"
+          ],
+          "target": 7,
+          "success": {
+            "text": "ほこりまみれで抜けた先は、手つかずの倉庫だった。内側から鍵を開けると、みんなが歓声をあげた。",
+            "gain": {
+              "specialties": {
+                "しゃがむ": 1
+              },
+              "items": [
+                "毛布",
+                "ジャーキー"
+              ],
+              "classes": {
+                "little": 2
+              }
+            }
+          },
+          "failure": {
+            "text": "途中でつかえて、引っぱり出してもらった。肘をすりむいた。",
+            "gain": {
+              "specialties": {
+                "耐える": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "label": "やめておく",
+        "text": "狭くて暗い穴は、何かの巣かもしれなかった。",
+        "gain": {
+          "specialties": {
+            "予感": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "t-worker",
+    "category": "shelter",
+    "title": "止まった井戸ポンプ",
+    "talents": [
+      "worker"
+    ],
+    "weight": 4,
+    "minAge": 4,
+    "text": "公園の手押しポンプが、錆びついて動かない。水道はとっくに止まっている。分解すれば直せるかもしれない、とあなたの指がうずいた。",
+    "options": [
+      {
+        "label": "ポンプを分解する",
+        "check": {
+          "specialties": [
+            "機械",
+            "作る"
+          ],
+          "target": 7,
+          "success": {
+            "text": "錆を落として革のパッキンを替えると、冷たい水がほとばしった。",
+            "gain": {
+              "specialties": {
+                "機械": 1
+              },
+              "classes": {
+                "worker": 2
+              },
+              "experiences": [
+                "L7"
+              ]
+            }
+          },
+          "failure": {
+            "text": "ねじを一本なくして、元にも戻せなくなった。",
+            "gain": {
+              "specialties": {
+                "作る": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "label": "部品だけいただく",
+        "text": "外したパイプは、ちょうどいい武器になった。",
+        "gain": {
+          "specialties": {
+            "作る": 1
+          },
+          "items": [
+            "棍棒"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "t-professor",
+    "category": "food",
+    "title": "毒きのこ",
+    "talents": [
+      "professor"
+    ],
+    "weight": 4,
+    "minAge": 4,
+    "text": "雨のあとの林に、きのこがびっしり生えた。腹をすかせた仲間が手を伸ばす。図鑑で見た覚えのある形だった。",
+    "options": [
+      {
+        "label": "食べられるものを選り分ける",
+        "check": {
+          "specialties": [
+            "雑学",
+            "鑑定"
+          ],
+          "target": 7,
+          "success": {
+            "text": "ひだの色で見分けた。その夜のきのこ汁で、誰もお腹をこわさなかった。",
+            "gain": {
+              "specialties": {
+                "鑑定": 1
+              },
+              "items": [
+                "ジャーキー"
+              ],
+              "classes": {
+                "professor": 2
+              }
+            }
+          },
+          "failure": {
+            "text": "自信のあったひとつが外れだった。みんなで一晩うなった。",
+            "gain": {
+              "specialties": {
+                "消化器": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "label": "全部やめさせる",
+        "text": "文句を言われたが、命には代えられない。",
+        "gain": {
+          "specialties": {
+            "伝える": 1
+          },
+          "classes": {
+            "professor": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "t-fighter",
+    "category": "danger",
+    "title": "追ってくる野犬",
+    "talents": [
+      "fighter"
+    ],
+    "weight": 4,
+    "minAge": 4,
+    "text": "飢えた野犬の群れが、年下の子を追いかけている。あなたの足なら、群れを引きつけて走り切れるかもしれない。",
+    "options": [
+      {
+        "label": "囮になって走る",
+        "check": {
+          "specialties": [
+            "走る",
+            "逃げる"
+          ],
+          "target": 7,
+          "success": {
+            "text": "群れを川まで引っぱり、飛び込んで振り切った。",
+            "gain": {
+              "specialties": {
+                "走る": 1
+              },
+              "classes": {
+                "fighter": 2
+              },
+              "experiences": [
+                "12"
+              ]
+            }
+          },
+          "failure": {
+            "text": "追いつかれ、ふくらはぎを噛まれた。それでも、子どもは逃げ切った。",
+            "gain": {
+              "specialties": {
+                "耐える": 1
+              },
+              "wound": true
+            }
+          }
+        }
+      },
+      {
+        "label": "棒を拾って立ち向かう",
+        "text": "振り回した棒に、犬たちはひるんで去った。",
+        "gain": {
+          "specialties": {
+            "振る": 1
+          },
+          "items": [
+            "棍棒"
+          ],
+          "classes": {
+            "fighter": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "t-scout",
+    "category": "food",
+    "title": "隠された貯蔵庫",
+    "talents": [
+      "scout"
+    ],
+    "weight": 4,
+    "minAge": 4,
+    "text": "空き家の床板の一枚だけ、釘が新しい。ほかの誰も気づかずに通り過ぎていった。",
+    "options": [
+      {
+        "label": "床板をはがす",
+        "check": {
+          "specialties": [
+            "見つける",
+            "探索"
+          ],
+          "target": 7,
+          "success": {
+            "text": "床下には、誰かが隠した缶詰と飴がぎっしり詰まっていた。",
+            "gain": {
+              "specialties": {
+                "見つける": 1
+              },
+              "items": [
+                "缶詰",
+                "嗜好品",
+                "嗜好品"
+              ],
+              "classes": {
+                "scout": 2
+              }
+            }
+          },
+          "failure": {
+            "text": "空っぽだった。誰かが先に持ち去ったらしい。",
+            "gain": {
+              "specialties": {
+                "探索": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "label": "持ち主が戻るかもしれないと、そっとしておく",
+        "text": "数日後、床板の上に飴がひとつ置いてあった。",
+        "gain": {
+          "items": [
+            "嗜好品"
+          ],
+          "experiences": [
+            "56"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "t-hunter",
+    "category": "food",
+    "title": "屋根の上のハト",
+    "talents": [
+      "hunter"
+    ],
+    "weight": 4,
+    "minAge": 4,
+    "text": "駅の屋根に、ハトが群れている。石を投げれば届く距離だ。今夜の夕飯がかかっていた。",
+    "options": [
+      {
+        "label": "石を投げる",
+        "check": {
+          "specialties": [
+            "投げる",
+            "撃つ"
+          ],
+          "target": 7,
+          "success": {
+            "text": "一羽が落ちた。焼いた肉の匂いに、仲間が集まってきた。",
+            "gain": {
+              "specialties": {
+                "投げる": 1
+              },
+              "items": [
+                "生肉"
+              ],
+              "classes": {
+                "hunter": 2
+              }
+            }
+          },
+          "failure": {
+            "text": "群れはいっせいに飛び立った。",
+            "gain": {
+              "specialties": {
+                "待つ": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "label": "スリングを作る",
+        "text": "ゴムと革で作った投石器は、手になじんだ。",
+        "gain": {
+          "specialties": {
+            "作る": 1
+          },
+          "items": [
+            "スリング"
+          ],
+          "classes": {
+            "hunter": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "t-mama",
+    "category": "companion",
+    "title": "熱を出した子",
+    "talents": [
+      "mama"
+    ],
+    "weight": 4,
+    "minAge": 4,
+    "text": "仲間の小さな子が、夜中に熱を出した。うわごとで母親を呼んでいる。薬はない。",
+    "options": [
+      {
+        "label": "一晩じゅう看病する",
+        "check": {
+          "specialties": [
+            "手当",
+            "休まない"
+          ],
+          "target": 7,
+          "success": {
+            "text": "濡らした布を替え続けた。朝には、熱が引いていた。",
+            "gain": {
+              "specialties": {
+                "手当": 1
+              },
+              "classes": {
+                "mama": 2
+              },
+              "experiences": [
+                "12"
+              ]
+            }
+          },
+          "failure": {
+            "text": "熱は三日続いた。あなたも倒れかけたが、その子は生き延びた。",
+            "gain": {
+              "specialties": {
+                "休まない": 1
+              },
+              "classes": {
+                "mama": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "label": "薬を探しに走る",
+        "text": "薬局の奥に、鎮痛剤がひと箱だけ残っていた。",
+        "gain": {
+          "specialties": {
+            "探索": 1
+          },
+          "items": [
+            "鎮痛剤"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "t-hope",
+    "category": "companion",
+    "title": "うつむいた仲間",
+    "talents": [
+      "hope"
+    ],
+    "weight": 4,
+    "minAge": 4,
+    "text": "長い雨が続き、誰も口をきかなくなった。焚き火の前で、みんながうつむいている。",
+    "options": [
+      {
+        "label": "歌いはじめる",
+        "check": {
+          "specialties": [
+            "歌う",
+            "伝える"
+          ],
+          "target": 7,
+          "success": {
+            "text": "ひとり、またひとりと声が重なった。その夜は、ひさしぶりに笑い声が聞こえた。",
+            "gain": {
+              "specialties": {
+                "歌う": 1
+              },
+              "classes": {
+                "hope": 2
+              }
+            }
+          },
+          "failure": {
+            "text": "声はかすれて、誰も続かなかった。でも、誰かがそっと肩を叩いてくれた。",
+            "gain": {
+              "specialties": {
+                "耐える": 1
+              },
+              "experiences": [
+                "45"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "label": "明日の話をする",
+        "text": "晴れたら何をするか、みんなで指を折って数えた。",
+        "gain": {
+          "specialties": {
+            "伝える": 1
+          },
+          "classes": {
+            "hope": 1
+          },
+          "experiences": [
+            "34"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "t-loud",
+    "category": "danger",
+    "title": "はぐれた仲間",
+    "talents": [
+      "loud"
+    ],
+    "weight": 4,
+    "minAge": 4,
+    "text": "霧の濃い朝、食料探しに出た仲間がひとり戻らない。森のどこかで、迷っているはずだ。",
+    "options": [
+      {
+        "label": "大声で呼ぶ",
+        "check": {
+          "specialties": [
+            "叫ぶ",
+            "伝える"
+          ],
+          "target": 7,
+          "success": {
+            "text": "あなたの声が谷に響き、遠くから返事が聞こえた。",
+            "gain": {
+              "specialties": {
+                "叫ぶ": 1
+              },
+              "classes": {
+                "hope": 1,
+                "fighter": 1
+              }
+            }
+          },
+          "failure": {
+            "text": "声を聞きつけたのは、仲間ではなかった。茂みが揺れ、あなたは走って逃げた。",
+            "gain": {
+              "specialties": {
+                "逃げる": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "label": "声を潜めて探す",
+        "text": "大声は、ここでは危ない。足跡をたどった。",
+        "gain": {
+          "specialties": {
+            "追跡": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "t-coward",
+    "category": "danger",
+    "title": "いやな予感",
+    "talents": [
+      "coward"
+    ],
+    "weight": 4,
+    "minAge": 4,
+    "text": "仲間が、見つけたばかりのスーパーに入ろうとしている。けれどあなたは、どうしても足が動かなかった。中が静かすぎる。",
+    "options": [
+      {
+        "label": "「やめよう」と止める",
+        "check": {
+          "specialties": [
+            "予感",
+            "聴く"
+          ],
+          "target": 7,
+          "success": {
+            "text": "直後に、店の奥から何かのうなり声がした。みんな、あなたの言うことを聞いてよかったと言った。",
+            "gain": {
+              "specialties": {
+                "予感": 1
+              },
+              "classes": {
+                "scout": 2
+              }
+            }
+          },
+          "failure": {
+            "text": "誰も聞いてくれなかった。あなたは外で待ち、悲鳴を聞いて、逃げてくる仲間と走った。",
+            "gain": {
+              "specialties": {
+                "逃げる": 1
+              },
+              "experiences": [
+                "35"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "label": "ひとりで物陰に隠れる",
+        "text": "震えながら、すべてが過ぎるのを待った。",
+        "gain": {
+          "specialties": {
+            "隠れる": 1
+          },
+          "classes": {
+            "little": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "t-stubborn",
+    "category": "danger",
+    "title": "縄張り争い",
+    "talents": [
+      "stubborn"
+    ],
+    "weight": 4,
+    "minAge": 4,
+    "text": "別の子どもの集団が、あなたたちの寝床を明け渡せと言ってきた。相手のほうが人数が多い。",
+    "options": [
+      {
+        "label": "一歩も引かない",
+        "check": {
+          "specialties": [
+            "耐える",
+            "殴る"
+          ],
+          "target": 8,
+          "success": {
+            "text": "殴られても、殴られても立ち上がった。相手のほうが先に音をあげた。",
+            "gain": {
+              "specialties": {
+                "耐える": 1
+              },
+              "classes": {
+                "fighter": 2
+              }
+            }
+          },
+          "failure": {
+            "text": "結局、追い出された。けれどあなたは、あの顔を忘れなかった。",
+            "gain": {
+              "specialties": {
+                "殴る": 1
+              },
+              "experiences": [
+                "36"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "label": "勝負で決めようと持ちかける",
+        "text": "かけっこで勝ち、寝床は守られた。",
+        "gain": {
+          "specialties": {
+            "走る": 1
+          },
+          "classes": {
+            "fighter": 1,
+            "hope": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "t-animal",
+    "category": "companion",
+    "title": "怪我をしたタヌキ",
+    "talents": [
+      "animal"
+    ],
+    "weight": 4,
+    "minAge": 4,
+    "text": "罠にかかったタヌキが、足を引きずっていた。仲間は「食べよう」と言った。",
+    "options": [
+      {
+        "label": "手当てして放してやる",
+        "check": {
+          "specialties": [
+            "手当",
+            "追跡"
+          ],
+          "target": 7,
+          "success": {
+            "text": "放したタヌキは、何度も振り返った。それから、ときどきキャンプの近くに姿を見せるようになった。",
+            "gain": {
+              "specialties": {
+                "手当": 1
+              },
+              "classes": {
+                "hunter": 1,
+                "tamer": 2
+              },
+              "experiences": [
+                "56"
+              ]
+            }
+          },
+          "failure": {
+            "text": "噛まれた。タヌキは森に逃げていった。",
+            "gain": {
+              "specialties": {
+                "噛む": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "label": "仲間に従う",
+        "text": "生きるためだ。そう言い聞かせて、皮をはいだ。",
+        "gain": {
+          "specialties": {
+            "斬る": 1
+          },
+          "items": [
+            "生肉",
+            "毛皮"
+          ],
+          "classes": {
+            "hunter": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "t-climber",
+    "category": "shelter",
+    "title": "木の上の寝床",
+    "talents": [
+      "climber"
+    ],
+    "weight": 4,
+    "minAge": 4,
+    "text": "地面で眠るのは危なかった。夜になると、何かが森を歩き回る。大きな楠の枝が、ちょうど寝台のように張り出していた。",
+    "options": [
+      {
+        "label": "木の上に寝床を作る",
+        "check": {
+          "specialties": [
+            "跳ぶ",
+            "バランス"
+          ],
+          "target": 7,
+          "success": {
+            "text": "枝に板を渡し、ロープで縛った。木の上の夜は、静かで、星が近かった。",
+            "gain": {
+              "specialties": {
+                "バランス": 1
+              },
+              "items": [
+                "ロープ"
+              ],
+              "classes": {
+                "little": 1,
+                "scout": 1
+              }
+            }
+          },
+          "failure": {
+            "text": "足を滑らせて落ちた。腰を打ったが、骨は無事だった。",
+            "gain": {
+              "specialties": {
+                "落ちる": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "label": "見張り台にする",
+        "text": "高い枝からは、森の向こうまで見渡せた。",
+        "gain": {
+          "specialties": {
+            "見つける": 1
+          },
+          "classes": {
+            "scout": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "t-swimmer",
+    "category": "danger",
+    "title": "濁流",
+    "talents": [
+      "swimmer"
+    ],
+    "weight": 4,
+    "minAge": 4,
+    "text": "大雨のあと、川が茶色い濁流になった。流されていく子どもが、木の枝にしがみついている。",
+    "options": [
+      {
+        "label": "飛び込んで助ける",
+        "check": {
+          "specialties": [
+            "泳ぐ",
+            "掴む"
+          ],
+          "target": 8,
+          "success": {
+            "text": "水の重さに逆らって泳ぎ、その子の腕をつかんで岸に引きずり上げた。",
+            "gain": {
+              "specialties": {
+                "泳ぐ": 1
+              },
+              "classes": {
+                "fighter": 2
+              },
+              "experiences": [
+                "12"
+              ]
+            }
+          },
+          "failure": {
+            "text": "あと少しで手が届かなかった。その子の顔は、今も夢に出る。",
+            "gain": {
+              "specialties": {
+                "泳ぐ": 1
+              },
+              "experiences": [
+                "35"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "label": "ロープを投げる",
+        "text": "三度目で、ロープは子どもの手に届いた。",
+        "gain": {
+          "specialties": {
+            "投げる": 1
+          },
+          "items": [
+            "ロープ"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "t-strong",
+    "category": "shelter",
+    "title": "倒れた冷蔵庫",
+    "talents": [
+      "strong"
+    ],
+    "weight": 4,
+    "minAge": 4,
+    "text": "コンビニの奥で、業務用の冷蔵庫が倒れて扉をふさいでいた。その向こうに、倉庫の扉が見える。",
+    "options": [
+      {
+        "label": "持ち上げる",
+        "check": {
+          "specialties": [
+            "掴む",
+            "耐える"
+          ],
+          "target": 7,
+          "success": {
+            "text": "顔を真っ赤にして持ち上げた。倉庫には、水と缶詰が残っていた。",
+            "gain": {
+              "specialties": {
+                "掴む": 1
+              },
+              "items": [
+                "缶詰",
+                "ポリタンク"
+              ],
+              "classes": {
+                "big": 2
+              }
+            }
+          },
+          "failure": {
+            "text": "指を挟んだ。冷蔵庫はびくともしなかった。",
+            "gain": {
+              "specialties": {
+                "耐える": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "label": "てこを使う",
+        "text": "鉄パイプを差し込んで、少しずつずらした。",
+        "gain": {
+          "specialties": {
+            "考える": 1
+          },
+          "items": [
+            "バール"
+          ],
+          "classes": {
+            "worker": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "t-glutton",
+    "category": "food",
+    "title": "ごちそう作り",
+    "talents": [
+      "glutton"
+    ],
+    "weight": 4,
+    "minAge": 4,
+    "text": "手に入ったのは、しなびた野菜と、少しの干し肉と、正体のわからない缶詰。仲間たちは、ため息をついた。",
+    "options": [
+      {
+        "label": "みんなでごちそうを作る",
+        "check": {
+          "specialties": [
+            "料理",
+            "閃く"
+          ],
+          "target": 7,
+          "success": {
+            "text": "鍋の中で、ばらばらの材料がひとつのスープになった。「おかわり」の声が止まらなかった。",
+            "gain": {
+              "specialties": {
+                "料理": 1
+              },
+              "items": [
+                "ジャーキー"
+              ],
+              "classes": {
+                "mama": 2
+              }
+            }
+          },
+          "failure": {
+            "text": "味はひどかった。でも、みんな残さず食べた。",
+            "gain": {
+              "specialties": {
+                "料理": 1
+              },
+              "experiences": [
+                "25"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "label": "こっそり味見しすぎる",
+        "text": "気づいたら、半分なくなっていた。",
+        "gain": {
+          "specialties": {
+            "消化器": 1
+          },
+          "items": [
+            "嗜好品"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "t-bookworm",
+    "category": "shelter",
+    "title": "古本屋の二階",
+    "talents": [
+      "bookworm"
+    ],
+    "weight": 4,
+    "minAge": 6,
+    "text": "雨宿りに入った古本屋の二階は、天井まで本が積まれていた。湿った紙の匂いが、昔の放課後を思い出させた。",
+    "options": [
+      {
+        "label": "役に立つ本を探す",
+        "check": {
+          "specialties": [
+            "考える",
+            "雑学"
+          ],
+          "target": 7,
+          "success": {
+            "text": "『サバイバル入門』と『食べられる野草』を見つけた。夜通し読みふけった。",
+            "gain": {
+              "specialties": {
+                "雑学": 1
+              },
+              "items": [
+                "百科事典"
+              ],
+              "classes": {
+                "professor": 2
+              },
+              "experiences": [
+                "44"
+              ]
+            }
+          },
+          "failure": {
+            "text": "どれも濡れて、ページがくっついていた。",
+            "gain": {
+              "specialties": {
+                "考える": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "label": "物語の本を一冊だけ持っていく",
+        "text": "読むたびに、少しだけ世界が戻ってくる気がした。",
+        "gain": {
+          "items": [
+            "手書きのメモ"
+          ],
+          "experiences": [
+            "22"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "t-calm",
+    "category": "danger",
+    "title": "火事の夜",
+    "talents": [
+      "calm"
+    ],
+    "weight": 4,
+    "minAge": 4,
+    "text": "寝床にしていた体育館で、焚き火の火が段ボールに燃え移った。煙が広がり、子どもたちが叫びながら出口に殺到した。",
+    "options": [
+      {
+        "label": "出口を指示する",
+        "check": {
+          "specialties": [
+            "待つ",
+            "伝える"
+          ],
+          "target": 7,
+          "success": {
+            "text": "「右の扉へ、順番に」。あなたの落ち着いた声に、みんな我に返った。誰も取り残されなかった。",
+            "gain": {
+              "specialties": {
+                "伝える": 1
+              },
+              "classes": {
+                "mama": 1,
+                "professor": 1
+              },
+              "experiences": [
+                "L4"
+              ]
+            }
+          },
+          "failure": {
+            "text": "声は叫び声にかき消された。煙を吸い、咳が止まらなかった。",
+            "gain": {
+              "specialties": {
+                "呼吸器": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "label": "消火器を探す",
+        "text": "壁の赤い箱に、使えそうなものがひとつ残っていた。",
+        "gain": {
+          "specialties": {
+            "見つける": 1
+          },
+          "classes": {
+            "scout": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "t-prankster",
+    "category": "danger",
+    "title": "略奪者への罠",
+    "talents": [
+      "prankster"
+    ],
+    "weight": 4,
+    "minAge": 4,
+    "text": "年上の不良たちが、毎晩キャンプの食料を盗みにくる。正面から戦っても勝ち目はない。けれど、いたずらなら負けない。",
+    "options": [
+      {
+        "label": "落とし穴を仕掛ける",
+        "check": {
+          "specialties": [
+            "罠",
+            "仕掛ける"
+          ],
+          "target": 7,
+          "success": {
+            "text": "夜中、悲鳴とともに不良たちは泥の穴に落ちた。それきり、二度と来なかった。",
+            "gain": {
+              "specialties": {
+                "罠": 1
+              },
+              "classes": {
+                "hunter": 1,
+                "little": 1
+              }
+            }
+          },
+          "failure": {
+            "text": "穴に落ちたのは、仲間の子だった。あとでたっぷり怒られた。",
+            "gain": {
+              "specialties": {
+                "仕掛ける": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "label": "鳴子を張りめぐらす",
+        "text": "空き缶を糸でつなぎ、物音がすれば鳴るようにした。",
+        "gain": {
+          "specialties": {
+            "作る": 1
+          },
+          "items": [
+            "ロープ"
+          ],
+          "classes": {
+            "worker": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "t-talker",
+    "category": "companion",
+    "title": "よそ者との交渉",
+    "talents": [
+      "talker"
+    ],
+    "weight": 4,
+    "minAge": 4,
+    "text": "道の先で、武器を持った子どもの集団に止められた。「ここを通りたければ、持ち物を置いていけ」",
+    "options": [
+      {
+        "label": "言いくるめる",
+        "check": {
+          "specialties": [
+            "伝える",
+            "閃く"
+          ],
+          "target": 7,
+          "success": {
+            "text": "「この先は病気が流行っている」と嘘をついた。相手は青ざめ、道を譲った。",
+            "gain": {
+              "specialties": {
+                "伝える": 1
+              },
+              "classes": {
+                "hope": 1,
+                "merchant": 2
+              }
+            }
+          },
+          "failure": {
+            "text": "嘘はすぐにばれた。リュックの中身を半分取られた。",
+            "gain": {
+              "specialties": {
+                "逃げる": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "label": "取り引きを持ちかける",
+        "text": "嗜好品ひとつで、通行と情報を手に入れた。",
+        "gain": {
+          "specialties": {
+            "鑑定": 1
+          },
+          "items": [
+            "手書きのメモ"
+          ],
+          "classes": {
+            "merchant": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "t-dreamer",
+    "category": "companion",
+    "title": "地図のない国",
+    "talents": [
+      "dreamer"
+    ],
+    "weight": 4,
+    "minAge": 4,
+    "text": "眠れない夜、小さな子たちがあなたにせがんだ。「また、あの国のお話して」",
+    "options": [
+      {
+        "label": "新しい物語を語る",
+        "check": {
+          "specialties": [
+            "閃く",
+            "伝える"
+          ],
+          "target": 7,
+          "success": {
+            "text": "空飛ぶ船と、大人が戻ってくる国の話。子どもたちは、目を輝かせたまま眠った。",
+            "gain": {
+              "specialties": {
+                "閃く": 1
+              },
+              "classes": {
+                "hope": 2
+              },
+              "experiences": [
+                "34"
+              ]
+            }
+          },
+          "failure": {
+            "text": "途中で話がこんがらがった。でも、子どもたちは笑ってくれた。",
+            "gain": {
+              "specialties": {
+                "伝える": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "label": "一緒に地図を描く",
+        "text": "壁いっぱいに、まだ見ぬ場所を描いた。",
+        "gain": {
+          "specialties": {
+            "作る": 1
+          },
+          "classes": {
+            "professor": 1,
+            "newage": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "t-nightowl",
+    "category": "danger",
+    "title": "夜の物音",
+    "talents": [
+      "nightowl"
+    ],
+    "weight": 4,
+    "minAge": 4,
+    "text": "みんなが寝静まったあと、あなただけがまだ起きていた。遠くで、枝の折れる音がした。ひとつ、またひとつ、近づいてくる。",
+    "options": [
+      {
+        "label": "耳をすませて正体を探る",
+        "check": {
+          "specialties": [
+            "聴く",
+            "予感"
+          ],
+          "target": 7,
+          "success": {
+            "text": "足音は四つ足、それも複数。みんなを起こして、屋上に逃げた。間一髪だった。",
+            "gain": {
+              "specialties": {
+                "聴く": 1
+              },
+              "classes": {
+                "scout": 2
+              },
+              "experiences": [
+                "12"
+              ]
+            }
+          },
+          "failure": {
+            "text": "風の音だと思い込んで、寝てしまった。朝、食料がすべて荒らされていた。",
+            "gain": {
+              "specialties": {
+                "予感": 1
+              },
+              "experiences": [
+                "25"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "label": "火を大きくする",
+        "text": "炎が高く上がると、足音は遠ざかっていった。",
+        "gain": {
+          "specialties": {
+            "休まない": 1
+          },
+          "items": [
+            "たいまつ"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "t-tough",
+    "category": "food",
+    "title": "流行り病",
+    "talents": [
+      "tough"
+    ],
+    "weight": 4,
+    "minAge": 4,
+    "text": "キャンプで、ひどい腹くだしが流行った。次々に倒れていく仲間のなかで、あなただけはぴんぴんしていた。",
+    "options": [
+      {
+        "label": "ひとりで水と食料を運ぶ",
+        "check": {
+          "specialties": [
+            "休まない",
+            "耐える"
+          ],
+          "target": 7,
+          "success": {
+            "text": "三日三晩、休まず働いた。みんなが起き上がったとき、あなたはようやく眠った。",
+            "gain": {
+              "specialties": {
+                "休まない": 1
+              },
+              "classes": {
+                "big": 1,
+                "mama": 1
+              }
+            }
+          },
+          "failure": {
+            "text": "四日目に、とうとうあなたも倒れた。",
+            "gain": {
+              "specialties": {
+                "消化器": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "label": "病人を看病する",
+        "text": "汚れた布を洗い続けた。",
+        "gain": {
+          "specialties": {
+            "手当": 1
+          },
+          "classes": {
+            "mama": 1
+          },
+          "experiences": [
+            "L3"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "t-artist",
+    "category": "companion",
+    "title": "壁の絵",
+    "talents": [
+      "artist"
+    ],
+    "weight": 4,
+    "minAge": 4,
+    "text": "崩れた商店街の壁に、あなたは炭で絵を描いた。いなくなった家族、昔の町、行ってみたい場所。いつのまにか、まわりに子どもたちが集まっていた。",
+    "options": [
+      {
+        "label": "みんなの家族を描く",
+        "check": {
+          "specialties": [
+            "作る",
+            "見つける"
+          ],
+          "target": 7,
+          "success": {
+            "text": "子どもたちの話を聞きながら、ひとりずつ描いた。その壁は、キャンプの宝物になった。",
+            "gain": {
+              "specialties": {
+                "作る": 1
+              },
+              "classes": {
+                "worker": 1,
+                "hope": 1
+              },
+              "experiences": [
+                "14"
+              ]
+            }
+          },
+          "failure": {
+            "text": "うまく描けなかった顔に、子どもが泣き出した。",
+            "gain": {
+              "specialties": {
+                "伝える": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "label": "道しるべの絵を描く",
+        "text": "水場、危険な場所、安全な寝床。絵の地図は、字の読めない子にも伝わった。",
+        "gain": {
+          "specialties": {
+            "地理": 1
+          },
+          "classes": {
+            "scout": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "t-shopplay",
+    "category": "companion",
+    "title": "物々交換の市",
+    "talents": [
+      "shopplay"
+    ],
+    "weight": 4,
+    "minAge": 4,
+    "supplement": true,
+    "text": "廃駅の構内に、子どもたちが勝手に市を開いた。缶詰、電池、ボタン、写真。値段は、その場の気分で決まる。",
+    "options": [
+      {
+        "label": "店を出す",
+        "check": {
+          "specialties": [
+            "鑑定",
+            "伝える"
+          ],
+          "target": 7,
+          "success": {
+            "text": "がらくたを並べ、口上を工夫した。日が暮れるころには、袋がいっぱいになっていた。",
+            "gain": {
+              "specialties": {
+                "鑑定": 1
+              },
+              "items": [
+                "嗜好品",
+                "バッテリー"
+              ],
+              "classes": {
+                "merchant": 3
+              }
+            }
+          },
+          "failure": {
+            "text": "値切られに値切られて、ほとんど損をした。",
+            "gain": {
+              "specialties": {
+                "伝える": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "label": "市の決まりを作る",
+        "text": "ケンカをやめさせ、場所を割り振った。",
+        "gain": {
+          "specialties": {
+            "考える": 1
+          },
+          "classes": {
+            "merchant": 1,
+            "hope": 1
+          },
+          "experiences": [
+            "L4"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "t-beloved",
+    "category": "companion",
+    "title": "ついてくる犬",
+    "talents": [
+      "beloved"
+    ],
+    "weight": 4,
+    "minAge": 4,
+    "supplement": true,
+    "text": "崩れた家の前で、首輪をつけたままの犬が飼い主を待っていた。あなたが通りかかると、しっぽを振ってついてきた。",
+    "options": [
+      {
+        "label": "一緒に連れていく",
+        "check": {
+          "specialties": [
+            "聴く",
+            "手当"
+          ],
+          "target": 7,
+          "success": {
+            "text": "名前を呼ぶと、ちゃんと振り向くようになった。夜は、あなたの隣で眠った。",
+            "gain": {
+              "specialties": {
+                "聴く": 1
+              },
+              "classes": {
+                "tamer": 3
+              },
+              "experiences": [
+                "12"
+              ]
+            }
+          },
+          "failure": {
+            "text": "食べものを分けると、ほかの子が怒った。犬は、いつのまにかいなくなっていた。",
+            "gain": {
+              "experiences": [
+                "45"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "label": "飼い主のもとに帰す",
+        "text": "犬は家の前に戻り、また待ちはじめた。",
+        "gain": {
+          "specialties": {
+            "待つ": 1
+          },
+          "experiences": [
+            "24"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "t-seer",
+    "category": "danger",
+    "title": "社の声",
+    "talents": [
+      "seer"
+    ],
+    "weight": 4,
+    "minAge": 4,
+    "supplement": true,
+    "text": "壊れた神社の前を通ったとき、あなたにだけ声が聞こえた。「この先に行くな」",
+    "options": [
+      {
+        "label": "声に従う",
+        "check": {
+          "specialties": [
+            "予感",
+            "聴く"
+          ],
+          "target": 7,
+          "success": {
+            "text": "遠回りした道の向こうで、橋が崩れ落ちる音がした。",
+            "gain": {
+              "specialties": {
+                "予感": 1
+              },
+              "classes": {
+                "sherman": 3
+              }
+            }
+          },
+          "failure": {
+            "text": "声はそれきり聞こえなくなった。気のせいだったのかもしれない。",
+            "gain": {
+              "specialties": {
+                "聴く": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "label": "お供えをして手を合わせる",
+        "text": "持っていた飴を、そっと賽銭箱の上に置いた。",
+        "gain": {
+          "specialties": {
+            "待つ": 1
+          },
+          "classes": {
+            "sherman": 1
+          },
+          "experiences": [
+            "56"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "t-star",
+    "category": "companion",
+    "title": "瓦礫の舞台",
+    "talents": [
+      "star"
+    ],
+    "weight": 4,
+    "minAge": 4,
+    "supplement": true,
+    "text": "崩れかけたショッピングモールの吹き抜けに、小さな舞台が残っていた。子どもたちが、何かやってと手を叩いた。",
+    "options": [
+      {
+        "label": "歌って踊る",
+        "check": {
+          "specialties": [
+            "歌う",
+            "バランス"
+          ],
+          "target": 7,
+          "success": {
+            "text": "割れた天窓から光が差し込み、拍手が吹き抜けに響いた。",
+            "gain": {
+              "specialties": {
+                "歌う": 1
+              },
+              "classes": {
+                "idol": 3
+              }
+            }
+          },
+          "failure": {
+            "text": "途中で足を滑らせた。それでも最後まで歌いきった。",
+            "gain": {
+              "specialties": {
+                "落ちる": 1
+              },
+              "classes": {
+                "idol": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "label": "みんなを舞台に上げる",
+        "text": "ひとりずつ、得意なことを披露した。",
+        "gain": {
+          "specialties": {
+            "伝える": 1
+          },
+          "classes": {
+            "idol": 1,
+            "hope": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "t-rider",
+    "category": "shelter",
+    "title": "乗り捨てられた自転車",
+    "talents": [
+      "rider"
+    ],
+    "weight": 4,
+    "minAge": 4,
+    "supplement": true,
+    "text": "高速道路の路肩に、自転車が何台も乗り捨てられていた。タイヤはぺしゃんこだが、直せば走れそうだ。",
+    "options": [
+      {
+        "label": "直して走る",
+        "check": {
+          "specialties": [
+            "操作",
+            "機械"
+          ],
+          "target": 7,
+          "success": {
+            "text": "空気を入れ、チェーンに油を差した。風を切って走るのは、何年ぶりだろう。",
+            "gain": {
+              "specialties": {
+                "操作": 1
+              },
+              "classes": {
+                "gale": 3
+              }
+            }
+          },
+          "failure": {
+            "text": "ブレーキが利かず、坂で転んだ。",
+            "gain": {
+              "specialties": {
+                "落ちる": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "label": "部品を集めておく",
+        "text": "いつか必ず役に立つ。",
+        "gain": {
+          "specialties": {
+            "機械": 1
+          },
+          "classes": {
+            "worker": 1,
+            "gale": 1
+          }
+        }
+      }
+    ]
   }
 ]

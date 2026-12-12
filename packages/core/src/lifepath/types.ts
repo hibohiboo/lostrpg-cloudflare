@@ -39,6 +39,8 @@ export interface AgeRange {
   maxAge?: number;
   /** サプリを利用するときだけ起きる（追加クラスの適性がたまる出来事など） */
   supplement?: boolean;
+  /** この個性（生まれの抽選の「個性」のID）の子にだけ起きる */
+  talents?: string[];
 }
 
 export interface LifeEvent extends AgeRange {
@@ -86,7 +88,7 @@ export interface SurvivalEvent extends LifeEvent {
 export type SurvivalCategory = 'food' | 'shelter' | 'companion' | 'danger';
 
 /** 抽選表の1行。p は重み（確率 = p / 合計） */
-export interface DrawEntry {
+export interface DrawEntry extends AgeRange {
   id: string;
   label: string;
   text: string;
@@ -187,6 +189,8 @@ export interface LifepathState {
   usedEvents: string[];
   /** 生まれの抽選で決まったラベル（要約用） */
   origin: Record<string, string>;
+  /** 生まれの抽選で決まった個性のID（個性に合わせた出来事のため）。崩壊のあとの生まれは null */
+  talent?: string | null;
   /** サプリ（終末列島百景・関ヶ原暴竜平原）を利用する：追加クラスも選ばれる */
   supplement: boolean;
   /** 動物生まれ（獣に育てられた）：ヤセイジになる（サプリ利用時・10歳以下で低確率） */

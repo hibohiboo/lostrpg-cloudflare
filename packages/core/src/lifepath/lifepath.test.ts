@@ -140,6 +140,7 @@ describe('どの年齢でもイベントが尽きない', () => {
             (e) =>
               e.category === cat &&
               !e.supplement &&
+              !e.talents &&
               inAge(e, a) &&
               (e.minYear ?? 1) <= year &&
               year <= (e.maxYear ?? 5),
@@ -562,6 +563,43 @@ describe('目標の場面（同じ目標でも年齢で起きることが変わ�
   );
   it.each(cases)('$id は「$stage」の毎年、違う場面になる', ({ years, g }) => {
     expect(canAssign(years, g.scenes ?? [])).toBe(true);
+  });
+});
+
+describe('個性と、個性に合わせた出来事', () => {
+  const talentTable = lifepathData.birth.find((t) => t.id === 'talent')!;
+  const talentIds = talentTable.entries.map((e) => e.id);
+  const talentEvents = [...lifepathData.survival, ...lifepathData.world].filter((e) => e.talents);
+  it('個性の出来事が指す個性は、生まれの個性の表にある', () => {
+    talentEvents.forEach((e) => e.talents!.forEach((t) => expect(talentIds, e.id).toContain(t)));
+  });
+  it('どの個性にも、選んで遊ぶサバイバルの出来事がある（サプリの個性にはサプリの出来事）', () => {
+    talentTable.entries.forEach((t) => {
+      const own = lifepathData.survival.filter((e) => e.talents?.includes(t.id));
+      expect(own.length, t.id).toBeGreaterThan(0);
+      own.forEach((e) => expect(!!e.supplement, e.id).toBe(!!t.supplement));
+    });
+  });
+  const lives = (supplement: boolean) =>
+    Array.from({ length: MAX_AGE - 4 }, (_, i) => i + 5).flatMap((age) =>
+      Array.from({ length: 30 }, (_, k) => autoPlay(age, `talent-${k}`, undefined, supplement)),
+    );
+  it('個性の出来事は、その個性の子にだけ起きる。サプリの個性はサプリを利用するときだけ', () => {
+    const supplementTalents = talentTable.entries.filter((t) => t.supplement).map((t) => t.id);
+    [false, true].forEach((supplement) => {
+      lives(supplement).forEach((st) => {
+        if (!supplement) expect(supplementTalents).not.toContain(st.talent);
+        st.usedEvents
+          .map((id) => talentEvents.find((e) => e.id === id))
+          .forEach((e) => e && expect(e.talents, e.id).toContain(st.talent));
+      });
+    });
+  });
+  it('崩壊の前に生まれた子は個性が決まり、個性の出来事がよく起きる', () => {
+    const all = lives(false);
+    all.forEach((st) => expect(talentIds).toContain(st.talent));
+    const met = all.filter((st) => st.usedEvents.some((id) => talentEvents.some((e) => e.id === id)));
+    expect(met.length / all.length).toBeGreaterThan(0.5);
   });
 });
 
